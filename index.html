@@ -384,6 +384,8 @@
   .static-val{display:flex;align-items:center;gap:5px;height:40px;font-size:17px;color:var(--muted)}
   .static-val b{color:var(--gold);font-size:18px;font-variant-numeric:tabular-nums}
   .link-btn{display:inline-flex;align-items:center;gap:5px;margin-top:13px;font-size:13.5px;color:var(--gold);letter-spacing:.04em;padding:2px 0}
+  .link-btn:disabled{opacity:.35;cursor:not-allowed}
+  #fuHint{min-height:3.2em;line-height:1.5}
   .preview{
     margin-top:14px;padding:14px;border-radius:16px;
     background:linear-gradient(160deg, rgba(231,202,132,.10), rgba(255,255,255,.03));
@@ -1396,11 +1398,29 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 .score-limit-value span{font-size:.95em;font-weight:700;color:var(--gold)}
 .score-limit-value b{font-size:1.05em}
 .score-limit-value small{font-size:.9em;color:var(--muted)}
+.score-native{
+  border-radius:0;overflow:visible;background:#fffdf7;
+}
+.score-native td,.score-native th{background:#fffdf7}
+.score-native tbody tr:nth-child(even) td{background:#fdf8ed}
+.score-native tbody tr:nth-child(even) th{background:#f8f2e3}
+.score-native td.score-merged{background:#fffdf7}
+.score-native tbody tr:nth-child(even) td.score-merged{background:#fdf8ed}
+.score-range{
+  display:block;margin-bottom:1px;text-align:center;
+  font-size:.86em;font-weight:600;color:var(--faint);
+}
+.rule-toggle span b{font-weight:700}
+.rule-toggle span small{
+  display:block;margin-top:3px;font-size:11.5px;line-height:1.45;
+  font-weight:400;color:var(--faint);
+}
 .seat-row .seat-label small{display:block;font-size:11.5px;font-weight:500;color:var(--faint);margin-top:1px}
 
 </style>
 </head>
 <body>
+
 
 
 
@@ -1554,9 +1574,9 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           <label>返點<input id="setRet" type="number" inputmode="numeric" step="1000"></label>
         </div>
         <div class="rule-toggle-list">
-          <label class="rule-toggle"><input id="setKiriage" type="checkbox"><span>切上滿貫：4 番 30 符／3 番 60 符結算時當滿貫（只影響結算，不改點數表）</span></label>
-          <label class="rule-toggle"><input id="setKazoe" type="checkbox"><span>數え役滿：13 番以上結算時當役滿（關閉時最高三倍滿）</span></label>
-          <label class="rule-toggle"><input id="setTobi" type="checkbox"><span>負分即結束：有人低於 0 點即完場（M-League 預設關閉）</span></label>
+          <label class="rule-toggle"><input id="setKiriage" type="checkbox"><span><b>切上滿貫</b><small>4 番 30 符、3 番 60 符按滿貫結算；只影響分數，不影響點數表。</small></span></label>
+          <label class="rule-toggle"><input id="setKazoe" type="checkbox"><span><b>數え役滿</b><small>13 番以上按役滿結算；關閉時最高三倍滿。</small></span></label>
+          <label class="rule-toggle"><input id="setTobi" type="checkbox"><span><b>負分即結束</b><small>有人分數低於 0 點立即完場；M-League 預設關閉。</small></span></label>
         </div>
       </div>
 
@@ -1611,7 +1631,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.4</p>
+      <p class="version">立直麻雀計分機 · v4.5</p>
     </section>
   </main>
 
@@ -4105,7 +4125,9 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 
     var rules = rulesFor(g);
     var freeFu = winDraft.han != null && winDraft.han >= 5;
-    if (!freeFu && winDraft.fu != null && !C.validCombo(winDraft.han || 0, winDraft.fu, winDraft.mode === 'tsumo')){
+    if (freeFu && winDraft.fu != null){
+      winDraft.fu = null;
+    } else if (!freeFu && winDraft.fu != null && !C.validCombo(winDraft.han || 0, winDraft.fu, winDraft.mode === 'tsumo')){
       winDraft.fu = null;
     }
 
@@ -4117,17 +4139,15 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     $$('#hanPresets [data-han-set]').forEach(function(b){ b.classList.toggle('active', winDraft.han != null && +b.dataset.hanSet === winDraft.han); });
     $$('#hanPresets [data-han-set="13"]').forEach(function(b){ b.hidden = !rules.kazoeYakuman; });
 
-    $('#fuField').hidden = freeFu;
-    $('#btnFuHelper').hidden = freeFu;
-    $('#fuHint').textContent = freeFu
-      ? '已達滿貫或以上，符數不影響點數，無需選擇。'
-      : winDraft.han == null
-        ? '請先選擇番數；不存在的符數會變灰，不能選擇。'
-        : winDraft.han === 1
-          ? '1 番不可選 20／25 符；20 符只限平和自摸，25 符只限七對子。'
-          : '20 符只限平和自摸；25 符只限七對子；不合法的符數會變灰。';
+    // Keep the fu row and its helper in place so changing between 4 han
+    // and 5+ han never changes the sheet height.  Invalid choices are
+    // disabled (grey) instead of removing the whole row.
+    $('#fuField').hidden = false;
+    $('#btnFuHelper').hidden = false;
+    $('#btnFuHelper').disabled = freeFu;
+    $('#fuHint').textContent = '20 符只限平和自摸；25 符只限七對子；1 番不可用 20／25 符；滿貫以上不用選符。';
     $('#fuChips').innerHTML = FU_LIST.map(function(f){
-      var valid = winDraft.han != null && C.validCombo(winDraft.han, f, winDraft.mode === 'tsumo');
+      var valid = !freeFu && winDraft.han != null && C.validCombo(winDraft.han, f, winDraft.mode === 'tsumo');
       return '<button class="chip' + (winDraft.fu != null && f === winDraft.fu ? ' active' : '') + '" data-fu="' + f + '" type="button"' + (valid ? '' : ' disabled') + '>' + f + '</button>';
     }).join('');
     $('#honbaVal').textContent = winDraft.honba;
@@ -4684,8 +4704,9 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       return html + '</div>';
     }
 
-    function mergedCell(han, fu, span){
-      return '<td class="score-merged" colspan="' + span + '">' + cell(han, fu) + '</td>';
+    function mergedCell(han, fu, span, range){
+      return '<td class="score-merged" colspan="' + span + '">'
+        + '<span class="score-range">' + range + '</span>' + cell(han, fu) + '</td>';
     }
 
     function limitCell(han){
@@ -4703,10 +4724,10 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       html += '<tr><th class="score-han">' + han + '</th>';
       if (han === 3){
         for (var i = 0; i < 6; i++) html += '<td>' + cell(3, FU_LIST[i]) + '</td>';
-        html += mergedCell(3, 70, 5); // 70–110 all mangan
+        html += mergedCell(3, 70, 5, '70–110符'); // 70–110 all mangan
       } else if (han === 4){
         for (var j = 0; j < 3; j++) html += '<td>' + cell(4, FU_LIST[j]) + '</td>';
-        html += mergedCell(4, 40, 7); // 40–110 all mangan
+        html += mergedCell(4, 40, 8, '40–110符'); // 40–110 all mangan
       } else {
         FU_LIST.forEach(function(fu){ html += '<td>' + cell(han, fu) + '</td>'; });
       }
@@ -5423,5 +5444,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 })();
 
 </script>
+
 </body>
 </html>
