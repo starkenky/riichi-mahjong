@@ -1554,9 +1554,9 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           <label>返點<input id="setRet" type="number" inputmode="numeric" step="1000"></label>
         </div>
         <div class="rule-toggle-list">
-          <label class="rule-toggle"><input id="setKiriage" type="checkbox"><span>切上滿貫（4 番 30 符／3 番 60 符視為滿貫）</span></label>
-          <label class="rule-toggle"><input id="setKazoe" type="checkbox"><span>數え役滿（13 番以上，關閉時按三倍滿）</span></label>
-          <label class="rule-toggle"><input id="setTobi" type="checkbox"><span>負分即結束（飛び，M-League 預設關閉）</span></label>
+          <label class="rule-toggle"><input id="setKiriage" type="checkbox"><span>切上滿貫：4 番 30 符／3 番 60 符結算時當滿貫（只影響結算，不改點數表）</span></label>
+          <label class="rule-toggle"><input id="setKazoe" type="checkbox"><span>數え役滿：13 番以上結算時當役滿（關閉時最高三倍滿）</span></label>
+          <label class="rule-toggle"><input id="setTobi" type="checkbox"><span>負分即結束：有人低於 0 點即完場（M-League 預設關閉）</span></label>
         </div>
       </div>
 
@@ -1578,6 +1578,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           <li>無飛び：負分不會立即結束，打完東南戰才結算；設定可改回「負分即結束」。</li>
           <li>本場：榮和每本 300、自摸每本每家 100；供託 1,000 點。</li>
           <li>本 App 保留的差異：錯和仍用 12,000 點均分（不是 −20 總分重打）；多人榮和仍可選 2–3 位；3 人麻雀不是官方 M-League 規格。</li>
+          <li>點數表為普通點數表；切上滿貫選項只影響結算，不會改變點數表。</li>
         </ul>
       </details>
 
@@ -1610,7 +1611,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.3</p>
+      <p class="version">立直麻雀計分機 · v4.4</p>
     </section>
   </main>
 
@@ -2111,7 +2112,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <button data-score="child" type="button">子家（閑家）</button>
     </div>
     <div class="score-table-wrap" id="scoreTableWrap"></div>
-    <p class="fine">每格最上為榮和；下面是自摸（子家自摸上＝閑家、下＝莊家）。20 符只限平和自摸；25 符只限七對子；1 番不可用 20／25 符。13 番以上依「數え役滿」設定（關閉時同三倍滿）；切上滿貫已套用。</p>
+    <p class="fine">此表為普通點數表，切上滿貫不會改變此表（只影響結算）。每格最上為榮和；下面是自摸（子家自摸上＝閑家、下＝莊家）。20 符只限平和自摸；25 符只限七對子；1 番不可用 20／25 符。13 番以上＝役滿。</p>
   </div>
 </div>
 
@@ -4665,7 +4666,9 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 
   /* ============================================================ score table */
   function renderScoreTable(){
-    var rules = rulesFor(state.game);
+    // This sheet is the ordinary score table.  It deliberately does not read
+    // the kiriage / kazoe settings; those only affect settlement in the game.
+    var rules = { kiriage: false, kazoeYakuman: true };
     var dealer = scoreTableType !== 'child';
 
     function cell(han, fu){
@@ -4681,6 +4684,10 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       return html + '</div>';
     }
 
+    function mergedCell(han, fu, span){
+      return '<td class="score-merged" colspan="' + span + '">' + cell(han, fu) + '</td>';
+    }
+
     function limitCell(han){
       var p = C.tsumoPayments(han, 30, dealer, 0, rules);
       var tsumo = dealer ? p.dealer : p.other + ' / ' + p.dealer;
@@ -4694,17 +4701,24 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     html += '</tr></thead><tbody>';
     for (var han = 1; han <= 4; han++){
       html += '<tr><th class="score-han">' + han + '</th>';
-      FU_LIST.forEach(function(fu){ html += '<td>' + cell(han, fu) + '</td>'; });
+      if (han === 3){
+        for (var i = 0; i < 6; i++) html += '<td>' + cell(3, FU_LIST[i]) + '</td>';
+        html += mergedCell(3, 70, 5); // 70–110 all mangan
+      } else if (han === 4){
+        for (var j = 0; j < 3; j++) html += '<td>' + cell(4, FU_LIST[j]) + '</td>';
+        html += mergedCell(4, 40, 7); // 40–110 all mangan
+      } else {
+        FU_LIST.forEach(function(fu){ html += '<td>' + cell(han, fu) + '</td>'; });
+      }
       html += '</tr>';
     }
-    var limits = [
+    [
       { label: '5', han: 5 },
       { label: '6–7', han: 6 },
       { label: '8–10', han: 8 },
-      { label: '11–12', han: 11 }
-    ];
-    if (rules.kazoeYakuman) limits.push({ label: '13+', han: 13 });
-    limits.forEach(function(g){
+      { label: '11–12', han: 11 },
+      { label: '13+', han: 13 }
+    ].forEach(function(g){
       html += '<tr class="score-limit-row"><th class="score-han">' + g.label + '</th>'
         + '<td colspan="11">' + limitCell(g.han) + '</td></tr>';
     });
@@ -5409,6 +5423,5 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 })();
 
 </script>
-
 </body>
 </html>
