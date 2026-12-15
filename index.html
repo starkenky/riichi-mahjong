@@ -1660,7 +1660,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.10</p>
+      <p class="version">立直麻雀計分機 · v4.11</p>
     </section>
   </main>
 
@@ -3177,6 +3177,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       s.dealInRate = s.hands ? s.dealins / s.hands : null;
       s.winRate = s.hands ? s.wins / s.hands : null;
       s.avgDealInPoints = s.dealins ? s.dealInPoints / s.dealins : null;
+      s.avgWinPoints = s.wins ? (s.tsumoPoints + s.ronPoints) / s.wins : null;
       s.avgTsumoPoints = s.tsumo ? s.tsumoPoints / s.tsumo : null;
       s.avgRonPoints = s.ron ? s.ronPoints / s.ron : null;
       s.tsumoCount = s.tsumo;
@@ -3202,6 +3203,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     { key: 'tsumoCount', label: '自摸次數', type: 'count' },
     { key: 'ronCount', label: '榮和次數', type: 'count' },
     { key: 'avgDealInPoints', label: '平均放銃點', type: 'pts' },
+    { key: 'avgWinPoints', label: '平均和牌點數', type: 'pts' },
     { key: 'avgTsumoPoints', label: '平均自摸和牌點', type: 'pts' },
     { key: 'avgRonPoints', label: '平均榮和和牌點', type: 'pts' },
     { key: 'drawTenpaiRate', label: '聽牌率', type: 'pct' },
@@ -3214,7 +3216,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     { title: '狀態比例', defs: ['riichiRate','openRate'] },
     { title: '各狀態和了率', defs: ['riichiTsumoRate','riichiRonRate','openTsumoRate','openRonRate','closedTsumoRate','closedRonRate'] },
     { title: '和了與放銃', defs: ['dealInRate','winRate','avgDealInPoints'] },
-    { title: '和牌內容', defs: ['tsumoCount','ronCount','avgTsumoPoints','avgRonPoints'] },
+    { title: '和牌內容', defs: ['tsumoCount','ronCount','avgWinPoints','avgTsumoPoints','avgRonPoints'] },
     { title: '流局與聽牌', defs: ['drawTenpaiRate','drawHands'] },
     { title: '連莊', defs: ['avgRenchan','maxRenchan'] }
   ];
@@ -3251,6 +3253,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       case 'drawTenpaiRate': return st.drawTenpai + '/' + st.drawHands;
       case 'drawHands': return st.drawHands + '/' + st.hands;
       case 'avgDealInPoints': return fmt(st.dealInPoints) + '/' + st.dealins;
+      case 'avgWinPoints': return fmt(st.tsumoPoints + st.ronPoints) + '/' + st.wins;
       case 'avgTsumoPoints': return fmt(st.tsumoPoints) + '/' + st.tsumo;
       case 'avgRonPoints': return fmt(st.ronPoints) + '/' + st.ron;
       case 'avgRenchan': return st.dealerRounds + '/' + st.dealerStints;
