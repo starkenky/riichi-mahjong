@@ -1678,7 +1678,7 @@ body.game-live{overflow:hidden;height:100dvh}
       </div>
     </div>
     <div class="preview" id="multiPreview"></div>
-    <p class="fine">每位和了者各自計番／符；本場由放銃者支付給每位和了者；供託歸最接近放銃者的和了者。</p>
+    <p class="fine">每位和了者各自計番／符；多人榮和均為榮和，20 符不適用、1 番不可用 25 符；本場由放銃者支付給每位和了者；供託歸最接近放銃者的和了者。</p>
   </div>
   <div class="sheet-foot">
     <button class="btn ghost" data-close type="button">取消</button>
@@ -4212,7 +4212,10 @@ body.game-live{overflow:hidden;height:100dvh}
       return '<div class="multi-row" data-mrow="' + i + '">'
         + '<span class="mr-name">' + esc(g.names[i]) + '</span>'
         + '<input type="number" min="1" max="26" inputmode="numeric" placeholder="番" data-mhan="' + i + '" value="' + (e.han == null ? '' : e.han) + '">'
-        + '<select data-mfu="' + i + '"><option value="">符</option>' + FU_LIST.map(function(f){ return '<option value="' + f + '"' + (e.fu === f ? ' selected' : '') + '>' + f + '符</option>'; }).join('') + '</select>'
+        + '<select data-mfu="' + i + '"><option value="">符</option>' + FU_LIST.map(function(f){
+          var valid = e.han != null && C.validCombo(e.han, f, false);
+          return '<option value="' + f + '"' + (e.fu === f ? ' selected' : '') + (valid ? '' : ' disabled') + '>' + f + '符</option>';
+        }).join('') + '</select>'
         + '</div>';
     }).join('');
 
@@ -4225,8 +4228,22 @@ body.game-live{overflow:hidden;height:100dvh}
     if (!multiDraft || multiDraft.discarder == null || multiDraft.winners.length < 2) return false;
     return multiDraft.winners.every(function(i){
       var e = multiDraft.entries[i];
-      return e && e.han != null && (e.han >= 5 || e.fu != null);
+      return e && e.han != null && (e.han >= 5 || (e.fu != null && C.validCombo(e.han, e.fu, false)));
     });
+  }
+
+  function updateMultiFuSelect(i){
+    var e = multiDraft && multiDraft.entries[i];
+    var sel = $('#multiRows [data-mfu="' + i + '"]');
+    if (!e || !sel) return;
+    Array.prototype.slice.call(sel.options).forEach(function(opt){
+      if (!opt.value) return;
+      opt.disabled = !(e.han != null && C.validCombo(e.han, +opt.value, false));
+    });
+    if (e.fu != null && !(e.han != null && C.validCombo(e.han, e.fu, false))){
+      e.fu = null;
+      sel.value = '';
+    }
   }
 
   function updateMultiPreview(){
@@ -4919,6 +4936,7 @@ body.game-live{overflow:hidden;height:100dvh}
       var i = +inp.dataset.mhan;
       var raw = String(inp.value || '').trim();
       multiDraft.entries[i].han = raw === '' ? null : clamp(parseInt(raw, 10) || 1, 1, 26);
+      updateMultiFuSelect(i);
       updateMultiPreview();
     });
     $('#multiRows').addEventListener('change', function(e){
