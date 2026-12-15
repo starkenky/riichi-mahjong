@@ -1581,7 +1581,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         </div>
         <div class="rule-toggle-list">
           <label class="rule-toggle"><input id="setKiriage" type="checkbox"><span><b>切上滿貫</b><small>4 番 30 符、3 番 60 符按滿貫結算；只影響分數，不影響點數表。</small></span></label>
-          <label class="rule-toggle"><input id="setKazoe" type="checkbox"><span><b>數え役滿</b><small>13 番以上按役滿結算；關閉時最高三倍滿。實役役滿可在和了畫面另選。</small></span></label>
+          <label class="rule-toggle"><input id="setKazoe" type="checkbox"><span><b>數え役滿</b><small>13 番以上按役滿結算；關閉時最高三倍滿。實役役滿可按和了畫面的「役滿」另選。</small></span></label>
           <label class="rule-toggle"><input id="setTobi" type="checkbox"><span><b>負分即結束</b><small>有人分數低於 0 點立即完場；M-League 預設關閉。</small></span></label>
         </div>
       </div>
@@ -1601,7 +1601,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           <li>順位馬：1 位 +50、2 位 +10、3 位 −10、4 位 −30；此馬已包含返點與起點的差額。</li>
           <li>採用切上滿貫：4 番 30 符、3 番 60 符以滿貫計算。</li>
           <li>無數え役滿：13 番以上按三倍滿；設定可開啟「數え役滿」還原一般規則。</li>
-          <li>實役役滿（四暗刻、大三元等）仍是役滿，可在和了／多人榮和畫面選 1／2／3 倍；不受「數え役滿」設定影響。</li>
+          <li>實役役滿（四暗刻、大三元等）仍是役滿；和了畫面按「役滿」後可選 1／2／3 倍（多人榮和每人可選），不受「數え役滿」設定影響。</li>
           <li>無飛び：負分不會立即結束，打完東南戰才結算；設定可改回「負分即結束」。</li>
           <li>本場：榮和每本 300、自摸每本每家 100；供託 1,000 點。</li>
           <li>本 App 保留的差異：錯和仍用 12,000 點均分（不是 −20 總分重打）；多人榮和仍可選 2–3 位；3 人麻雀不是官方 M-League 規格。</li>
@@ -1638,7 +1638,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.6</p>
+      <p class="version">立直麻雀計分機 · v4.7</p>
     </section>
   </main>
 
@@ -1709,21 +1709,12 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
             <button class="chip" data-han-set="6" type="button">跳</button>
             <button class="chip" data-han-set="8" type="button">倍</button>
             <button class="chip" data-han-set="11" type="button">三</button>
-            <button class="chip" data-han-set="13" type="button">役</button>
+            <button class="chip" data-yakuman-toggle type="button" title="實役役滿（四暗刻、大三元等）">役滿</button>
           </div>
         </div>
       </div>
-      <div class="field" id="yakumanField">
-        <div class="field-label">實役役滿 <span class="fine">四暗刻、大三元等</span></div>
-        <div class="seg four" id="yakumanSeg">
-          <button data-yakuman="0" type="button" class="active">一般</button>
-          <button data-yakuman="1" type="button">1 倍</button>
-          <button data-yakuman="2" type="button">2 倍</button>
-          <button data-yakuman="3" type="button">3 倍</button>
-        </div>
-      </div>
       <div class="field" id="fuField">
-        <div class="field-label">符數</div>
+        <div class="field-label" id="fuLabel">符數</div>
         <div class="chips scroll" id="fuChips"></div>
         <div class="fine" id="fuHint" style="margin-top:6px"></div>
       </div>
@@ -2353,8 +2344,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
-</script>
-<script>
+</script><script>
 (function(){
   'use strict';
 
@@ -4170,23 +4160,32 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     badge.textContent = limit || '';
     badge.hidden = !limit;
     $$('#hanPresets [data-han-set]').forEach(function(b){ b.classList.toggle('active', winDraft.han != null && +b.dataset.hanSet === winDraft.han); });
-    $$('#hanPresets [data-han-set="13"]').forEach(function(b){ b.hidden = !rules.kazoeYakuman; });
-    $$('#yakumanSeg [data-yakuman]').forEach(function(b){ b.classList.toggle('active', +b.dataset.yakuman === yakuman); });
-    $$('#hanPresets [data-han-set]').forEach(function(b){ b.disabled = yakuman > 0; });
+    $$('#hanPresets [data-yakuman-toggle]').forEach(function(b){
+      b.classList.toggle('active', yakuman > 0);
+    });
     $$('#winHanField .stepper button').forEach(function(b){ b.disabled = yakuman > 0; });
-    $('#winHanField').classList.toggle('is-disabled', yakuman > 0);
 
-    // Keep the fu row and its helper in place so changing between 4 han
-    // and 5+ han never changes the sheet height.  Invalid choices are
-    // disabled (grey) instead of removing the whole row.
+    // The same row is used for fu normally and for the yakuman multiplier
+    // when 役滿 is selected, so the sheet height never jumps.
     $('#fuField').hidden = false;
     $('#btnFuHelper').hidden = false;
     $('#btnFuHelper').disabled = freeFu;
-    $('#fuHint').textContent = '20 符只限平和自摸；25 符只限七對子；1 番不可用 20／25 符；滿貫以上不用選符。';
-    $('#fuChips').innerHTML = FU_LIST.map(function(f){
-      var valid = !freeFu && winDraft.han != null && C.validCombo(winDraft.han, f, winDraft.mode === 'tsumo');
-      return '<button class="chip' + (winDraft.fu != null && f === winDraft.fu ? ' active' : '') + '" data-fu="' + f + '" type="button"' + (valid ? '' : ' disabled') + '>' + f + '</button>';
-    }).join('');
+    if (yakuman > 0){
+      $('#fuLabel').textContent = '役滿倍數';
+      $('#btnFuHelper').textContent = '役滿不計符數';
+      $('#fuHint').textContent = '役滿以所選倍數計算，不使用符數；再按一次「役滿」或選其他番數可返回一般。';
+      $('#fuChips').innerHTML = [1, 2, 3].map(function(y){
+        return '<button class="chip' + (y === yakuman ? ' active' : '') + '" data-yakuman-set="' + y + '" type="button">' + y + ' 倍</button>';
+      }).join('');
+    } else {
+      $('#fuLabel').textContent = '符數';
+      $('#btnFuHelper').textContent = '符計算助手 →';
+      $('#fuHint').textContent = '20 符只限平和自摸；25 符只限七對子；1 番不可用 20／25 符；滿貫以上不用選符。';
+      $('#fuChips').innerHTML = FU_LIST.map(function(f){
+        var valid = !freeFu && winDraft.han != null && C.validCombo(winDraft.han, f, winDraft.mode === 'tsumo');
+        return '<button class="chip' + (winDraft.fu != null && f === winDraft.fu ? ' active' : '') + '" data-fu="' + f + '" type="button"' + (valid ? '' : ' disabled') + '>' + f + '</button>';
+      }).join('');
+    }
     $('#honbaVal').textContent = winDraft.honba;
     $('#stickVal').textContent = g.sticks;
     updateWinPreview();
@@ -5147,13 +5146,25 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       if (!b || !winDraft) return;
       if (b.dataset.mode){ winDraft.mode = b.dataset.mode; renderWin(); }
       else if (b.dataset.discarder !== undefined){ winDraft.discarder = +b.dataset.discarder; renderWin(); }
-      else if (b.dataset.yakuman !== undefined){
-        winDraft.yakuman = +b.dataset.yakuman;
-        if (winDraft.yakuman > 0){ winDraft.han = null; winDraft.fu = null; }
+      else if (b.dataset.yakumanToggle !== undefined){
+        winDraft.yakuman = winDraft.yakuman > 0 ? 0 : 1;
+        winDraft.han = null;
+        winDraft.fu = null;
         renderWin();
       }
-      else if (b.dataset.hanSet !== undefined){ winDraft.han = +b.dataset.hanSet; renderWin(); }
+      else if (b.dataset.yakumanSet !== undefined){
+        winDraft.yakuman = +b.dataset.yakumanSet;
+        winDraft.han = null;
+        winDraft.fu = null;
+        renderWin();
+      }
+      else if (b.dataset.hanSet !== undefined){
+        winDraft.yakuman = 0;
+        winDraft.han = +b.dataset.hanSet;
+        renderWin();
+      }
       else if (b.dataset.han !== undefined){
+        winDraft.yakuman = 0;
         if (winDraft.han == null) winDraft.han = 1;
         else winDraft.han = clamp(winDraft.han + (+b.dataset.han), 1, 26);
         renderWin();
