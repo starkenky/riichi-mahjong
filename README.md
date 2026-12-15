@@ -1,6 +1,12 @@
-# 立直麻雀 計分機 v4.0
+# 立直麻雀 計分機 v4.1
 
 手機用的立直麻雀計分與得分管理 App。可安裝到 iPhone / Android 主畫面，離線使用，記錄存在裝置內。
+
+## v4.1 更新
+- **所有可折疊欄位預設收起**：分析指標、玩家詳細、參與過的對局、M-League 規則說明都不再自動打開。
+- **全體字體上調**：主要內文、按鈕、統計、設定、表單、玩家卡與說明文字約放大 2–3px，改善手機可讀性。
+- **底部工具列固定高度**：改用 `66px + safe-area-inset-bottom` 的固定高度，避免 iOS 主畫面模式由「玩家／記錄」切到「統計／設定」時工具列高度不一。
+- Service Worker cache 升至 **v7**。
 
 ## v4.0 更新
 
@@ -44,7 +50,7 @@
 
 ### 介面／檔案
 - 繼續使用明亮淺色主題。
-- Service Worker cache 升至 **v6**。
+- Service Worker cache 升至 **v6**（v4.1 再升至 v7）。
 - 已加入符數表圖片到離線快取。
 - **不再生成 Netlify 檔案，已刪除 Netlify 部署資料夾、ZIP 與 `_headers`**；部署只用 GitHub Pages。
 
@@ -88,7 +94,7 @@ HTTP 區網可用，但不會啟用 Service Worker 離線；完整安裝／離�
 5. 網址：`https://starkenky.github.io/riichi-mahjong/`
 6. iPhone：Safari 分享 → 加入主畫面；Android：Chrome 選單 → 安裝應用程式。
 
-同一網址更新後如仍見舊版，重新整理兩次或清除網站資料；`sw.js` cache 版本現時 v6。
+同一網址更新後如仍見舊版，重新整理兩次或清除網站資料；`sw.js` cache 版本現時 v7。
 
 ## 使用方法
 
