@@ -1660,7 +1660,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.9</p>
+      <p class="version">立直麻雀計分機 · v4.10</p>
     </section>
   </main>
 
@@ -3213,7 +3213,10 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   var METRIC_GROUPS = [
     { title: '狀態比例', defs: ['riichiRate','openRate'] },
     { title: '各狀態和了率', defs: ['riichiTsumoRate','riichiRonRate','openTsumoRate','openRonRate','closedTsumoRate','closedRonRate'] },
-    { title: '和了與放銃', defs: ['dealInRate','winRate','tsumoCount','ronCount','drawTenpaiRate','drawHands','avgDealInPoints','avgTsumoPoints','avgRonPoints','avgRenchan','maxRenchan'] }
+    { title: '和了與放銃', defs: ['dealInRate','winRate','avgDealInPoints'] },
+    { title: '和牌內容', defs: ['tsumoCount','ronCount','avgTsumoPoints','avgRonPoints'] },
+    { title: '流局與聽牌', defs: ['drawTenpaiRate','drawHands'] },
+    { title: '連莊', defs: ['avgRenchan','maxRenchan'] }
   ];
 
   function metricByKey(key){
@@ -3233,25 +3236,25 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   function metricCount(st, def){
     var stateTotal = st.stateHands.riichi + st.stateHands.open + st.stateHands.closed;
     switch (def.key){
-      case 'riichiRate': return stateTotal + ' 局中 ' + st.stateHands.riichi + ' 次';
-      case 'openRate': return stateTotal + ' 局中 ' + st.stateHands.open + ' 次';
-      case 'riichiTsumoRate': return st.stateHands.riichi + ' 局中 ' + st.stateTsumo.riichi + ' 次';
-      case 'riichiRonRate': return st.stateHands.riichi + ' 局中 ' + st.stateRon.riichi + ' 次';
-      case 'openTsumoRate': return st.stateHands.open + ' 局中 ' + st.stateTsumo.open + ' 次';
-      case 'openRonRate': return st.stateHands.open + ' 局中 ' + st.stateRon.open + ' 次';
-      case 'closedTsumoRate': return st.stateHands.closed + ' 局中 ' + st.stateTsumo.closed + ' 次';
-      case 'closedRonRate': return st.stateHands.closed + ' 局中 ' + st.stateRon.closed + ' 次';
-      case 'dealInRate': return st.hands + ' 局中 ' + st.dealins + ' 次';
-      case 'winRate': return st.hands + ' 局中 ' + st.wins + ' 次';
-      case 'tsumoCount': return st.tsumo + ' / ' + st.hands + ' 局';
-      case 'ronCount': return st.ron + ' / ' + st.hands + ' 局';
-      case 'drawTenpaiRate': return st.drawHands + ' 局流局中 ' + st.drawTenpai + ' 次';
-      case 'drawHands': return st.drawHands + ' / ' + st.hands + ' 局';
-      case 'avgDealInPoints': return fmt(st.dealInPoints) + ' / ' + st.dealins + ' 次';
-      case 'avgTsumoPoints': return fmt(st.tsumoPoints) + ' / ' + st.tsumo + ' 次';
-      case 'avgRonPoints': return fmt(st.ronPoints) + ' / ' + st.ron + ' 次';
-      case 'avgRenchan': return st.dealerRounds + ' 局莊・' + st.dealerStints + ' 次';
-      case 'maxRenchan': return st.dealerStints + ' 次莊・' + st.dealerRounds + ' 局';
+      case 'riichiRate': return st.stateHands.riichi + '/' + stateTotal;
+      case 'openRate': return st.stateHands.open + '/' + stateTotal;
+      case 'riichiTsumoRate': return st.stateTsumo.riichi + '/' + st.stateHands.riichi;
+      case 'riichiRonRate': return st.stateRon.riichi + '/' + st.stateHands.riichi;
+      case 'openTsumoRate': return st.stateTsumo.open + '/' + st.stateHands.open;
+      case 'openRonRate': return st.stateRon.open + '/' + st.stateHands.open;
+      case 'closedTsumoRate': return st.stateTsumo.closed + '/' + st.stateHands.closed;
+      case 'closedRonRate': return st.stateRon.closed + '/' + st.stateHands.closed;
+      case 'dealInRate': return st.dealins + '/' + st.hands;
+      case 'winRate': return st.wins + '/' + st.hands;
+      case 'tsumoCount': return st.tsumo + '/' + st.hands;
+      case 'ronCount': return st.ron + '/' + st.hands;
+      case 'drawTenpaiRate': return st.drawTenpai + '/' + st.drawHands;
+      case 'drawHands': return st.drawHands + '/' + st.hands;
+      case 'avgDealInPoints': return fmt(st.dealInPoints) + '/' + st.dealins;
+      case 'avgTsumoPoints': return fmt(st.tsumoPoints) + '/' + st.tsumo;
+      case 'avgRonPoints': return fmt(st.ronPoints) + '/' + st.ron;
+      case 'avgRenchan': return st.dealerRounds + '/' + st.dealerStints;
+      case 'maxRenchan': return st.dealerStints + '次莊';
     }
     return '';
   }
@@ -3389,7 +3392,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       });
       html += '</tbody></table></div></details>';
     });
-    html += '<p class="fine">長條代表指標強弱（百分比按 0–100%，其他按同場最大值比例），讓差異一眼可見；灰色小字：平均點數為「合計點數／次數」，自摸次數、榮和次數、流局次數為「次數／局數」，其餘為「總局數中達成次數」，平均／最高連莊為莊家局數與次數。全部視圖只顯示數值；切換到球員分頁可看場內排名。0% 不排名；同數據同排名。放銃率與平均放銃點由高至低排名。聽牌率＝流局時聽牌次數 ÷ 流局次數；平均連莊次數＝每次擔任莊家的平均連續局數；最高連莊次數＝最長連續擔任莊家的局數。</p>';
+    html += '<p class="fine">長條為指標強弱（百分比 0–100%，其他按同場最大值）。灰字：a/b＝達成/局數（聽牌率為流局局數）；平均點數＝合計/次數；平均連莊＝局/段；最高連莊＝莊家段數。0% 不排名；同數據同排名；放銃率與平均放銃點由高至低。聽牌率＝流局聽牌÷流局；最高連莊＝最長連續莊家局數。</p>';
     return html;
   }
 
@@ -3415,7 +3418,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       });
       html += '</div></div></details>';
     });
-    html += '<p class="fine">長條代表指標強弱（百分比按 0–100%，其他按同場最大值比例）；灰色小字：平均點數為「合計點數／次數」，自摸次數、榮和次數、流局次數為「次數／局數」，其餘為「總局數中達成次數」，平均／最高連莊為莊家局數與次數。0% 不排名；同數據同排名；排名為場內各玩家比較。聽牌率＝流局時聽牌次數 ÷ 流局次數；最高連莊次數＝最長連續擔任莊家的局數。</p>';
+    html += '<p class="fine">長條為指標強弱（百分比 0–100%，其他按同場最大值）。灰字：a/b＝達成/局數（聽牌率為流局局數）；平均點數＝合計/次數；平均連莊＝局/段；最高連莊＝莊家段數。0% 不排名；同數據同排名；排名為場內各玩家比較。聽牌率＝流局聽牌÷流局；最高連莊＝最長連續莊家局數。</p>';
     return html;
   }
 
