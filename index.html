@@ -1202,9 +1202,108 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
 .er-row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .er-row input,.er-row select{width:100%}
 
+
+/* ============================================================
+   v4 — fixed game, bigger state icons, seat rotation, stats rank,
+   fu table images, M-League notes
+   ============================================================ */
+body.game-live{overflow:hidden;height:100dvh}
+#app.in-game{height:100dvh;overflow:hidden}
+.app.in-game main{padding-bottom:0}
+#view-game.active{height:100dvh;min-height:0;overflow:hidden;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#view-game .table-layout{flex:1;min-height:0}
+#view-game .game-hint{flex:none}
+@media (max-height:650px){
+  .table-layout .gcard.vertical{min-height:122px}
+  .table-center{min-height:122px}
+  .state-visual{min-height:24px}
+}
+
+/* bigger state indicators */
+.state-visual{min-height:28px;font-size:10px;gap:6px}
+.state-visual.closed{font-size:9px}
+.riichi-stick{width:38px;height:9px;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,.28)}
+.riichi-stick::after{width:6px;height:6px}
+.open-tiles{display:inline-flex;gap:2px;align-items:flex-end}
+.open-tiles i{
+  display:block;width:10px;height:17px;border-radius:2px;
+  background:linear-gradient(180deg,#fffef8,#f3e7c8);
+  border:1.5px solid var(--gold);box-shadow:0 2px 3px rgba(90,60,10,.22);
+}
+.open-tiles i:nth-child(2){transform:rotate(-8deg)}
+.open-tiles i:nth-child(3){transform:rotate(7deg)}
+
+/* seat rotation */
+.seat-quick{display:grid;grid-template-columns:30px 1fr 30px;gap:4px;margin-top:2px}
+.seat-arrow{
+  padding:6px 0;border-radius:8px;font-size:14px;line-height:1;
+  color:var(--gold);background:var(--panel);border:1px solid var(--line);
+}
+.seat-quick .seat-edit-btn{margin-top:0;padding:6px 2px}
+.seat-rotator{display:flex;gap:8px;margin:10px 0 0}
+.seat-rotator .mini-btn{flex:1}
+
+/* invalid fu */
+.chip:disabled{opacity:.3;filter:grayscale(.35);border-style:dashed;cursor:not-allowed}
+
+/* fu table screenshots */
+.fu-table-wrap{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.fu-table-img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
+
+/* stats ranking */
+.ranking-carousel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ranking-carousel .stat-mini{flex:initial;width:auto;min-width:0;padding:12px 10px;box-shadow:none}
+.rank-card .sm-head{flex-wrap:wrap;gap:2px 6px}
+.rank-card .sm-head b{flex:1;min-width:0}
+.rank-no{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:20px;height:20px;border-radius:7px;font-size:11px;font-weight:800;
+  background:linear-gradient(180deg,#f3d58f,#c99a35);color:#2a1e05;
+}
+.rank-card .sm-row{font-size:9px;gap:4px}
+.rank-card .sm-row b{font-size:11px}
+.rank-card .sm-row small{font-size:7.5px}
+.metric-rank-card .rank-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:7px}
+.metric-rank-card .rank-head b{font-size:11px;color:var(--ink)}
+.metric-rank-card .rank-head small{font-size:8px;color:var(--faint)}
+.rank-row{display:flex;align-items:center;gap:5px;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:9.5px;color:var(--muted)}
+.rank-row:last-child{border-bottom:0}
+.rank-row .rank-no{width:18px;height:18px;border-radius:6px;font-size:10px}
+.rank-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.rank-row b{font-size:10.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.rank-row small{font-size:7.5px;color:var(--faint)}
+@media (max-width:600px){
+  .ranking-carousel{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .ranking-carousel::-webkit-scrollbar{display:none}
+  .ranking-carousel .stat-mini{flex:0 0 82%;scroll-snap-align:start}
+}
+
+/* collapsible participation days */
+.day-fold{margin-top:2px;border:1px solid var(--line);border-radius:10px;background:#fffdf7;overflow:hidden}
+.day-fold summary{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 10px;font-size:10px;color:var(--muted);cursor:pointer;list-style:none;
+}
+.day-fold summary::-webkit-details-marker{display:none}
+.day-fold summary::after{content:"▾";color:var(--gold);font-size:11px;transition:transform .18s}
+.day-fold[open] summary::after{transform:rotate(180deg)}
+.day-fold .day-list{padding:0 10px 10px}
+
+/* M-League rules */
+.mleague-rules summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;margin-bottom:0}
+.mleague-rules summary::-webkit-details-marker{display:none}
+.mleague-rules summary span{font-size:12px;color:var(--faint)}
+.mleague-rules[open] summary span{transform:rotate(180deg)}
+.mleague-rules ul{margin:10px 0 0;padding-left:18px;font-size:10.5px;line-height:1.75;color:var(--muted)}
+.mleague-rules li{margin:4px 0}
+
 </style>
 </head>
 <body>
+
 
 
 
@@ -1286,7 +1385,11 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
             <svg viewBox="0 0 24 24"><path d="M5 21V4m0 1h11l-2.2 3.6L16 12H5"/></svg>
             <span>流局</span>
           </button>
-          <button class="seat-edit-btn" id="btnSeats" type="button">座位</button>
+          <div class="seat-quick">
+            <button class="seat-arrow" id="btnRotCCW" type="button" aria-label="逆時針更換座位" title="逆時針更換座位">↺</button>
+            <button class="seat-edit-btn" id="btnSeats" type="button">座位</button>
+            <button class="seat-arrow" id="btnRotCW" type="button" aria-label="順時針更換座位" title="順時針更換座位">↻</button>
+          </div>
         </div>
 
         <div class="seat-slot slot-right" id="slotRight"></div>
@@ -1305,7 +1408,6 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
         <h2>對局記錄</h2>
         <div class="head-tools">
           <span id="gamesMeta"></span>
-          <button class="mini-btn" id="btnExport" type="button" disabled>匯出所選 CSV</button>
         </div>
       </div>
       <div class="records-toolbar">
@@ -1317,16 +1419,13 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
           <option value="month">月份：新 → 舊</option>
           <option value="day">日：新 → 舊</option>
         </select>
-        <label class="record-check"><input id="chkAll" type="checkbox"><span>全選</span></label>
-        <span id="selectedCount" class="selected-count">已選 0 場</span>
       </div>
-      <div class="export-note" id="exportHint"></div>
       <div id="pastGames"></div>
     </section>
 
     <!-- ================= stats ================= -->
     <section class="view" id="view-stats">
-      <div class="section-head"><h2>成績統計</h2><span id="statsMeta"></span></div>
+      <div class="section-head"><h2>成績統計</h2></div>
       <div id="statsBody"></div>
     </section>
 
@@ -1369,6 +1468,19 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
         <p class="fine">M-League 預設：4 人、25,000 起、30,000 返、馬 50／10／−10／−30、東南戰、切上滿貫、無數え役滿、無飛び。錯和罰則仍沿用本 App 的 12,000 均分。</p>
       </div>
 
+      <details class="panel mleague-rules">
+        <summary class="panel-title">M-League 規則說明 <span>▾</span></summary>
+        <ul>
+          <li>4 人東南戰，25,000 點開始，30,000 點返還。</li>
+          <li>順位馬：1 位 +50、2 位 +10、3 位 −10、4 位 −30；此馬已包含返點與起點的差額。</li>
+          <li>採用切上滿貫：4 番 30 符、3 番 60 符以滿貫計算。</li>
+          <li>無數え役滿：13 番以上按三倍滿；設定可開啟「數え役滿」還原一般規則。</li>
+          <li>無飛び：負分不會立即結束，打完東南戰才結算；設定可改回「負分即結束」。</li>
+          <li>本場：榮和每本 300、自摸每本每家 100；供託 1,000 點。</li>
+          <li>本 App 保留的差異：錯和仍用 12,000 點均分（不是 −20 總分重打）；多人榮和仍可選 2–3 位；3 人麻雀不是官方 M-League 規格。</li>
+        </ul>
+      </details>
+
       <div class="panel">
         <div class="panel-title">安裝</div>
         <div class="form-row">
@@ -1393,12 +1505,12 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
         <p class="fine">QR 碼同步暫未實作；現時用密碼備份檔跨裝置傳送。</p>
       </div>
 
-      <p class="fine" style="margin:14px 2px 0">記錄保存在此裝置的瀏覽器。請定期到「記錄 → 匯出 CSV」備份。</p>
+      <p class="fine" style="margin:14px 2px 0">記錄保存在此裝置的瀏覽器。請定期到「設定 → 備份與裝置同步」備份。</p>
 
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v3.0</p>
+      <p class="version">立直麻雀計分機 · v4.0</p>
     </section>
   </main>
 
@@ -1448,10 +1560,10 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
         <div class="field-label">放銃者</div>
         <div class="chips" id="winDiscarderChips"></div>
       </div>
-      <div class="preview mini-preview" id="winStep1Preview"></div>
+      <div class="preview mini-preview" id="winStep1Preview" hidden></div>
     </div>
 
-    <div id="winStep2" hidden>
+    <div id="winStep2">
       <div class="field">
         <div class="field-label">番數 <span class="limit-badge" id="limitBadge" hidden></span></div>
         <div class="stepper-row">
@@ -1500,12 +1612,12 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
       </div>
     </div>
   </div>
-  <div class="sheet-foot" id="winFoot1">
+  <div class="sheet-foot" id="winFoot1" hidden>
     <button class="btn ghost" data-close type="button">取消</button>
     <button class="btn primary" id="btnWinNext" type="button">下一步</button>
   </div>
-  <div class="sheet-foot" id="winFoot2" hidden>
-    <button class="btn ghost" id="btnWinBack" type="button">返回</button>
+  <div class="sheet-foot" id="winFoot2">
+    <button class="btn ghost" id="btnWinBack" type="button">取消</button>
     <button class="btn primary" id="btnWinConfirm" type="button">確認結算</button>
   </div>
 </div>
@@ -1738,6 +1850,10 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
   </div>
   <div class="sheet-body">
     <p class="fine" style="margin-top:4px">更改座位會把該玩家的分數、立直／副露狀態與歷史局記錄一併移到新座位。莊家跟隨原本的莊家玩家移動，不能單獨更改。</p>
+    <div class="seat-rotator">
+      <button class="mini-btn" id="seatRotCCW" type="button">↺ 逆時針</button>
+      <button class="mini-btn" id="seatRotCW" type="button">↻ 順時針</button>
+    </div>
     <div id="seatRows" class="seat-rows"></div>
   </div>
   <div class="sheet-foot">
@@ -1890,14 +2006,11 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     <button class="icon-btn" data-close aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="sheet-body">
-    <div class="seg four" id="tableTabs">
-      <button data-t="child-ron" type="button" class="active">子榮和</button>
-      <button data-t="child-tsumo" type="button">子自摸</button>
-      <button data-t="dealer-ron" type="button">親榮和</button>
-      <button data-t="dealer-tsumo" type="button">親自摸</button>
+    <div class="fu-table-wrap" id="scoreTableWrap">
+      <img class="fu-table-img" src="fu-table-parent.png" alt="親家符數點數表">
+      <img class="fu-table-img" src="fu-table-child.png" alt="子家符數點數表">
     </div>
-    <div class="table-scroll" id="scoreTableWrap"></div>
-    <p class="fine">子自摸：上為閑家、下為莊家。20 符只限平和自摸；25 符只限七對子。表格可左右滑動。</p>
+    <p class="fine">20 符只限平和自摸；25 符只限七對子；不存在的番／符組合不能選。M-League 切上滿貫時，4 番 30 符、3 番 60 符會按滿貫計算。</p>
   </div>
 </div>
 
@@ -2230,8 +2343,7 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
-</script>
-<script>
+</script><script>
 (function(){
   'use strict';
 
@@ -2597,7 +2709,6 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
   var analysisTab = 'all';
   var recordFilter = { year: null, month: null };
   var recordSort = 'newest';
-  var recordSelected = {};
   var calYear = new Date().getFullYear();
   var editRoundIndex = null;
   var drawSel = [];
@@ -2667,6 +2778,7 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     $$('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + name); });
     $$('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.view === name); });
     $('#startbar').style.display = (!state.game && name === 'roster') ? '' : 'none';
+    document.body.classList.toggle('game-live', name === 'game');
   }
 
   function renderRoster(){
@@ -2746,7 +2858,7 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
       var visual = st === 'riichi'
         ? '<div class="state-visual riichi"><span class="riichi-stick" aria-hidden="true"></span><span>立直</span></div>'
         : st === 'open'
-          ? '<div class="state-visual open"><span class="meld-icon" aria-hidden="true"><i>吃</i><i>碰</i></span><span>副露</span></div>'
+          ? '<div class="state-visual open"><span class="open-tiles" aria-hidden="true"><i></i><i></i><i></i></span><span>副露</span></div>'
           : '<div class="state-visual closed">默聽</div>';
       return '<div class="gcard vertical seat-' + i + (dealer ? ' is-dealer' : '') + flash + '" data-i="' + i + '">'
         + '<div class="gcard-top"><span class="seat-badge">' + SEATS[i] + '</span>'
@@ -2851,10 +2963,6 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     return list;
   }
 
-  function selectedGames(){
-    return state.games.filter(function(g){ return !!recordSelected[String(g.id)]; });
-  }
-
   function calendarLabel(){
     if (!recordFilter.year) return '月曆：全部';
     return '月曆：' + recordFilter.year + '年' + (recordFilter.month ? ' ' + recordFilter.month + '月' : '');
@@ -2862,33 +2970,10 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
 
   function renderLog(){
     var list = recordGames();
-    var sel = selectedGames();
-    var blocked = !!state.game;
     var total = state.games.length;
     $('#gamesMeta').textContent = recordFilter.year ? (list.length + ' / ' + total + ' 場') : (total + ' 場');
-    $('#btnExport').disabled = blocked || !sel.length;
-    $('#btnExport').textContent = sel.length ? '匯出所選 (' + sel.length + ') CSV' : '匯出所選 CSV';
     $('#btnCalendar').textContent = calendarLabel();
     $('#sortRecords').value = recordSort;
-    $('#selectedCount').textContent = '已選 ' + sel.length + ' 場';
-    var filteredIds = list.map(function(g){ return String(g.id); });
-    var selectedFiltered = filteredIds.filter(function(id){ return recordSelected[id]; });
-    var chkAll = $('#chkAll');
-    chkAll.checked = filteredIds.length > 0 && selectedFiltered.length === filteredIds.length;
-    chkAll.indeterminate = selectedFiltered.length > 0 && selectedFiltered.length < filteredIds.length;
-    chkAll.disabled = !filteredIds.length;
-
-    var hint = $('#exportHint');
-    hint.className = 'export-note' + (blocked ? ' locked' : '');
-    hint.textContent = blocked
-      ? (state.game && state.game.paused
-          ? '對局暫停中：結束並記錄對局後才可匯出 CSV。'
-          : '對局進行中：結束並記錄對局後才可匯出 CSV。')
-      : !total
-        ? '完成一場對局後即可匯出 CSV。'
-        : !sel.length
-          ? '勾選要匯出的對局；選兩場或以上會分成獨立 CSV 放入 ZIP。點擊對局可查看詳情。'
-          : '已選 ' + sel.length + ' 場；' + (sel.length === 1 ? '會直接下載一個 CSV。' : '會下載一個 ZIP，內含每場獨立 CSV。');
 
     var past = $('#pastGames');
     if (!total){
@@ -2915,10 +3000,8 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
           + '</div>';
       }).join('');
       var duration = game.durationMs ? formatDuration(game.durationMs) : '';
-      var checked = recordSelected[String(game.id)] ? ' checked' : '';
       return '<div class="game-card log-card" data-gid="' + esc(game.id) + '" role="button" tabindex="0">'
         + '<div class="game-card-head">'
-        + '<label class="record-sel"><input type="checkbox" data-sel="' + esc(game.id) + '"' + checked + '></label>'
         + '<span class="game-date">' + date + '</span>'
         + '<span class="game-badge">' + game.rounds.length + ' 局' + (duration ? ' · ' + duration : '') + '</span>'
         + '<span class="game-chevron">›</span></div>'
@@ -3074,9 +3157,9 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     { key: 'openRonRate', label: '副露・榮和率', type: 'pct' },
     { key: 'closedTsumoRate', label: '默聽・自摸率', type: 'pct' },
     { key: 'closedRonRate', label: '默聽・榮和率', type: 'pct' },
-    { key: 'dealInRate', label: '放銃率', type: 'pct', lower: true },
+    { key: 'dealInRate', label: '放銃率', type: 'pct' },
     { key: 'winRate', label: '平均和牌率', type: 'pct' },
-    { key: 'avgDealInPoints', label: '平均放銃點', type: 'pts', lower: true },
+    { key: 'avgDealInPoints', label: '平均放銃點', type: 'pts' },
     { key: 'avgTsumoPoints', label: '平均自摸和牌點', type: 'pts' },
     { key: 'avgRonPoints', label: '平均榮和和牌點', type: 'pts' },
     { key: 'tsumoCount', label: '總自摸次數', type: 'count' },
@@ -3111,15 +3194,19 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     var list = stats.map(function(s, i){ return { i: i, v: s[def.key] }; }).filter(function(x){ return x.v != null; });
     list.sort(function(a, b){ return def.lower ? a.v - b.v : b.v - a.v; });
     var ranks = {};
-    list.forEach(function(x, pos){ ranks[x.i] = pos + 1; });
+    list.forEach(function(x, pos){
+      var prev = list[pos - 1];
+      ranks[x.i] = (prev && prev.v === x.v) ? ranks[prev.i] : pos + 1;
+    });
     return ranks;
   }
 
   function chartSvg(game){
     var n = game.names.length;
-    if (!game.rounds || !game.rounds.length) return '<div class="analysis-empty">此局沒有分數記錄。</div>';
+    var rounds = game.rounds || [];
+    if (!rounds.length) return '<div class="analysis-empty">此局沒有分數記錄。</div>';
     var series = game.names.map(function(){ return [Number(game.start) || 0]; });
-    (game.rounds || []).forEach(function(r){
+    rounds.forEach(function(r){
       for (var i = 0; i < n; i++){
         var last = series[i][series[i].length - 1];
         var val = r.scoresAfter && r.scoresAfter[i] != null ? r.scoresAfter[i] : last;
@@ -3134,39 +3221,40 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     var pad = (max - min) * 0.12;
     min -= pad; max += pad;
 
-    var W = 340, H = 180, L = 38, R = 12, T = 14, B = 30;
+    var W = 340, H = 210, L = 38, R = 10, T = 22, B = 38;
     var count = series[0].length;
-    function x(v){ return L + ((v - min) / (max - min)) * (W - L - R); }
-    function y(i){ return T + ((count - 1 - i) / Math.max(1, count - 1)) * (H - T - B); }
+    function x(i){ return L + (count <= 1 ? 0 : (i / (count - 1)) * (W - L - R)); }
+    function y(v){ return T + ((max - v) / (max - min)) * (H - T - B); }
     var colors = ['#5b95f5', '#e56f61', '#5fae8c', '#9b7bd4'];
 
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="分數與局數走勢圖">';
-    for (var gy = 0; gy <= 3; gy++){
-      var yy = T + (gy / 3) * (H - T - B);
-      svg += '<line x1="' + L + '" y1="' + yy + '" x2="' + (W - R) + '" y2="' + yy + '" stroke="rgba(120,130,120,.22)"/>';
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="分數走勢圖">';
+    for (var gy = 0; gy <= 4; gy++){
+      var yy = T + (gy / 4) * (H - T - B);
+      svg += '<line x1="' + L + '" y1="' + yy + '" x2="' + (W - R) + '" y2="' + yy + '" stroke="rgba(120,130,120,.2)"/>';
     }
-    for (var gx = 0; gx <= 3; gx++){
-      var xx = L + (gx / 3) * (W - L - R);
-      svg += '<line x1="' + xx + '" y1="' + T + '" x2="' + xx + '" y2="' + (H - B) + '" stroke="rgba(120,130,120,.16)"/>';
+    for (var gx = 0; gx <= 4; gx++){
+      var xx = L + (gx / 4) * (W - L - R);
+      svg += '<line x1="' + xx + '" y1="' + T + '" x2="' + xx + '" y2="' + (H - B) + '" stroke="rgba(120,130,120,.14)"/>';
     }
     series.forEach(function(arr, i){
-      var pts = arr.map(function(v, idx){ return x(v).toFixed(1) + ',' + y(idx).toFixed(1); }).join(' ');
+      var pts = arr.map(function(v, idx){ return x(idx).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
       svg += '<polyline points="' + pts + '" fill="none" stroke="' + colors[i] + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
-      var lx = x(arr[arr.length - 1]), ly = y(arr.length - 1);
-      svg += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="2.6" fill="' + colors[i] + '"/>';
+      var lx = x(arr.length - 1), ly = y(arr[arr.length - 1]);
+      svg += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="2.8" fill="' + colors[i] + '"/>';
     });
+    // y-axis: scores
     for (var gi = 0; gi <= 4; gi++){
       var val = min + (max - min) * (gi / 4);
-      var tx = L + (gi / 4) * (W - L - R);
-      svg += '<text x="' + tx.toFixed(1) + '" y="' + (H - 13) + '" fill="#65756b" font-size="6.5" text-anchor="middle">' + fmt(Math.round(val / 1000)) + 'k</text>';
+      var ty = y(val);
+      svg += '<text x="' + (L - 5) + '" y="' + (ty + 2.2).toFixed(1) + '" fill="#65756b" font-size="6.5" text-anchor="end">' + fmt(Math.round(val / 1000)) + 'k</text>';
     }
-    for (var r = 0; r <= 4; r++){
-      var ri = Math.round((count - 1) * (r / 4));
-      var ty = y(ri);
-      svg += '<text x="' + (L - 5) + '" y="' + (ty + 2.2).toFixed(1) + '" fill="#65756b" font-size="6.5" text-anchor="end">' + (ri === 0 ? '0' : ri + '局') + '</text>';
-    }
-    svg += '<text x="' + (W - R) + '" y="' + (H - 3) + '" fill="#65756b" font-size="6.5" text-anchor="end">分數 →</text>';
-    svg += '<text x="4" y="' + (T + 4) + '" fill="#65756b" font-size="6.5">↑ 局數</text>';
+    // x-axis: each round label (東1局 / 南1局 ...)
+    rounds.forEach(function(r, idx){
+      var px = x(idx + 1), py = H - 10;
+      svg += '<text x="' + px.toFixed(1) + '" y="' + py + '" fill="#65756b" font-size="5.6" text-anchor="middle">' + esc(r.label || '') + '</text>';
+    });
+    svg += '<text x="' + (W - R) + '" y="' + (H - 2) + '" fill="#65756b" font-size="6" text-anchor="end">局數 →</text>';
+    svg += '<text x="4" y="9" fill="#65756b" font-size="6.5">↑ 分數</text>';
     svg += '</svg>';
 
     var legend = game.names.map(function(name, i){
@@ -3179,7 +3267,7 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     var data = computeMatchStats(game);
     var stats = data.stats;
     var html = chartSvg(game);
-    html += '<p class="fine">橫軸是分數、縱軸是局數（0＝開始）；每一段左右移動就是該局分數落差。</p>';
+    html += '<p class="fine">橫軸是局數（每局標示東／南／西／北局數），縱軸是分數。</p>';
     METRIC_GROUPS.forEach(function(group, gi){
       html += '<details class="metric-group"' + (gi === 0 ? ' open' : '') + '><summary><span>' + group.title + '</span><small>' + group.defs.length + ' 項</small></summary><div class="mg-body">';
       html += '<table class="metric-table"><thead><tr><th>指標</th>';
@@ -3198,7 +3286,7 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
       });
       html += '</tbody></table></div></details>';
     });
-    html += '<p class="fine">排名為該場各玩家比較；放銃率與平均放銃點越低越好。平均連莊次數＝每次擔任莊家的平均連續局數。</p>';
+    html += '<p class="fine">排名為該場各玩家比較；放銃率與平均放銃點同樣由高至低排名；同數據會得到相同排名。平均連莊次數＝每次擔任莊家的平均連續局數。</p>';
     return html;
   }
 
@@ -3510,7 +3598,7 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     var stats = {};
     roster.forEach(function(p){
       stats[p.id] = {
-        id: p.id, name: p.name, games: 0, hands: 0, wins: 0, tsumo: 0, ron: 0, dealins: 0,
+        id: p.id, name: p.name, games: 0, hands: 0, wins: 0, tsumo: 0, ron: 0, dealins: 0, dealInPoints: 0,
         places: [], pt: 0, winPoints: 0, chombo: 0,
         ptVals: [], scoreVals: [], gameRefs: [],
         firsts: 0, lasts: 0, renchan: 0,
@@ -3561,7 +3649,10 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
 
         if ((r.t === 'win' && r.mode === 'ron') || r.t === 'multi'){
           var d = stats[ids[r.discarder]];
-          if (d) d.dealins++;
+          if (d){
+            d.dealins++;
+            d.dealInPoints += r.deltas && r.deltas[r.discarder] ? Math.max(0, -r.deltas[r.discarder]) : 0;
+          }
         }
 
         if (r.states){
@@ -3615,6 +3706,12 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
       }
     });
 
+    Object.keys(stats).forEach(function(id){
+      var s = stats[id];
+      s.avgWinPoints = s.wins ? s.winPoints / s.wins : null;
+      s.avgDealInPoints = s.dealins ? s.dealInPoints / s.dealins : null;
+    });
+
     return { stats: stats, roster: roster, totalHands: totalHands, totalWins: totalWins, totalWinPoints: totalWinPoints };
   }
 
@@ -3641,7 +3738,7 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     var cRate = pct(s.stateHands.closed, stTotal);
     var winRate = pct(s.wins, s.hands);
     var dealRate = pct(s.dealins, s.hands);
-    var highAvg = s.highWinGames ? s.highWinSum / s.highWinGames : null;
+    var highAvg = s.avgWinPoints;
     var style;
     if (oRate != null && oRate >= 35) style = '偏副露速攻型';
     else if (rRate != null && rRate >= 45) style = '偏立直進攻型';
@@ -3662,29 +3759,30 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     return { style: style, advice: advice };
   }
 
-  function renderStatMini(p, s){
-    var maxPt = maxOf(s.ptVals), minPt = minOf(s.ptVals);
-    var maxScore = maxOf(s.scoreVals), minScore = minOf(s.scoreVals);
-    var highAvg = s.highWinGames ? s.highWinSum / s.highWinGames : null;
-    var lowAvg = s.lowWinGames ? s.lowWinSum / s.lowWinGames : null;
-    return '<div class="stat-mini">'
-      + '<div class="sm-head"><b>' + esc(p.name) + '</b><span>' + s.games + ' 場 · ' + s.hands + ' 局</span></div>'
-      + '<div class="sm-row"><span>最高積分</span><b>' + (maxPt == null ? '—' : (maxPt > 0 ? '+' : '') + maxPt.toFixed(1) + ' pt') + '</b><small>' + s.hands + ' 局</small></div>'
-      + '<div class="sm-row"><span>最低積分</span><b>' + (minPt == null ? '—' : (minPt > 0 ? '+' : '') + minPt.toFixed(1) + ' pt') + '</b><small>' + s.hands + ' 局</small></div>'
-      + '<div class="sm-row"><span>最高素點</span><b>' + (maxScore == null ? '—' : fmt(maxScore)) + '</b></div>'
-      + '<div class="sm-row"><span>最低素點</span><b>' + (minScore == null ? '—' : fmt(minScore)) + '</b></div>'
-      + '<div class="sm-row"><span>平均最高總糊牌點數</span><b>' + (highAvg == null ? '—' : fmt(Math.round(highAvg))) + '</b></div>'
-      + '<div class="sm-row"><span>平均最低總糊牌點數</span><b>' + (lowAvg == null ? '—' : fmt(Math.round(lowAvg))) + '</b></div>'
-      + '<div class="sm-row"><span>一位次數</span><b>' + s.firsts + '</b><small>末位 ' + s.lasts + '</small></div>'
+  function metricRankCard(title, values, dir, formatValue, unit){
+    var rows = values.filter(function(x){ return x.v != null; });
+    rows.sort(function(a, b){ return dir === 'asc' ? a.v - b.v : b.v - a.v; });
+    rows.forEach(function(x, pos){
+      var prev = rows[pos - 1];
+      x.rank = (prev && prev.v === x.v) ? prev.rank : pos + 1;
+    });
+    var top = rows.filter(function(x){ return x.rank <= 3; }).slice(0, 6);
+    if (!top.length) return '';
+    return '<div class="stat-mini metric-rank-card">'
+      + '<div class="rank-head"><b>' + title + '</b><small>全體排名</small></div>'
+      + top.map(function(x){
+        return '<div class="rank-row"><span class="rank-no">' + x.rank + '</span>'
+          + '<span class="rank-name">' + esc(x.p.name) + '</span>'
+          + '<b>' + formatValue(x.v) + '</b><small>' + x.s.hands + ' 局</small></div>';
+      }).join('')
       + '</div>';
   }
 
   function renderStats(){
     var res = collectStats();
     var withGames = res.roster.filter(function(p){ return res.stats[p.id] && res.stats[p.id].games > 0; });
-    $('#statsMeta').textContent = withGames.length ? withGames.length + ' 位玩家 · ' + state.games.length + ' 場' : '尚無資料';
     if (!withGames.length){
-      $('#statsBody').innerHTML = '<div class="empty" style="margin-top:14px">完成第一場對局後，這裡會出現玩家摘要、總對局分析、參與日期與風格評估。</div>';
+      $('#statsBody').innerHTML = '<div class="empty" style="margin-top:14px">完成第一場對局後，這裡會出現全體排名、玩家詳細分析、參與過的對局與風格評估。</div>';
       return;
     }
 
@@ -3692,17 +3790,54 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
       return (g.rounds || []).some(function(r){ return r.t !== 'chombo' && !r.states; });
     });
 
-    var html = '<div class="mini-carousel" id="statCarousel">';
-    withGames.forEach(function(p){ html += renderStatMini(p, res.stats[p.id]); });
-    html += '</div><div class="carousel-hint">左右滑動查看其他玩家</div>';
+    var ptRows = withGames.map(function(p){
+      var s = res.stats[p.id];
+      return { p: p, s: s, v: maxOf(s.ptVals) };
+    });
+    var lowPtRows = withGames.map(function(p){
+      var s = res.stats[p.id];
+      return { p: p, s: s, v: minOf(s.ptVals) };
+    });
+    var winRows = withGames.map(function(p){
+      var s = res.stats[p.id];
+      return { p: p, s: s, v: s.avgWinPoints };
+    });
+    var dealRows = withGames.map(function(p){
+      var s = res.stats[p.id];
+      return { p: p, s: s, v: s.avgDealInPoints };
+    });
+    var highScoreRows = withGames.map(function(p){
+      var s = res.stats[p.id];
+      return { p: p, s: s, v: maxOf(s.scoreVals) };
+    });
+    var lowScoreRows = withGames.map(function(p){
+      var s = res.stats[p.id];
+      return { p: p, s: s, v: minOf(s.scoreVals) };
+    });
+    var firstRows = withGames.map(function(p){
+      var s = res.stats[p.id];
+      return { p: p, s: s, v: s.firsts };
+    });
+    var lastRows = withGames.map(function(p){
+      var s = res.stats[p.id];
+      return { p: p, s: s, v: s.lasts };
+    });
+    var html = '<div class="ranking-carousel" id="rankCarousel">';
+    html += metricRankCard('最高積分', ptRows, 'desc', function(v){ return (v > 0 ? '+' : '') + v.toFixed(1) + ' pt'; });
+    html += metricRankCard('最低積分', lowPtRows, 'asc', function(v){ return (v > 0 ? '+' : '') + v.toFixed(1) + ' pt'; });
+    html += metricRankCard('平均和牌點數', winRows, 'desc', function(v){ return fmt(Math.round(v)); });
+    html += metricRankCard('平均出銃點數', dealRows, 'desc', function(v){ return fmt(Math.round(v)); });
+    html += metricRankCard('最高素點', highScoreRows, 'desc', function(v){ return fmt(v); });
+    html += metricRankCard('最低素點', lowScoreRows, 'asc', function(v){ return fmt(v); });
+    html += metricRankCard('一位次數', firstRows, 'desc', function(v){ return String(v); });
+    html += metricRankCard('末位次數', lastRows, 'asc', function(v){ return String(v); });
+    html += '</div><div class="carousel-hint">各項全體排名 1–3；手機可左右滑動，電腦以方格顯示</div>';
 
     html += withGames.map(function(p, pi){
       var s = res.stats[p.id];
       var stTotal = s.stateHands.riichi + s.stateHands.open + s.stateHands.closed;
       var avgPlace = avgOf(s.places);
       var pt = Math.round(s.pt * 10) / 10;
-      var highAvg = s.highWinGames ? s.highWinSum / s.highWinGames : null;
-      var lowAvg = s.lowWinGames ? s.lowWinSum / s.lowWinGames : null;
       var maxScore = maxOf(s.scoreVals), minScore = minOf(s.scoreVals);
       var tsumoRate = pct(s.tsumo, s.hands);
       var ronRate = pct(s.ron, s.hands);
@@ -3710,9 +3845,10 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
       var refs = s.gameRefs.slice().sort(function(a, b){ return new Date(b.date) - new Date(a.date); });
       var days = refs.map(function(ref){
         var d = new Date(ref.date);
-        var label = d.getFullYear() + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2);
+        var label = d.getFullYear() + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
         return '<button class="day-btn" data-gid="' + esc(ref.id) + '" type="button">' + label + ' <small>' + esc((ref.pt > 0 ? '+' : '') + ref.pt.toFixed(1)) + '</small></button>';
       }).join('');
+      var dayFold = '<details class="day-fold"' + (refs.length <= 4 ? ' open' : '') + '><summary>參與過的對局（' + refs.length + ' 場）</summary><div class="day-list">' + days + '</div></details>';
       return '<details class="stat-player"' + (pi === 0 ? ' open' : '') + '>'
         + '<summary><b>' + esc(p.name) + '</b><span>' + s.games + ' 場 · ' + s.hands + ' 局 · 平均 ' + (avgPlace == null ? '—' : avgPlace.toFixed(2)) + ' · ' + (pt > 0 ? '+' : '') + pt.toFixed(1) + ' pt</span></summary>'
         + '<div class="stat-detail-body">'
@@ -3724,15 +3860,15 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
         + '<div class="pm"><span>總默聽率</span><b>' + rateText(pct(s.stateHands.closed, stTotal)) + '</b></div>'
         + '<div class="pm"><span>總自摸率</span><b>' + rateText(tsumoRate) + '</b></div>'
         + '<div class="pm"><span>總榮和率</span><b>' + rateText(ronRate) + '</b></div>'
-        + '<div class="pm"><span>平均最高總糊牌點數</span><b>' + (highAvg == null ? '—' : fmt(Math.round(highAvg))) + '</b></div>'
-        + '<div class="pm"><span>平均最低總糊牌點數</span><b>' + (lowAvg == null ? '—' : fmt(Math.round(lowAvg))) + '</b></div>'
+        + '<div class="pm"><span>平均和牌點數</span><b>' + (s.avgWinPoints == null ? '—' : fmt(Math.round(s.avgWinPoints))) + '</b></div>'
+        + '<div class="pm"><span>平均出銃點數</span><b>' + (s.avgDealInPoints == null ? '—' : fmt(Math.round(s.avgDealInPoints))) + '</b></div>'
         + '<div class="pm"><span>最高素點</span><b>' + (maxScore == null ? '—' : fmt(maxScore)) + '</b></div>'
         + '<div class="pm"><span>最低素點</span><b>' + (minScore == null ? '—' : fmt(minScore)) + '</b></div>'
         + '<div class="pm"><span>一位次數</span><b>' + s.firsts + '</b></div>'
         + '<div class="pm"><span>末位次數</span><b>' + s.lasts + '</b></div>'
         + '<div class="pm"><span>連莊次數</span><b>' + s.renchan + '</b></div>'
         + '</div>'
-        + '<div class="player-days"><h4>參與過的對局</h4><div class="day-list">' + days + '</div></div>'
+        + '<div class="player-days"><h4>參與過的對局</h4>' + dayFold + '</div>'
         + '<div class="style-eval"><h4>風格評估</h4><p><b>' + esc(ev.style) + '</b></p><p>' + esc(ev.advice) + '</p><small>根據目前統計自動生成，僅供參考。</small></div>'
         + '</div></details>';
     }).join('');
@@ -3985,64 +4121,66 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
       }).join('');
     }
 
-    var st = g.states[winDraft.winner];
-    var stateText = st === 'riichi' ? '立直' : st === 'open' ? '副露' : '默聽';
-    var discarderName = winDraft.discarder != null ? g.names[winDraft.discarder] : null;
-    $('#winStep1Preview').innerHTML = winDraft.mode === 'tsumo'
-      ? '<span class="eyebrow">自摸</span><b>' + esc(name) + '</b><small>' + (winDraft.winner === g.dealer ? '莊家自摸' : '閑家自摸') + ' · ' + stateText + '</small>'
-      : '<span class="eyebrow">榮和</span><b>' + esc(name) + '</b><small>放銃：' + (discarderName ? esc(discarderName) : '<span style="color:var(--gold)">請選擇</span>') + ' · ' + stateText + '</small>';
+    // One-screen scoring: mode/discarder and han/fu are visible together.
+    $('#winStep1').hidden = false;
+    $('#winStep2').hidden = false;
+    $('#winStep1Preview').hidden = true;
+    $('#winFoot1').hidden = true;
+    $('#winFoot2').hidden = false;
+    $('#btnWinBack').textContent = '取消';
 
-    $('#winStep1').hidden = winStep !== 1;
-    $('#winStep2').hidden = winStep !== 2;
-    $('#winFoot1').hidden = winStep !== 1;
-    $('#winFoot2').hidden = winStep !== 2;
-
-    if (winStep === 2){
-      var rules = rulesFor(g);
-      var freeFu = winDraft.han != null && winDraft.han >= 5;
-      $('#hanVal').textContent = winDraft.han == null ? '—' : winDraft.han;
-      var limit = winDraft.han == null ? null : C.limitName(winDraft.han, winDraft.fu, rules);
-      var badge = $('#limitBadge');
-      badge.textContent = limit || '';
-      badge.hidden = !limit;
-      $$('#hanPresets [data-han-set]').forEach(function(b){ b.classList.toggle('active', winDraft.han != null && +b.dataset.hanSet === winDraft.han); });
-      $$('#hanPresets [data-han-set="13"]').forEach(function(b){ b.hidden = !rules.kazoeYakuman; });
-      $('#fuField').hidden = freeFu;
-      $('#btnFuHelper').hidden = freeFu;
-      $('#fuHint').textContent = freeFu
-        ? '已達滿貫或以上，符數不影響點數，無需選擇。'
-        : winDraft.han === 4
-          ? '4 番 30 符以上為滿貫（切上滿貫）；20／25 符需自行選擇。'
-          : winDraft.han === 3
-            ? '3 番 60 符以上為滿貫（切上滿貫）。'
-            : winDraft.han == null
-              ? '請先選番數。'
-              : '符數會影響點數，請選擇。';
-      $('#fuChips').innerHTML = FU_LIST.map(function(f){
-        return '<button class="chip' + (winDraft.fu != null && f === winDraft.fu ? ' active' : '') + '" data-fu="' + f + '" type="button">' + f + '</button>';
-      }).join('');
-      $('#honbaVal').textContent = winDraft.honba;
-      $('#stickVal').textContent = g.sticks;
-      updateWinPreview();
-    } else {
-      $('#btnWinNext').disabled = winDraft.mode === 'ron' && winDraft.discarder == null;
+    var rules = rulesFor(g);
+    var freeFu = winDraft.han != null && winDraft.han >= 5;
+    if (!freeFu && winDraft.fu != null && !C.validCombo(winDraft.han || 0, winDraft.fu, winDraft.mode === 'tsumo')){
+      winDraft.fu = null;
     }
+
+    $('#hanVal').textContent = winDraft.han == null ? '—' : winDraft.han;
+    var limit = winDraft.han == null ? null : C.limitName(winDraft.han, winDraft.fu, rules);
+    var badge = $('#limitBadge');
+    badge.textContent = limit || '';
+    badge.hidden = !limit;
+    $$('#hanPresets [data-han-set]').forEach(function(b){ b.classList.toggle('active', winDraft.han != null && +b.dataset.hanSet === winDraft.han); });
+    $$('#hanPresets [data-han-set="13"]').forEach(function(b){ b.hidden = !rules.kazoeYakuman; });
+
+    $('#fuField').hidden = freeFu;
+    $('#btnFuHelper').hidden = freeFu;
+    $('#fuHint').textContent = freeFu
+      ? '已達滿貫或以上，符數不影響點數，無需選擇。'
+      : winDraft.han == null
+        ? '請先選擇番數；不存在的符數會變灰，不能選擇。'
+        : winDraft.han === 1
+          ? '1 番不可選 20／25 符；20 符只限平和自摸，25 符只限七對子。'
+          : '20 符只限平和自摸；25 符只限七對子；不合法的符數會變灰。';
+    $('#fuChips').innerHTML = FU_LIST.map(function(f){
+      var valid = winDraft.han != null && C.validCombo(winDraft.han, f, winDraft.mode === 'tsumo');
+      return '<button class="chip' + (winDraft.fu != null && f === winDraft.fu ? ' active' : '') + '" data-fu="' + f + '" type="button"' + (valid ? '' : ' disabled') + '>' + f + '</button>';
+    }).join('');
+    $('#honbaVal').textContent = winDraft.honba;
+    $('#stickVal').textContent = g.sticks;
+    updateWinPreview();
   }
 
   function updateWinPreview(){
     if (!winDraft) return;
     var g = state.game, n = g.playerIds.length;
+    var tsumo = winDraft.mode === 'tsumo';
     var freeFu = winDraft.han != null && winDraft.han >= 5;
-    if (winDraft.han == null || (!freeFu && winDraft.fu == null)){
+    var fu = freeFu ? 30 : winDraft.fu;
+    var missing = '';
+    if (winDraft.han == null) missing = '請選擇番數';
+    else if (!freeFu && winDraft.fu == null) missing = '請選擇符數';
+    else if (!freeFu && !C.validCombo(winDraft.han, winDraft.fu, tsumo)) missing = '此番數不能配這個符數';
+    else if (!tsumo && winDraft.discarder == null) missing = '請選擇放銃者';
+    if (missing){
       $('#winPreviewTotal').textContent = '—';
-      $('#winPreviewSub').textContent = winDraft.han == null ? '請選擇番數' : '請選擇符數';
+      $('#winPreviewSub').textContent = missing;
       $('#winPreviewBreak').innerHTML = '';
       $('#btnWinConfirm').disabled = true;
       return;
     }
     $('#btnWinConfirm').disabled = false;
     var rules = rulesFor(g);
-    var fu = freeFu ? 30 : winDraft.fu;
     var base = C.basePoints(winDraft.han, fu, rules);
     var total, sub;
     if (winDraft.mode === 'ron'){
@@ -4089,6 +4227,7 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     var g = state.game, n = g.playerIds.length;
     var freeFu = winDraft.han != null && winDraft.han >= 5;
     if (winDraft.han == null || (!freeFu && winDraft.fu == null)){ toast('請選擇番數與符數'); return null; }
+    if (!freeFu && !C.validCombo(winDraft.han, winDraft.fu, winDraft.mode === 'tsumo')){ toast('此番數不能配這個符數'); return null; }
     if (winDraft.mode === 'ron' && winDraft.discarder == null){ toast('請選擇放銃者'); return null; }
     var rules = rulesFor(g);
     var fu = freeFu ? 30 : winDraft.fu;
@@ -4535,36 +4674,7 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
   }
 
   /* ============================================================ score table */
-  function renderScoreTable(){
-    var dealer = tableType.indexOf('dealer') === 0;
-    var tsumo = tableType.indexOf('tsumo') > 0;
-    var rules = rulesFor(state.game);
-    var hans = [1,2,3,4,5,6,7,8,9,10,11,12,13];
-    var html = '<table class="score-table"><thead><tr><th>符</th>'
-      + hans.map(function(h){ return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>';
-    FU_LIST.forEach(function(fu){
-      html += '<tr><th>' + fu + '</th>';
-      hans.forEach(function(han){
-        if (!C.validCombo(han, fu, tsumo)){
-          html += '<td class="na">—</td>';
-          return;
-        }
-        var cls = C.limitName(han, fu, rules) ? 'limit' : '';
-        if (!tsumo){
-          html += '<td class="' + cls + '">' + fmt(C.ronPoints(han, fu, dealer, 0, 0, rules)) + '</td>';
-        } else {
-          var p = C.tsumoPayments(han, fu, dealer, 0, rules);
-          html += dealer
-            ? '<td class="' + cls + '">' + fmt(p.dealer) + '</td>'
-            : '<td class="' + cls + '">' + fmt(p.other) + '<small>' + fmt(p.dealer) + '</small></td>';
-        }
-      });
-      html += '</tr>';
-    });
-    html += '</tbody></table>';
-    $('#scoreTableWrap').innerHTML = html;
-    $$('#tableTabs button').forEach(function(b){ b.classList.toggle('active', b.dataset.t === tableType); });
-  }
+  function renderScoreTable(){ /* static fu-table images are used */ }
 
   /* ============================================================== install */
   function downloadFile(data, filename){
@@ -4574,84 +4684,6 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     a.href = url; a.download = filename; a.rel = 'noopener';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
-  }
-
-  function crc32(bytes){
-    var table = crc32.table;
-    if (!table){
-      table = crc32.table = [];
-      for (var i = 0; i < 256; i++){
-        var c = i;
-        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-        table[i] = c >>> 0;
-      }
-    }
-    var crc = 0xFFFFFFFF;
-    for (var j = 0; j < bytes.length; j++) crc = table[(crc ^ bytes[j]) & 0xFF] ^ (crc >>> 8);
-    return (crc ^ 0xFFFFFFFF) >>> 0;
-  }
-
-  function zipStore(files){
-    var enc = new TextEncoder();
-    var now = new Date();
-    var dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() / 2) & 31);
-    var dosDate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
-    var parts = [], central = [], offset = 0;
-    files.forEach(function(f){
-      var name = enc.encode(f.name);
-      var data = enc.encode(f.data);
-      var crc = crc32(data);
-      var local = new Uint8Array(30 + name.length);
-      var dv = new DataView(local.buffer);
-      dv.setUint32(0, 0x04034b50, true);
-      dv.setUint16(4, 20, true);
-      dv.setUint16(6, 0x0800, true);
-      dv.setUint16(8, 0, true);
-      dv.setUint16(10, dosTime, true);
-      dv.setUint16(12, dosDate, true);
-      dv.setUint32(14, crc, true);
-      dv.setUint32(18, data.length, true);
-      dv.setUint32(22, data.length, true);
-      dv.setUint16(26, name.length, true);
-      dv.setUint16(28, 0, true);
-      local.set(name, 30);
-      parts.push(local, data);
-
-      var c = new Uint8Array(46 + name.length);
-      var cv = new DataView(c.buffer);
-      cv.setUint32(0, 0x02014b50, true);
-      cv.setUint16(4, 20, true);
-      cv.setUint16(6, 20, true);
-      cv.setUint16(8, 0x0800, true);
-      cv.setUint16(10, 0, true);
-      cv.setUint16(12, dosTime, true);
-      cv.setUint16(14, dosDate, true);
-      cv.setUint32(16, crc, true);
-      cv.setUint32(20, data.length, true);
-      cv.setUint32(24, data.length, true);
-      cv.setUint16(28, name.length, true);
-      cv.setUint16(30, 0, true);
-      cv.setUint16(32, 0, true);
-      cv.setUint16(34, 0, true);
-      cv.setUint16(36, 0, true);
-      cv.setUint32(38, 0, true);
-      cv.setUint32(42, offset, true);
-      c.set(name, 46);
-      central.push(c);
-      offset += local.length + data.length;
-    });
-    var centralSize = central.reduce(function(a, c){ return a + c.length; }, 0);
-    var end = new Uint8Array(22);
-    var ev = new DataView(end.buffer);
-    ev.setUint32(0, 0x06054b50, true);
-    ev.setUint16(4, 0, true);
-    ev.setUint16(6, 0, true);
-    ev.setUint16(8, files.length, true);
-    ev.setUint16(10, files.length, true);
-    ev.setUint32(12, centralSize, true);
-    ev.setUint32(16, offset, true);
-    ev.setUint16(20, 0, true);
-    return new Blob(parts.concat(central, [end]), {type:'application/zip'});
   }
 
   function shareBlob(blob, filename, mime, title, doneMsg){
@@ -4744,47 +4776,12 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     state = next;
     undoStack = [];
     detailGame = null;
-    recordSelected = {};
     recordFilter = { year: null, month: null };
     closeSheets();
     save();
     renderAll();
     showView('roster');
     toast('已匯入備份（' + state.games.length + ' 場記錄）');
-  }
-
-  function exportRecords(){
-    if (state.game){
-      toast(state.game.paused ? '對局暫停中，請先結束對局' : '對局進行中，請先結束對局');
-      return;
-    }
-    var games = selectedGames();
-    if (!games.length){ toast('請先勾選要匯出的對局'); return; }
-    var now = new Date();
-    function p(n){ return ('0' + n).slice(-2); }
-    var stamp = now.getFullYear() + '-' + p(now.getMonth() + 1) + '-' + p(now.getDate());
-
-    if (games.length === 1){
-      var g = games[0];
-      var d = new Date(g.date);
-      var date = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
-      var csv = C.buildRecordsCSV([g]);
-      var blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
-      var filename = 'riichi-match-' + date + '.csv';
-      shareBlob(blob, filename, 'text/csv;charset=utf-8', '立直麻雀對局記錄', '已匯出 1 場 · ' + g.rounds.length + ' 局');
-      return;
-    }
-
-    var files = games.map(function(game, i){
-      var d = new Date(game.date);
-      var date = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
-      return {
-        name: 'match-' + ('0' + (i + 1)).slice(-2) + '-' + date + '.csv',
-        data: C.buildRecordsCSV([game])
-      };
-    });
-    var zip = zipStore(files);
-    shareBlob(zip, 'riichi-records-' + stamp + '.zip', 'application/zip', '立直麻雀對局記錄', '已匯出 ' + games.length + ' 場（每場獨立 CSV）');
   }
 
   function isStandalone(){
@@ -4857,6 +4854,19 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     }).join('');
   }
 
+  function rotateOrder(order, dir){
+    var n = order.length;
+    var step = dir === 'cw' ? 1 : -1;
+    return order.map(function(_, i){ return order[(i + step + n) % n]; });
+  }
+
+  function rotateSeats(dir){
+    var g = state.game;
+    if (!g || g.paused) return;
+    seatDraft = { order: rotateOrder(g.names.map(function(_, i){ return i; }), dir), dealerOld: g.dealer };
+    applySeats();
+  }
+
   function applySeats(){
     var g = state.game;
     if (!g || !seatDraft) return;
@@ -4883,7 +4893,7 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     seatDraft = null;
     closeSheets();
     renderAll();
-    toast('已更新座位與莊家');
+    toast('已更新座位');
     vibrate();
   }
 
@@ -4945,6 +4955,18 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     });
 
     $('#btnSeats').addEventListener('click', openSeats);
+    $('#btnRotCW').addEventListener('click', function(){ rotateSeats('cw'); });
+    $('#btnRotCCW').addEventListener('click', function(){ rotateSeats('ccw'); });
+    $('#seatRotCW').addEventListener('click', function(){
+      if (!seatDraft) return;
+      seatDraft.order = rotateOrder(seatDraft.order, 'cw');
+      renderSeats();
+    });
+    $('#seatRotCCW').addEventListener('click', function(){
+      if (!seatDraft) return;
+      seatDraft.order = rotateOrder(seatDraft.order, 'ccw');
+      renderSeats();
+    });
     $('#seatRows').addEventListener('change', function(e){
       var sel = e.target.closest('[data-seat]');
       if (!sel || !seatDraft) return;
@@ -4994,7 +5016,7 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     });
     $('#btnWinNext').addEventListener('click', nextWin);
     $('#btnWinBack').addEventListener('click', function(){
-      if (winStep === 2){ winStep = 1; renderWin(); }
+      closeSheets();
     });
     $('#btnWinConfirm').addEventListener('click', function(){
       var p = buildWinPending();
@@ -5116,7 +5138,6 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
       }
     });
 
-    $('#btnExport').addEventListener('click', exportRecords);
     $('#btnInstall').addEventListener('click', openInstall);
 
     $('#scrim').addEventListener('click', closeSheets);
@@ -5229,14 +5250,6 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
     });
     $('#btnFuApply').addEventListener('click', applyFu);
 
-    /* table tabs */
-    $('#tableTabs').addEventListener('click', function(e){
-      var b = e.target.closest('[data-t]');
-      if (!b) return;
-      tableType = b.dataset.t;
-      renderScoreTable();
-    });
-
     $('#confirmOk').addEventListener('click', function(){
       var cb = confirmCb;
       confirmCb = null;
@@ -5244,16 +5257,8 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
       if (cb) cb();
     });
     $('#pastGames').addEventListener('click', function(e){
-      if (e.target.closest('.record-sel')) return;
       var card = e.target.closest('[data-gid]');
       if (card) openGameDetail(card.dataset.gid);
-    });
-    $('#pastGames').addEventListener('change', function(e){
-      var cb = e.target.closest('[data-sel]');
-      if (!cb) return;
-      if (cb.checked) recordSelected[String(cb.dataset.sel)] = true;
-      else delete recordSelected[String(cb.dataset.sel)];
-      renderLog();
     });
     $('#pastGames').addEventListener('keydown', function(e){
       if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -5300,12 +5305,6 @@ input:focus,select:focus{border-color:rgba(183,135,30,.55);box-shadow:0 0 0 3px 
       renderLog();
     });
     $('#btnCalendar').addEventListener('click', openCalendar);
-    $('#chkAll').addEventListener('change', function(){
-      var list = recordGames();
-      if (this.checked) list.forEach(function(g){ recordSelected[String(g.id)] = true; });
-      else list.forEach(function(g){ delete recordSelected[String(g.id)]; });
-      renderLog();
-    });
     $('#calPrev').addEventListener('click', function(){ calYear--; renderCalendar(); });
     $('#calNext').addEventListener('click', function(){ calYear++; renderCalendar(); });
     $('#calMonths').addEventListener('click', function(e){

@@ -1,9 +1,11 @@
 /* 立直麻雀 計分機 — offline cache */
-const CACHE = 'riichi-score-v5';
+const CACHE = 'riichi-score-v6';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './fu-table-parent.png',
+  './fu-table-child.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
