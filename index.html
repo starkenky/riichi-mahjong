@@ -1415,11 +1415,17 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   display:block;margin-top:3px;font-size:11.5px;line-height:1.45;
   font-weight:400;color:var(--faint);
 }
+.field.is-disabled{opacity:.45}
+.multi-head,.multi-row{grid-template-columns:1fr 78px 82px 76px}
+@media (max-width:430px){
+  .multi-head,.multi-row{grid-template-columns:1fr 66px 72px 68px}
+}
 .seat-row .seat-label small{display:block;font-size:11.5px;font-weight:500;color:var(--faint);margin-top:1px}
 
 </style>
 </head>
 <body>
+
 
 
 
@@ -1575,7 +1581,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         </div>
         <div class="rule-toggle-list">
           <label class="rule-toggle"><input id="setKiriage" type="checkbox"><span><b>切上滿貫</b><small>4 番 30 符、3 番 60 符按滿貫結算；只影響分數，不影響點數表。</small></span></label>
-          <label class="rule-toggle"><input id="setKazoe" type="checkbox"><span><b>數え役滿</b><small>13 番以上按役滿結算；關閉時最高三倍滿。</small></span></label>
+          <label class="rule-toggle"><input id="setKazoe" type="checkbox"><span><b>數え役滿</b><small>13 番以上按役滿結算；關閉時最高三倍滿。實役役滿可在和了畫面另選。</small></span></label>
           <label class="rule-toggle"><input id="setTobi" type="checkbox"><span><b>負分即結束</b><small>有人分數低於 0 點立即完場；M-League 預設關閉。</small></span></label>
         </div>
       </div>
@@ -1595,6 +1601,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           <li>順位馬：1 位 +50、2 位 +10、3 位 −10、4 位 −30；此馬已包含返點與起點的差額。</li>
           <li>採用切上滿貫：4 番 30 符、3 番 60 符以滿貫計算。</li>
           <li>無數え役滿：13 番以上按三倍滿；設定可開啟「數え役滿」還原一般規則。</li>
+          <li>實役役滿（四暗刻、大三元等）仍是役滿，可在和了／多人榮和畫面選 1／2／3 倍；不受「數え役滿」設定影響。</li>
           <li>無飛び：負分不會立即結束，打完東南戰才結算；設定可改回「負分即結束」。</li>
           <li>本場：榮和每本 300、自摸每本每家 100；供託 1,000 點。</li>
           <li>本 App 保留的差異：錯和仍用 12,000 點均分（不是 −20 總分重打）；多人榮和仍可選 2–3 位；3 人麻雀不是官方 M-League 規格。</li>
@@ -1631,7 +1638,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.5</p>
+      <p class="version">立直麻雀計分機 · v4.6</p>
     </section>
   </main>
 
@@ -1685,7 +1692,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     </div>
 
     <div id="winStep2">
-      <div class="field">
+      <div class="field" id="winHanField">
         <div class="field-label">番數 <span class="limit-badge" id="limitBadge" hidden></span></div>
         <div class="stepper-row">
           <div class="stepper">
@@ -1704,6 +1711,15 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
             <button class="chip" data-han-set="11" type="button">三</button>
             <button class="chip" data-han-set="13" type="button">役</button>
           </div>
+        </div>
+      </div>
+      <div class="field" id="yakumanField">
+        <div class="field-label">實役役滿 <span class="fine">四暗刻、大三元等</span></div>
+        <div class="seg four" id="yakumanSeg">
+          <button data-yakuman="0" type="button" class="active">一般</button>
+          <button data-yakuman="1" type="button">1 倍</button>
+          <button data-yakuman="2" type="button">2 倍</button>
+          <button data-yakuman="3" type="button">3 倍</button>
         </div>
       </div>
       <div class="field" id="fuField">
@@ -1782,7 +1798,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="field-label">和了者（至少 2 位）</div>
       <div class="chips" id="multiWinnerChips"></div>
     </div>
-    <div class="multi-head"><span>玩家</span><span>番</span><span>符</span></div>
+    <div class="multi-head"><span>玩家</span><span>番</span><span>符</span><span>役滿</span></div>
     <div id="multiRows" class="multi-rows"></div>
     <div class="field two">
       <div>
@@ -1799,7 +1815,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       </div>
     </div>
     <div class="preview" id="multiPreview"></div>
-    <p class="fine">每位和了者各自計番／符；多人榮和均為榮和，20 符不適用、1 番不可用 25 符；本場由放銃者支付給每位和了者；供託歸最接近放銃者的和了者。</p>
+    <p class="fine">每位和了者各自計番／符，可選實役役滿（1／2／3 倍）；多人榮和均為榮和，20 符不適用、1 番不可用 25 符；本場由放銃者支付給每位和了者；供託歸最接近放銃者的和了者。</p>
   </div>
   <div class="sheet-foot">
     <button class="btn ghost" data-close type="button">取消</button>
@@ -2253,7 +2269,9 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var winners = opts.winners || [];
 
     winners.forEach(function(w){
-      var hand = ceil100((w.index === opts.dealer ? 6 : 4) * basePoints(w.han, w.fu, opts)) + 300 * (opts.honba || 0);
+      var perOpts = { kiriage: opts.kiriage, kazoeYakuman: opts.kazoeYakuman };
+      if (w.yakuman) perOpts.kazoeYakuman = true;
+      var hand = ceil100((w.index === opts.dealer ? 6 : 4) * basePoints(w.han, w.fu, perOpts)) + 300 * (opts.honba || 0);
       w.handPoints = hand;
       deltas[w.index] += hand;
       deltas[opts.discarder] -= hand;
@@ -2335,7 +2353,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
-</script><script>
+</script>
+<script>
 (function(){
   'use strict';
 
@@ -2353,6 +2372,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   var fmt = function(n){ return Number(n || 0).toLocaleString('en-US'); };
   var signed = function(n){ return (n > 0 ? '+' : '') + fmt(n); };
   var handText = function(r){
+    if (r.yakuman) return '役滿' + (r.yakuman > 1 ? ' × ' + r.yakuman : '');
     var lim = r.limit || (r.han != null ? C.limitName(r.han, r.fu) : '');
     return r.han + '番' + (lim ? ' ' + lim : (r.fu != null ? ' ' + r.fu + '符' : ''));
   };
@@ -3330,7 +3350,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         + '<div class="dr-head"><span class="dr-tag">' + esc(r.label) + '</span><span class="dr-title">'
         + esc(names[r.winner]) + ' ' + (r.mode === 'tsumo' ? '自摸' : '榮和') + ' · ' + handText(r)
         + (r.mode === 'ron' ? ' · 放銃 ' + esc(names[r.discarder]) : '') + '</span>'
-        + '<button class="mini-btn edit-round-btn" data-edit-round="' + idx + '" type="button">改番符</button></div>'
+        + (r.yakuman ? '' : '<button class="mini-btn edit-round-btn" data-edit-round="' + idx + '" type="button">改番符</button>') + '</div>'
         + '<div class="dr-pay">手牌點 <b>' + fmt(r.handPoints != null ? r.handPoints : r.total) + '</b> · 收入 <b>+' + fmt(r.total) + '</b> · 本場 ' + r.honba + ' · 供託 ' + r.sticks + '</div>'
         + '<div class="dr-pay">' + deltas + '</div>'
         + '</div>';
@@ -3341,7 +3361,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       }).join('、');
       return '<div class="detail-round">'
         + '<div class="dr-head"><span class="dr-tag">' + esc(r.label) + '</span><span class="dr-title">多人榮和 · 放銃 ' + esc(names[r.discarder]) + '</span>'
-        + '<button class="mini-btn edit-round-btn" data-edit-round="' + idx + '" type="button">改番符</button></div>'
+        + (r.winners && r.winners.some(function(w){ return w.yakuman; }) ? '' : '<button class="mini-btn edit-round-btn" data-edit-round="' + idx + '" type="button">改番符</button>') + '</div>'
         + '<div class="dr-pay">' + ws + '</div>'
         + '<div class="dr-pay">合計收入 <b>+' + fmt(r.total) + '</b> · 本場 ' + r.honba + ' · 供託 ' + r.sticks + '</div>'
         + '<div class="dr-pay">' + deltas + '</div>'
@@ -3550,6 +3570,11 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 
   function openEditRound(idx){
     if (!detailGame) return;
+    var rr = detailGame.rounds[idx];
+    if (rr && (rr.yakuman || (rr.winners && rr.winners.some(function(w){ return w.yakuman; })))){
+      toast('實役役滿記錄暫不支援改番符');
+      return;
+    }
     editRoundIndex = idx;
     renderEditRound();
     openSheet('sheetEditRound');
@@ -4092,6 +4117,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       discarder: null,
       han: null,
       fu: null,
+      yakuman: 0,
       honba: g.honba,
       step: 1
     };
@@ -4124,20 +4150,31 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     $('#btnWinBack').textContent = '取消';
 
     var rules = rulesFor(g);
-    var freeFu = winDraft.han != null && winDraft.han >= 5;
+    var yakuman = winDraft.yakuman || 0;
+    if (yakuman > 0){
+      winDraft.han = null;
+      winDraft.fu = null;
+    }
+    var freeFu = yakuman > 0 || (winDraft.han != null && winDraft.han >= 5);
     if (freeFu && winDraft.fu != null){
       winDraft.fu = null;
     } else if (!freeFu && winDraft.fu != null && !C.validCombo(winDraft.han || 0, winDraft.fu, winDraft.mode === 'tsumo')){
       winDraft.fu = null;
     }
 
-    $('#hanVal').textContent = winDraft.han == null ? '—' : winDraft.han;
-    var limit = winDraft.han == null ? null : C.limitName(winDraft.han, winDraft.fu, rules);
+    $('#hanVal').textContent = yakuman > 0
+      ? '役滿' + (yakuman > 1 ? '×' + yakuman : '')
+      : (winDraft.han == null ? '—' : winDraft.han);
+    var limit = yakuman > 0 || winDraft.han == null ? null : C.limitName(winDraft.han, winDraft.fu, rules);
     var badge = $('#limitBadge');
     badge.textContent = limit || '';
     badge.hidden = !limit;
     $$('#hanPresets [data-han-set]').forEach(function(b){ b.classList.toggle('active', winDraft.han != null && +b.dataset.hanSet === winDraft.han); });
     $$('#hanPresets [data-han-set="13"]').forEach(function(b){ b.hidden = !rules.kazoeYakuman; });
+    $$('#yakumanSeg [data-yakuman]').forEach(function(b){ b.classList.toggle('active', +b.dataset.yakuman === yakuman); });
+    $$('#hanPresets [data-han-set]').forEach(function(b){ b.disabled = yakuman > 0; });
+    $$('#winHanField .stepper button').forEach(function(b){ b.disabled = yakuman > 0; });
+    $('#winHanField').classList.toggle('is-disabled', yakuman > 0);
 
     // Keep the fu row and its helper in place so changing between 4 han
     // and 5+ han never changes the sheet height.  Invalid choices are
@@ -4159,12 +4196,14 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     if (!winDraft) return;
     var g = state.game, n = g.playerIds.length;
     var tsumo = winDraft.mode === 'tsumo';
-    var freeFu = winDraft.han != null && winDraft.han >= 5;
-    var fu = freeFu ? 30 : winDraft.fu;
+    var yakuman = winDraft.yakuman || 0;
+    var freeFu = yakuman > 0 || (winDraft.han != null && winDraft.han >= 5);
+    var han = yakuman > 0 ? 13 * yakuman : winDraft.han;
+    var fu = (yakuman > 0 || freeFu) ? 30 : winDraft.fu;
     var missing = '';
-    if (winDraft.han == null) missing = '請選擇番數';
-    else if (!freeFu && winDraft.fu == null) missing = '請選擇符數';
-    else if (!freeFu && !C.validCombo(winDraft.han, winDraft.fu, tsumo)) missing = '此番數不能配這個符數';
+    if (yakuman === 0 && winDraft.han == null) missing = '請選擇番數或實役役滿';
+    else if (yakuman === 0 && !freeFu && winDraft.fu == null) missing = '請選擇符數';
+    else if (yakuman === 0 && !freeFu && !C.validCombo(winDraft.han, winDraft.fu, tsumo)) missing = '此番數不能配這個符數';
     else if (!tsumo && winDraft.discarder == null) missing = '請選擇放銃者';
     if (missing){
       $('#winPreviewTotal').textContent = '—';
@@ -4175,14 +4214,15 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     }
     $('#btnWinConfirm').disabled = false;
     var rules = rulesFor(g);
-    var base = C.basePoints(winDraft.han, fu, rules);
+    if (yakuman > 0) rules.kazoeYakuman = true;
+    var base = C.basePoints(han, fu, rules);
     var total, sub;
     if (winDraft.mode === 'ron'){
-      var hand = C.ronPoints(winDraft.han, fu, winDraft.winner === g.dealer, winDraft.honba, 0, rules);
+      var hand = C.ronPoints(han, fu, winDraft.winner === g.dealer, winDraft.honba, 0, rules);
       total = hand + 1000 * g.sticks;
       sub = esc(g.names[winDraft.discarder]) + ' 支付 ' + fmt(hand) + ' 點';
     } else {
-      var p = C.tsumoPayments(winDraft.han, fu, winDraft.winner === g.dealer, winDraft.honba, rules);
+      var p = C.tsumoPayments(han, fu, winDraft.winner === g.dealer, winDraft.honba, rules);
       if (winDraft.winner === g.dealer){
         total = p.dealer * (n - 1) + 1000 * g.sticks;
         sub = '莊家自摸 · 每家 ' + fmt(p.dealer) + ' 點';
@@ -4199,7 +4239,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       bits.push('本場 <b>+' + fmt(hp) + '</b>');
     }
     if (g.sticks) bits.push('供託 <b>+' + fmt(1000 * g.sticks) + '</b>');
-    var lim = C.limitName(winDraft.han, fu, rules);
+    var lim = C.limitName(han, fu, rules);
     if (lim) bits.push('<b>' + lim + '</b>');
     $('#winPreviewBreak').innerHTML = bits.join('');
   }
@@ -4219,14 +4259,17 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 
   function buildWinPending(){
     var g = state.game, n = g.playerIds.length;
-    var freeFu = winDraft.han != null && winDraft.han >= 5;
-    if (winDraft.han == null || (!freeFu && winDraft.fu == null)){ toast('請選擇番數與符數'); return null; }
-    if (!freeFu && !C.validCombo(winDraft.han, winDraft.fu, winDraft.mode === 'tsumo')){ toast('此番數不能配這個符數'); return null; }
+    var yakuman = winDraft.yakuman || 0;
+    var freeFu = yakuman > 0 || (winDraft.han != null && winDraft.han >= 5);
+    if (yakuman === 0 && (winDraft.han == null || (!freeFu && winDraft.fu == null))){ toast('請選擇番數與符數'); return null; }
+    if (yakuman === 0 && !freeFu && !C.validCombo(winDraft.han, winDraft.fu, winDraft.mode === 'tsumo')){ toast('此番數不能配這個符數'); return null; }
     if (winDraft.mode === 'ron' && winDraft.discarder == null){ toast('請選擇放銃者'); return null; }
     var rules = rulesFor(g);
-    var fu = freeFu ? 30 : winDraft.fu;
+    if (yakuman > 0) rules.kazoeYakuman = true;
+    var han = yakuman > 0 ? 13 * yakuman : winDraft.han;
+    var fu = (yakuman > 0 || freeFu) ? 30 : winDraft.fu;
     var res = C.winPayments({
-      han: winDraft.han, fu: fu, winner: winDraft.winner, mode: winDraft.mode,
+      han: han, fu: fu, winner: winDraft.winner, mode: winDraft.mode,
       discarder: winDraft.discarder, honba: winDraft.honba, sticks: g.sticks,
       dealer: g.dealer, players: n, kiriage: rules.kiriage, kazoeYakuman: rules.kazoeYakuman
     });
@@ -4236,16 +4279,19 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var record = {
       t: 'win', label: label, winner: winDraft.winner, mode: winDraft.mode,
       discarder: winDraft.mode === 'ron' ? winDraft.discarder : null,
-      han: winDraft.han, fu: fu, honba: winDraft.honba, sticks: g.sticks,
+      han: han, fu: fu, yakuman: yakuman, honba: winDraft.honba, sticks: g.sticks,
       total: res.total, handPoints: handPoints, dealer: g.dealer,
-      limit: C.limitName(winDraft.han, fu, rules),
+      limit: C.limitName(han, fu, rules),
       deltas: res.deltas.slice(), scoresAfter: scoresAfter.slice(), states: g.states.slice()
     };
     return {
       kind: 'win',
       title: '和了結算',
       summary: '<b>' + esc(g.names[winDraft.winner]) + '</b> ' + (winDraft.mode === 'tsumo' ? '自摸' : '榮和') +
-        ' · ' + winDraft.han + '番 ' + (C.limitName(winDraft.han, fu, rules) || (fu + '符')) + ' · 本場 ' + winDraft.honba,
+        ' · ' + (yakuman > 0
+            ? ('實役役滿' + (yakuman > 1 ? ' ×' + yakuman : ''))
+            : (winDraft.han + '番 ' + (C.limitName(winDraft.han, fu, rules) || (fu + '符'))))
+          + ' · 本場 ' + winDraft.honba,
       sub: winDraft.mode === 'ron' ? '放銃：' + esc(g.names[winDraft.discarder]) : '',
       note: '供託 ' + g.sticks + ' 本已計入收入；確認後會即時更新分數。',
       deltas: res.deltas, scoresAfter: scoresAfter, record: record, sticksAfter: 0
@@ -4344,13 +4390,16 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     }).join('');
 
     $('#multiRows').innerHTML = multiDraft.winners.slice().sort(function(a,b){return a-b;}).map(function(i){
-      var e = multiDraft.entries[i] || { han: null, fu: null };
+      var e = multiDraft.entries[i] || { han: null, fu: null, yakuman: 0 };
       return '<div class="multi-row" data-mrow="' + i + '">'
         + '<span class="mr-name">' + esc(g.names[i]) + '</span>'
-        + '<input type="number" min="1" max="26" inputmode="numeric" placeholder="番" data-mhan="' + i + '" value="' + (e.han == null ? '' : e.han) + '">'
-        + '<select data-mfu="' + i + '"><option value="">符</option>' + FU_LIST.map(function(f){
+        + '<input type="number" min="1" max="26" inputmode="numeric" placeholder="番" data-mhan="' + i + '" value="' + (e.han == null ? '' : e.han) + '"' + (e.yakuman ? ' disabled' : '') + '>'
+        + '<select data-mfu="' + i + '"' + (e.yakuman ? ' disabled' : '') + '><option value="">符</option>' + FU_LIST.map(function(f){
           var valid = e.han != null && C.validCombo(e.han, f, false);
           return '<option value="' + f + '"' + (e.fu === f ? ' selected' : '') + (valid ? '' : ' disabled') + '>' + f + '符</option>';
+        }).join('') + '</select>'
+        + '<select data-myaku="' + i + '">' + [['0','—'],['1','1倍'],['2','2倍'],['3','3倍']].map(function(o){
+          return '<option value="' + o[0] + '"' + ((e.yakuman || 0) === +o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
         }).join('') + '</select>'
         + '</div>';
     }).join('');
@@ -4364,6 +4413,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     if (!multiDraft || multiDraft.discarder == null || multiDraft.winners.length < 2) return false;
     return multiDraft.winners.every(function(i){
       var e = multiDraft.entries[i];
+      if (e && e.yakuman) return true;
       return e && e.han != null && (e.han >= 5 || (e.fu != null && C.validCombo(e.han, e.fu, false)));
     });
   }
@@ -4374,7 +4424,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     if (!e || !sel) return;
     Array.prototype.slice.call(sel.options).forEach(function(opt){
       if (!opt.value) return;
-      opt.disabled = !(e.han != null && C.validCombo(e.han, +opt.value, false));
+      opt.disabled = e.yakuman || !(e.han != null && C.validCombo(e.han, +opt.value, false));
     });
     if (e.fu != null && !(e.han != null && C.validCombo(e.han, e.fu, false))){
       e.fu = null;
@@ -4393,13 +4443,17 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       preview = '<div class="preview-sub">請為每位和了者選擇番數與符數。</div>';
     } else {
       var total = 0;
+      var rules = rulesFor(g);
       preview = multiDraft.winners.map(function(i){
         var e = multiDraft.entries[i];
-        var fu = e.han >= 5 ? 30 : e.fu;
-        var hand = C.ceil100((i === g.dealer ? 6 : 4) * C.basePoints(e.han, fu, rulesFor(g))) + 300 * multiDraft.honba;
+        var yakuman = e.yakuman || 0;
+        var han = yakuman ? 13 * yakuman : e.han;
+        var fu = yakuman ? 30 : (e.han >= 5 ? 30 : e.fu);
+        var opts = { kiriage: rules.kiriage, kazoeYakuman: yakuman ? true : rules.kazoeYakuman };
+        var hand = C.ceil100((i === g.dealer ? 6 : 4) * C.basePoints(han, fu, opts)) + 300 * multiDraft.honba;
         total += hand;
-        var lim = C.limitName(e.han, fu, rulesFor(g));
-        return '<div class="preview-sub">' + esc(g.names[i]) + '：' + e.han + '番' + (lim || (fu + '符')) + ' → <b>' + fmt(hand) + ' 點</b></div>';
+        var lim = C.limitName(han, fu, opts);
+        return '<div class="preview-sub">' + esc(g.names[i]) + '：' + (yakuman ? ('實役役滿' + (yakuman > 1 ? ' ×' + yakuman : '')) : (e.han + '番' + (lim || (fu + '符')))) + ' → <b>' + fmt(hand) + ' 點</b></div>';
       }).join('') + '<div class="preview-sub" style="margin-top:6px">放銃者合計支付 <b>' + fmt(total) + ' 點</b></div>';
     }
     $('#multiPreview').innerHTML = preview;
@@ -4412,7 +4466,13 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var rules = rulesFor(g);
     var winners = multiDraft.winners.map(function(i){
       var e = multiDraft.entries[i];
-      return { index: i, han: e.han, fu: e.han >= 5 ? 30 : e.fu };
+      var yakuman = e.yakuman || 0;
+      return {
+        index: i,
+        yakuman: yakuman,
+        han: yakuman ? 13 * yakuman : e.han,
+        fu: yakuman ? 30 : (e.han >= 5 ? 30 : e.fu)
+      };
     });
     var res = C.multiRonPayments({
       winners: winners, discarder: multiDraft.discarder, honba: multiDraft.honba,
@@ -4424,14 +4484,21 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var record = {
       t: 'multi', label: label,
       winners: winners.map(function(w){
-        return { index: w.index, han: w.han, fu: w.fu, handPoints: w.handPoints, limit: C.limitName(w.han, w.fu, rules) };
+        var opts = { kiriage: rules.kiriage, kazoeYakuman: w.yakuman ? true : rules.kazoeYakuman };
+        return {
+          index: w.index, yakuman: w.yakuman, han: w.han, fu: w.fu,
+          handPoints: w.handPoints, limit: C.limitName(w.han, w.fu, opts)
+        };
       }),
       discarder: multiDraft.discarder, honba: multiDraft.honba, sticks: g.sticks,
       total: res.total, closest: res.closest, dealer: g.dealer,
       deltas: res.deltas.slice(), scoresAfter: scoresAfter.slice(), states: g.states.slice()
     };
     var list = winners.map(function(w){
-      return esc(g.names[w.index]) + ' ' + w.han + '番' + (C.limitName(w.han, w.fu, rules) || (w.fu + '符')) + ' → ' + fmt(w.handPoints) + ' 點';
+      var opts = { kiriage: rules.kiriage, kazoeYakuman: w.yakuman ? true : rules.kazoeYakuman };
+      return esc(g.names[w.index]) + ' ' + (w.yakuman
+        ? ('實役役滿' + (w.yakuman > 1 ? ' ×' + w.yakuman : ''))
+        : (w.han + '番' + (C.limitName(w.han, w.fu, opts) || (w.fu + '符')))) + ' → ' + fmt(w.handPoints) + ' 點';
     }).join('<br>');
     return {
       kind: 'multi',
@@ -5080,6 +5147,11 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       if (!b || !winDraft) return;
       if (b.dataset.mode){ winDraft.mode = b.dataset.mode; renderWin(); }
       else if (b.dataset.discarder !== undefined){ winDraft.discarder = +b.dataset.discarder; renderWin(); }
+      else if (b.dataset.yakuman !== undefined){
+        winDraft.yakuman = +b.dataset.yakuman;
+        if (winDraft.yakuman > 0){ winDraft.han = null; winDraft.fu = null; }
+        renderWin();
+      }
       else if (b.dataset.hanSet !== undefined){ winDraft.han = +b.dataset.hanSet; renderWin(); }
       else if (b.dataset.han !== undefined){
         if (winDraft.han == null) winDraft.han = 1;
@@ -5125,7 +5197,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         else {
           if (multiDraft.winners.length >= 3){ toast('最多 3 位和了者'); return; }
           multiDraft.winners.push(i);
-          multiDraft.entries[i] = {han:null, fu:null};
+          multiDraft.entries[i] = {han:null, fu:null, yakuman:0};
         }
         renderMulti();
       }
@@ -5140,6 +5212,15 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       updateMultiPreview();
     });
     $('#multiRows').addEventListener('change', function(e){
+      var my = e.target.closest('[data-myaku]');
+      if (my && multiDraft){
+        var mi = +my.dataset.myaku;
+        var me = multiDraft.entries[mi];
+        me.yakuman = +my.value;
+        if (me.yakuman > 0){ me.han = null; me.fu = null; }
+        renderMulti();
+        return;
+      }
       var sel = e.target.closest('[data-mfu]');
       if (!sel || !multiDraft) return;
       multiDraft.entries[+sel.dataset.mfu].fu = sel.value === '' ? null : +sel.value;
