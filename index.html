@@ -1247,8 +1247,6 @@ body.game-live{overflow:hidden;height:100dvh}
 .chip:disabled{opacity:.3;filter:grayscale(.35);border-style:dashed;cursor:not-allowed}
 
 /* fu table screenshots */
-.fu-table-wrap{display:flex;flex-direction:column;gap:10px;padding-top:4px}
-.fu-table-img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
 
 /* stats ranking */
 .ranking-carousel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -1332,6 +1330,42 @@ body.game-live{overflow:hidden;height:100dvh}
   #view-game .table-layout .gbtn{padding:3px 1px}
   #view-game .table-layout .gcard-score{font-size:20px}
 }
+
+
+/* v4.2 — native score table, rendered with the app font */
+.table-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:2px 0 10px}
+.score-table-block{margin:0 0 18px}
+.score-table-block:last-child{margin-bottom:0}
+.score-table-block h3{
+  margin:0 0 7px;font-size:16px;font-weight:700;letter-spacing:.04em;color:var(--ink);
+}
+.score-native{
+  width:100%;min-width:780px;border-collapse:separate;border-spacing:0;
+  font-size:12px;font-variant-numeric:tabular-nums;background:#fffdf7;
+  border:1px solid var(--line);border-radius:10px;overflow:hidden;
+}
+.score-native th,.score-native td{
+  padding:6px 5px;text-align:center;white-space:nowrap;
+  border-bottom:1px solid rgba(0,0,0,.07);border-right:1px solid rgba(0,0,0,.05);
+}
+.score-native th:last-child,.score-native td:last-child{border-right:0}
+.score-native thead th{
+  position:sticky;top:0;z-index:2;background:#f1e7d0;color:var(--gold);
+  font-size:11.5px;font-weight:700;
+}
+.score-native tbody th{
+  position:sticky;left:0;z-index:1;background:#f8f2e3;color:var(--ink);
+  font-weight:700;text-align:center;
+}
+.score-native tbody tr:nth-child(even) td{background:#fdf8ed}
+.score-han{width:58px;min-width:58px}
+.score-cell b{display:block;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.25}
+.score-cell small{display:block;font-size:11.5px;color:var(--muted);line-height:1.25;margin-top:1px}
+.score-cell.na b{color:var(--faint);font-weight:500}
+.score-limit-row td{background:#fff5dd!important;padding:8px 6px}
+.score-limit-row th small{display:block;margin-top:2px;font-size:11.5px;font-weight:500;color:var(--gold)}
+.score-limit-row .score-cell{display:flex;align-items:baseline;justify-content:center;gap:7px}
+.score-limit-row .score-cell b,.score-limit-row .score-cell small{display:inline;margin:0}
 
 </style>
 </head>
@@ -1544,7 +1578,7 @@ body.game-live{overflow:hidden;height:100dvh}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.1</p>
+      <p class="version">立直麻雀計分機 · v4.2</p>
     </section>
   </main>
 
@@ -2040,11 +2074,8 @@ body.game-live{overflow:hidden;height:100dvh}
     <button class="icon-btn" data-close aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="sheet-body">
-    <div class="fu-table-wrap" id="scoreTableWrap">
-      <img class="fu-table-img" src="fu-table-parent.png" alt="親家符數點數表">
-      <img class="fu-table-img" src="fu-table-child.png" alt="子家符數點數表">
-    </div>
-    <p class="fine">20 符只限平和自摸；25 符只限七對子；不存在的番／符組合不能選。M-League 切上滿貫時，4 番 30 符、3 番 60 符會按滿貫計算。</p>
+    <div class="table-scroll" id="scoreTableWrap"></div>
+    <p class="fine">20 符只限平和自摸；25 符只限七對子；1 番不可用 20／25 符。13 番以上依「數え役滿」設定；M-League 切上滿貫時，4 番 30 符、3 番 60 符按滿貫計算。</p>
   </div>
 </div>
 
@@ -4583,7 +4614,56 @@ body.game-live{overflow:hidden;height:100dvh}
   }
 
   /* ============================================================ score table */
-  function renderScoreTable(){ /* static fu-table images are used */ }
+  function renderScoreTable(){
+    var rules = rulesFor(state.game);
+
+    function cell(han, fu, dealer){
+      var ronOk = C.validCombo(han, fu, false);
+      var tsumoOk = C.validCombo(han, fu, true);
+      var ron = ronOk ? fmt(C.ronPoints(han, fu, dealer, 0, 0, rules)) : '—';
+      var tsumo = '';
+      if (tsumoOk){
+        var p = C.tsumoPayments(han, fu, dealer, 0, rules);
+        tsumo = dealer ? fmt(p.dealer) : fmt(p.other) + ' / ' + fmt(p.dealer);
+      }
+      return '<div class="score-cell' + (ronOk ? '' : ' na') + '"><b>' + ron + '</b>'
+        + (tsumo ? '<small>(' + tsumo + ')</small>' : '') + '</div>';
+    }
+
+    function limitCell(han, dealer){
+      var p = C.tsumoPayments(han, 30, dealer, 0, rules);
+      var tsumo = dealer ? fmt(p.dealer) : fmt(p.other) + ' / ' + fmt(p.dealer);
+      return '<div class="score-cell"><b>' + fmt(C.ronPoints(han, 30, dealer, 0, 0, rules)) + '</b>'
+        + '<small>(' + tsumo + ')</small></div>';
+    }
+
+    function table(dealer, title){
+      var html = '<section class="score-table-block"><h3>' + title + '</h3>'
+        + '<table class="score-native"><thead><tr><th class="score-han">番數</th>';
+      FU_LIST.forEach(function(fu){ html += '<th>' + fu + '符</th>'; });
+      html += '</tr></thead><tbody>';
+      for (var han = 1; han <= 4; han++){
+        html += '<tr><th class="score-han">' + han + ' 番</th>';
+        FU_LIST.forEach(function(fu){ html += '<td>' + cell(han, fu, dealer) + '</td>'; });
+        html += '</tr>';
+      }
+      [
+        { label: '5 番', han: 5 },
+        { label: '6–7 番', han: 6 },
+        { label: '8–10 番', han: 8 },
+        { label: '11–12 番', han: 11 },
+        { label: '13 番以上', han: 13 }
+      ].forEach(function(g){
+        html += '<tr class="score-limit-row"><th class="score-han">' + g.label
+          + '<small>' + C.limitName(g.han, 30, rules) + '</small></th>'
+          + '<td colspan="11">' + limitCell(g.han, dealer) + '</td></tr>';
+      });
+      html += '</tbody></table></section>';
+      return html;
+    }
+
+    $('#scoreTableWrap').innerHTML = table(true, '親家（莊家）') + table(false, '子家（閑家）');
+  }
 
   /* ============================================================== install */
   function downloadFile(data, filename){

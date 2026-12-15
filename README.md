@@ -1,6 +1,12 @@
-# 立直麻雀 計分機 v4.1
+# 立直麻雀 計分機 v4.2
 
 手機用的立直麻雀計分與得分管理 App。可安裝到 iPhone / Android 主畫面，離線使用，記錄存在裝置內。
+
+## v4.2 更新
+- **點數表改為原生 HTML 表格**，使用 App 本身的字體與樣式；不再上載符數表截圖。
+- 親家／子家兩張表都會顯示，榮和為主值，自摸支付在括號內；無效的番／符組合顯示「—」。
+- 表格按現時切上滿貫、數え役滿設定即時計算；13 番以上會跟隨「數え役滿」設定。
+- Service Worker cache 升至 **v8**。
 
 ## v4.1 更新
 - **所有可折疊欄位預設收起**：分析指標、玩家詳細、參與過的對局、M-League 規則說明都不再自動打開。
@@ -20,8 +26,8 @@
 - 自摸／榮和、放銃者、番數、符數、本場**同一畫面完成**，不再需要按下一步。
 - 番數會限制可選符數：20 符只限平和自摸；25 符只限七對子；1 番不可選 20／25 符；不合法的符數會變灰不能按。
 - 5 番以上不需選符，直接按滿貫或以上計算。
-- 點數表改用兩張符數表截圖（親家／子家）；表格同時顯示榮和與自摸支付。
-- M-League 切上滿貫會在 4 番 30 符、3 番 60 符生效；截圖表格上的星號以設定為準。
+- 點數表改用兩張符數表截圖（親家／子家）；表格同時顯示榮和與自摸支付（v4.2 已改回原生表格）。
+- M-League 切上滿貫會在 4 番 30 符、3 番 60 符生效；表格按現時設定計算。
 
 ### 對局記錄
 - **完全移除 CSV 匯出按鈕、勾選框與 ZIP 相關流程**。
@@ -50,7 +56,7 @@
 
 ### 介面／檔案
 - 繼續使用明亮淺色主題。
-- Service Worker cache 升至 **v6**（v4.1 再升至 v7）。
+- Service Worker cache 升至 **v6**（v4.1 再升至 v7，v4.2 再升至 v8）。
 - 已加入符數表圖片到離線快取。
 - **不再生成 Netlify 檔案，已刪除 Netlify 部署資料夾、ZIP 與 `_headers`**；部署只用 GitHub Pages。
 
@@ -62,8 +68,6 @@
 | `manifest.json` | PWA 名稱、顏色、圖示 |
 | `sw.js` | 離線快取 |
 | `icons/` | 主畫面、maskable、favicon 圖示 |
-| `fu-table-parent.png` | 親家符數表截圖 |
-| `fu-table-child.png` | 子家符數表截圖 |
 | `github-pages/` | GitHub Pages 用資料夾（含 `.nojekyll`） |
 | `riichi-mahjong-github.zip` | GitHub Pages 用 ZIP |
 | `start-server.ps1` | 本機／區網測試用 |
@@ -85,8 +89,6 @@ HTTP 區網可用，但不會啟用 Service Worker 離線；完整安裝／離�
    - `index.html`
    - `manifest.json`
    - `sw.js`
-   - `fu-table-parent.png`
-   - `fu-table-child.png`
    - `icons/`
    - `.nojekyll`
 3. 不要上載 ZIP、`netlify-deploy` 或測試檔。
@@ -94,7 +96,7 @@ HTTP 區網可用，但不會啟用 Service Worker 離線；完整安裝／離�
 5. 網址：`https://starkenky.github.io/riichi-mahjong/`
 6. iPhone：Safari 分享 → 加入主畫面；Android：Chrome 選單 → 安裝應用程式。
 
-同一網址更新後如仍見舊版，重新整理兩次或清除網站資料；`sw.js` cache 版本現時 v7。
+同一網址更新後如仍見舊版，重新整理兩次或清除網站資料；`sw.js` cache 版本現時 v8。
 
 ## 使用方法
 
