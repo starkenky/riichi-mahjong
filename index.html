@@ -1660,7 +1660,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.8</p>
+      <p class="version">立直麻雀計分機 · v4.9</p>
     </section>
   </main>
 
@@ -3097,7 +3097,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         stateWins: { riichi: 0, open: 0, closed: 0 },
         stateTsumo: { riichi: 0, open: 0, closed: 0 },
         stateRon: { riichi: 0, open: 0, closed: 0 },
-        dealerRounds: 0, dealerStints: 0
+        dealerRounds: 0, dealerStints: 0, maxRenchan: null
       };
     });
     var dealers = [];
@@ -3155,6 +3155,12 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           if (idx === 0 || dealers[idx - 1] !== d) s.dealerStints++;
         }
       });
+      var best = 0, cur = 0;
+      dealers.forEach(function(d){
+        if (d === s.i){ cur++; best = Math.max(best, cur); }
+        else cur = 0;
+      });
+      s.maxRenchan = s.dealerStints ? best : null;
     });
 
     stats.forEach(function(s){
@@ -3193,17 +3199,21 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     { key: 'closedRonRate', label: '默聽・榮和率', type: 'pct' },
     { key: 'dealInRate', label: '放銃率', type: 'pct' },
     { key: 'winRate', label: '和牌率', type: 'pct' },
+    { key: 'tsumoCount', label: '自摸次數', type: 'count' },
+    { key: 'ronCount', label: '榮和次數', type: 'count' },
     { key: 'avgDealInPoints', label: '平均放銃點', type: 'pts' },
     { key: 'avgTsumoPoints', label: '平均自摸和牌點', type: 'pts' },
     { key: 'avgRonPoints', label: '平均榮和和牌點', type: 'pts' },
     { key: 'drawTenpaiRate', label: '聽牌率', type: 'pct' },
-    { key: 'avgRenchan', label: '平均連莊次數', type: 'dec' }
+    { key: 'drawHands', label: '流局次數', type: 'count' },
+    { key: 'avgRenchan', label: '平均連莊次數', type: 'dec' },
+    { key: 'maxRenchan', label: '最高連莊次數', type: 'count' }
   ];
 
   var METRIC_GROUPS = [
     { title: '狀態比例', defs: ['riichiRate','openRate'] },
     { title: '各狀態和了率', defs: ['riichiTsumoRate','riichiRonRate','openTsumoRate','openRonRate','closedTsumoRate','closedRonRate'] },
-    { title: '和了與放銃', defs: ['dealInRate','winRate','drawTenpaiRate','avgDealInPoints','avgTsumoPoints','avgRonPoints','avgRenchan'] }
+    { title: '和了與放銃', defs: ['dealInRate','winRate','tsumoCount','ronCount','drawTenpaiRate','drawHands','avgDealInPoints','avgTsumoPoints','avgRonPoints','avgRenchan','maxRenchan'] }
   ];
 
   function metricByKey(key){
@@ -3233,11 +3243,15 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       case 'closedRonRate': return st.stateHands.closed + ' 局中 ' + st.stateRon.closed + ' 次';
       case 'dealInRate': return st.hands + ' 局中 ' + st.dealins + ' 次';
       case 'winRate': return st.hands + ' 局中 ' + st.wins + ' 次';
+      case 'tsumoCount': return st.tsumo + ' / ' + st.hands + ' 局';
+      case 'ronCount': return st.ron + ' / ' + st.hands + ' 局';
       case 'drawTenpaiRate': return st.drawHands + ' 局流局中 ' + st.drawTenpai + ' 次';
-      case 'avgDealInPoints': return st.hands + ' 局中 ' + st.dealins + ' 次';
-      case 'avgTsumoPoints': return st.hands + ' 局中 ' + st.tsumo + ' 次';
-      case 'avgRonPoints': return st.hands + ' 局中 ' + st.ron + ' 次';
+      case 'drawHands': return st.drawHands + ' / ' + st.hands + ' 局';
+      case 'avgDealInPoints': return fmt(st.dealInPoints) + ' / ' + st.dealins + ' 次';
+      case 'avgTsumoPoints': return fmt(st.tsumoPoints) + ' / ' + st.tsumo + ' 次';
+      case 'avgRonPoints': return fmt(st.ronPoints) + ' / ' + st.ron + ' 次';
       case 'avgRenchan': return st.dealerRounds + ' 局莊・' + st.dealerStints + ' 次';
+      case 'maxRenchan': return st.dealerStints + ' 次莊・' + st.dealerRounds + ' 局';
     }
     return '';
   }
@@ -3286,8 +3300,19 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       }
     });
 
-    // Fixed score scale: every game uses the same y-axis labels.
-    var Y_MIN = -10000, Y_MAX = 60000, Y_STEP = 10000;
+    // Dynamic score scale: base labels are 10k/20k/30k, with higher (or
+    // lower) labels added only when the game's scores need them.
+    var Y_STEP = 10000;
+    var allValues = [];
+    series.forEach(function(arr){ arr.forEach(function(v){ allValues.push(v); }); });
+    var minScore = Math.min.apply(null, allValues);
+    var maxScore = Math.max.apply(null, allValues);
+    var Y_LABEL_MIN = Math.min(10000, Math.floor(minScore / Y_STEP) * Y_STEP);
+    var Y_LABEL_MAX = Math.max(30000, Math.floor(maxScore / Y_STEP) * Y_STEP);
+    var Y_MIN = Y_LABEL_MIN;
+    var Y_MAX = Math.max(Y_LABEL_MAX, maxScore + 1000);
+    var yLabels = [];
+    for (var yv = Y_LABEL_MIN; yv <= Y_LABEL_MAX; yv += Y_STEP) yLabels.push(yv);
     var W = 340, H = 210, L = 38, R = 10, T = 22, B = 38;
     var count = series[0].length;
     function x(i){ return L + (count <= 1 ? 0 : (i / (count - 1)) * (W - L - R)); }
@@ -3299,10 +3324,10 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var colors = ['#5b95f5', '#e56f61', '#5fae8c', '#9b7bd4'];
 
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="分數走勢圖">';
-    for (var gy = 0; gy <= 7; gy++){
-      var yy = T + (gy / 7) * (H - T - B);
+    yLabels.forEach(function(val){
+      var yy = y(val);
       svg += '<line x1="' + L + '" y1="' + yy + '" x2="' + (W - R) + '" y2="' + yy + '" stroke="rgba(120,130,120,.2)"/>';
-    }
+    });
     for (var gx = 0; gx <= 4; gx++){
       var xx = L + (gx / 4) * (W - L - R);
       svg += '<line x1="' + xx + '" y1="' + T + '" x2="' + xx + '" y2="' + (H - B) + '" stroke="rgba(120,130,120,.14)"/>';
@@ -3310,15 +3335,20 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     series.forEach(function(arr, i){
       var pts = arr.map(function(v, idx){ return x(idx).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
       svg += '<polyline points="' + pts + '" fill="none" stroke="' + colors[i] + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
-      var lx = x(arr.length - 1), ly = y(arr[arr.length - 1]);
-      svg += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="2.8" fill="' + colors[i] + '"/>';
+    });
+    // A round-by-round dot makes each score change easy to read.
+    series.forEach(function(arr, i){
+      arr.forEach(function(v, idx){
+        if (idx === 0) return;
+        var r = idx === arr.length - 1 ? 3.1 : 2.1;
+        svg += '<circle cx="' + x(idx).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="' + r + '" fill="' + colors[i] + '" stroke="#fffdf7" stroke-width="0.75"/>';
+      });
     });
     // y-axis: scores
-    for (var gi = 0; gi <= 7; gi++){
-      var val = Y_MAX - gi * Y_STEP;
+    yLabels.forEach(function(val){
       var ty = y(val);
       svg += '<text x="' + (L - 5) + '" y="' + (ty + 2.2).toFixed(1) + '" fill="#65756b" font-size="8" text-anchor="end">' + fmt(Math.round(val / 1000)) + 'k</text>';
-    }
+    });
     // x-axis: each round label (東1局 / 南1局 ...)
     rounds.forEach(function(r, idx){
       var px = x(idx + 1), py = H - 10;
@@ -3338,7 +3368,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var data = computeMatchStats(game);
     var stats = data.stats;
     var html = chartSvg(game);
-    html += '<p class="fine">橫軸是局數（每局標示東／南／西／北局數）；縱軸固定 -10,000 至 60,000，每 10,000 一格。</p>';
+    html += '<p class="fine">橫軸是局數（每局標示東／南／西／北局數）；縱軸基本顯示 10k／20k／30k，分數需要時才加入 40k、50k…，低於 10k 才加入 0k／負數。每局以圓點標記分數變化。</p>';
     METRIC_GROUPS.forEach(function(group, gi){
       html += '<details class="metric-group"><summary><span>' + group.title + '</span><small>' + group.defs.length + ' 項</small></summary><div class="mg-body">';
       html += '<table class="metric-table"><thead><tr><th>指標</th>';
@@ -3359,7 +3389,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       });
       html += '</tbody></table></div></details>';
     });
-    html += '<p class="fine">長條代表指標強弱（百分比按 0–100%，其他按同場最大值比例），讓差異一眼可見；灰色小字是「總局數中達成次數」（平均點數為自摸／榮和／放銃次數；平均連莊為莊家局數與次數）。全部視圖只顯示數值；切換到球員分頁可看場內排名。0% 不排名；同數據同排名。放銃率與平均放銃點由高至低排名。聽牌率＝流局時聽牌次數 ÷ 流局次數；平均連莊次數＝每次擔任莊家的平均連續局數。</p>';
+    html += '<p class="fine">長條代表指標強弱（百分比按 0–100%，其他按同場最大值比例），讓差異一眼可見；灰色小字：平均點數為「合計點數／次數」，自摸次數、榮和次數、流局次數為「次數／局數」，其餘為「總局數中達成次數」，平均／最高連莊為莊家局數與次數。全部視圖只顯示數值；切換到球員分頁可看場內排名。0% 不排名；同數據同排名。放銃率與平均放銃點由高至低排名。聽牌率＝流局時聽牌次數 ÷ 流局次數；平均連莊次數＝每次擔任莊家的平均連續局數；最高連莊次數＝最長連續擔任莊家的局數。</p>';
     return html;
   }
 
@@ -3385,7 +3415,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       });
       html += '</div></div></details>';
     });
-    html += '<p class="fine">長條代表指標強弱（百分比按 0–100%，其他按同場最大值比例）；灰色小字是「總局數中達成次數」（平均點數為自摸／榮和／放銃次數；平均連莊為莊家局數與次數）。0% 不排名；同數據同排名；排名為場內各玩家比較。聽牌率＝流局時聽牌次數 ÷ 流局次數。</p>';
+    html += '<p class="fine">長條代表指標強弱（百分比按 0–100%，其他按同場最大值比例）；灰色小字：平均點數為「合計點數／次數」，自摸次數、榮和次數、流局次數為「次數／局數」，其餘為「總局數中達成次數」，平均／最高連莊為莊家局數與次數。0% 不排名；同數據同排名；排名為場內各玩家比較。聽牌率＝流局時聽牌次數 ÷ 流局次數；最高連莊次數＝最長連續擔任莊家的局數。</p>';
     return html;
   }
 
