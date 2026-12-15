@@ -899,6 +899,14 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .metric-table .rk3{color:#2a1e05;background:#d9c39a;font-weight:700}
 
 .player-metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.pm .rk{
+  display:inline-block;min-width:16px;padding:1px 5px;margin-left:4px;border-radius:5px;
+  font-style:normal;font-size:11.5px;font-weight:700;color:var(--gold);
+  background:rgba(183,135,30,.10);
+}
+.pm .rk1{color:#2a1e05;background:linear-gradient(180deg,#f0d79a,#c9a24b)}
+.pm .rk2{color:#173d2f;background:#c5dfd2}
+.pm .rk3{color:#2a1e05;background:#e0cca6}
 .pm{
   padding:8px 9px;border-radius:10px;background:rgba(255,255,255,.04);
   border:1px solid var(--line);
@@ -1301,13 +1309,16 @@ body.game-live{overflow:hidden;height:100dvh}
 
 /* v4.1 — fixed tab bar height and larger readable type */
 .tabbar{
-  height:calc(66px + env(safe-area-inset-bottom));
+  height:var(--tabbar-h);
   padding:0 10px env(safe-area-inset-bottom);
   grid-auto-rows:64px;
   align-items:stretch;
   box-sizing:border-box;
   overflow:hidden;
 }
+:root{--tabbar-h:calc(66px + env(safe-area-inset-bottom))}
+main{padding-bottom:calc(var(--tabbar-h) + 30px)}
+.startbar{bottom:var(--tabbar-h)}
 .tab{
   height:64px;
   padding:6px 0 4px;
@@ -1367,9 +1378,30 @@ body.game-live{overflow:hidden;height:100dvh}
 .score-limit-row .score-cell{display:flex;align-items:baseline;justify-content:center;gap:7px}
 .score-limit-row .score-cell b,.score-limit-row .score-cell small{display:inline;margin:0}
 
+
+/* v4.3 — compact, one-table score chart */
+.score-tabs{margin:0 0 8px}
+.score-tabs button{font-size:13.5px}
+.score-table-wrap{overflow:visible;padding:0}
+.score-native{
+  width:100%;min-width:0;table-layout:fixed;
+  font-size:clamp(9px, 2.4vw, 11px);
+}
+.score-native th,.score-native td{padding:3px 0}
+.score-native .score-han{width:32px;font-size:.95em}
+.score-cell b{font-size:1em;line-height:1.2}
+.score-cell small{font-size:.94em;line-height:1.15}
+.score-limit-row td{padding:5px 3px}
+.score-limit-value{display:flex;align-items:baseline;justify-content:center;gap:6px}
+.score-limit-value span{font-size:.95em;font-weight:700;color:var(--gold)}
+.score-limit-value b{font-size:1.05em}
+.score-limit-value small{font-size:.9em;color:var(--muted)}
+.seat-row .seat-label small{display:block;font-size:11.5px;font-weight:500;color:var(--faint);margin-top:1px}
+
 </style>
 </head>
 <body>
+
 
 
 
@@ -1578,7 +1610,7 @@ body.game-live{overflow:hidden;height:100dvh}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.2</p>
+      <p class="version">立直麻雀計分機 · v4.3</p>
     </section>
   </main>
 
@@ -1917,7 +1949,7 @@ body.game-live{overflow:hidden;height:100dvh}
     <button class="icon-btn" data-close aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="sheet-body">
-    <p class="fine" style="margin-top:4px">更改座位會把該玩家的分數、立直／副露狀態與歷史局記錄一併移到新座位。莊家跟隨原本的莊家玩家移動，不能單獨更改。</p>
+    <p class="fine" style="margin-top:4px">更改座位會把該玩家的分數、立直／副露狀態與歷史局記錄一併移到新座位；東南西北風跟隨莊家一併移動，不能單獨改莊家。</p>
     <div class="seat-rotator">
       <button class="mini-btn" id="seatRotCCW" type="button">↺ 逆時針</button>
       <button class="mini-btn" id="seatRotCW" type="button">↻ 順時針</button>
@@ -2070,12 +2102,16 @@ body.game-live{overflow:hidden;height:100dvh}
 <div class="sheet" id="sheetTable" aria-hidden="true">
   <div class="sheet-grab"></div>
   <div class="sheet-head">
-    <div><span class="eyebrow">早見表</span><h2>點數表</h2></div>
+    <div><span class="eyebrow">對照表</span><h2>點數表</h2></div>
     <button class="icon-btn" data-close aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="sheet-body">
-    <div class="table-scroll" id="scoreTableWrap"></div>
-    <p class="fine">20 符只限平和自摸；25 符只限七對子；1 番不可用 20／25 符。13 番以上依「數え役滿」設定；M-League 切上滿貫時，4 番 30 符、3 番 60 符按滿貫計算。</p>
+    <div class="seg score-tabs" id="scoreTableTabs">
+      <button data-score="dealer" type="button" class="active">親家（莊家）</button>
+      <button data-score="child" type="button">子家（閑家）</button>
+    </div>
+    <div class="score-table-wrap" id="scoreTableWrap"></div>
+    <p class="fine">每格最上為榮和；下面是自摸（子家自摸上＝閑家、下＝莊家）。20 符只限平和自摸；25 符只限七對子；1 番不可用 20／25 符。13 番以上依「數え役滿」設定（關閉時同三倍滿）；切上滿貫已套用。</p>
   </div>
 </div>
 
@@ -2285,6 +2321,7 @@ body.game-live{overflow:hidden;height:100dvh}
   var C = window.RiichiCore;
   var KEY = 'riichi-score-app-v1';
   var SEATS = ['東','南','西','北'];
+  var SEAT_POS = ['下','右','上','左'];
   var FU_LIST = [20,25,30,40,50,60,70,80,90,100,110];
   var MELD_LIST = ['無','順子','中張明刻','中張暗刻','么九明刻','么九暗刻','中張明槓','中張暗槓','么九明槓','么九暗槓'];
   var MAX_PLAYERS = 32;
@@ -2650,6 +2687,7 @@ body.game-live{overflow:hidden;height:100dvh}
   var editingId = null;
   var confirmCb = null;
   var tableType = 'child-ron';
+  var scoreTableType = 'dealer';
   var fuState = null;
   var fuFromWin = false;
   var deferredPrompt = null;
@@ -2714,6 +2752,16 @@ body.game-live{overflow:hidden;height:100dvh}
     $$('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.view === name); });
     $('#startbar').style.display = (!state.game && name === 'roster') ? '' : 'none';
     document.body.classList.toggle('game-live', name === 'game');
+    if (name === 'settings') requestAnimationFrame(lockTabbarHeight);
+  }
+
+  function lockTabbarHeight(){
+    var el = $('#tabbar');
+    if (!el) return;
+    var h = el.getBoundingClientRect().height;
+    if (h <= 0) return;
+    document.documentElement.style.setProperty('--tabbar-h', h.toFixed(2) + 'px');
+    el.style.height = h.toFixed(2) + 'px';
   }
 
   function renderRoster(){
@@ -2796,7 +2844,7 @@ body.game-live{overflow:hidden;height:100dvh}
           ? '<div class="state-visual open"><span class="open-tiles" aria-hidden="true"><i></i><i></i><i></i></span><span>副露</span></div>'
           : '<div class="state-visual closed">默聽</div>';
       return '<div class="gcard vertical seat-' + i + (dealer ? ' is-dealer' : '') + flash + '" data-i="' + i + '">'
-        + '<div class="gcard-top"><span class="seat-badge">' + SEATS[i] + '</span>'
+        + '<div class="gcard-top"><span class="seat-badge">' + SEATS[((i - g.dealer) % n + n) % n] + '</span>'
         + (dealer ? '<span class="dealer-badge">親</span>' : '') + '</div>'
         + '<div class="gcard-name">' + esc(name) + '</div>'
         + visual
@@ -3124,7 +3172,11 @@ body.game-live{overflow:hidden;height:100dvh}
   }
 
   function metricRanks(stats, def){
-    var list = stats.map(function(s, i){ return { i: i, v: s[def.key] }; }).filter(function(x){ return x.v != null; });
+    var list = stats.map(function(s, i){ return { i: i, v: s[def.key] }; }).filter(function(x){
+      if (x.v == null) return false;
+      if (def.type === 'pct' && Math.round(x.v * 100) === 0) return false;
+      return true;
+    });
     list.sort(function(a, b){ return def.lower ? a.v - b.v : b.v - a.v; });
     var ranks = {};
     list.forEach(function(x, pos){
@@ -3147,22 +3199,21 @@ body.game-live{overflow:hidden;height:100dvh}
       }
     });
 
-    var all = [];
-    series.forEach(function(arr){ all = all.concat(arr); });
-    var min = Math.min.apply(null, all), max = Math.max.apply(null, all);
-    if (min === max){ min -= 1000; max += 1000; }
-    var pad = (max - min) * 0.12;
-    min -= pad; max += pad;
-
+    // Fixed score scale: every game uses the same y-axis labels.
+    var Y_MIN = -10000, Y_MAX = 60000, Y_STEP = 10000;
     var W = 340, H = 210, L = 38, R = 10, T = 22, B = 38;
     var count = series[0].length;
     function x(i){ return L + (count <= 1 ? 0 : (i / (count - 1)) * (W - L - R)); }
-    function y(v){ return T + ((max - v) / (max - min)) * (H - T - B); }
+    function y(v){
+      if (v < Y_MIN) v = Y_MIN;
+      if (v > Y_MAX) v = Y_MAX;
+      return T + ((Y_MAX - v) / (Y_MAX - Y_MIN)) * (H - T - B);
+    }
     var colors = ['#5b95f5', '#e56f61', '#5fae8c', '#9b7bd4'];
 
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="分數走勢圖">';
-    for (var gy = 0; gy <= 4; gy++){
-      var yy = T + (gy / 4) * (H - T - B);
+    for (var gy = 0; gy <= 7; gy++){
+      var yy = T + (gy / 7) * (H - T - B);
       svg += '<line x1="' + L + '" y1="' + yy + '" x2="' + (W - R) + '" y2="' + yy + '" stroke="rgba(120,130,120,.2)"/>';
     }
     for (var gx = 0; gx <= 4; gx++){
@@ -3176,8 +3227,8 @@ body.game-live{overflow:hidden;height:100dvh}
       svg += '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="2.8" fill="' + colors[i] + '"/>';
     });
     // y-axis: scores
-    for (var gi = 0; gi <= 4; gi++){
-      var val = min + (max - min) * (gi / 4);
+    for (var gi = 0; gi <= 7; gi++){
+      var val = Y_MAX - gi * Y_STEP;
       var ty = y(val);
       svg += '<text x="' + (L - 5) + '" y="' + (ty + 2.2).toFixed(1) + '" fill="#65756b" font-size="8" text-anchor="end">' + fmt(Math.round(val / 1000)) + 'k</text>';
     }
@@ -3200,7 +3251,7 @@ body.game-live{overflow:hidden;height:100dvh}
     var data = computeMatchStats(game);
     var stats = data.stats;
     var html = chartSvg(game);
-    html += '<p class="fine">橫軸是局數（每局標示東／南／西／北局數），縱軸是分數。</p>';
+    html += '<p class="fine">橫軸是局數（每局標示東／南／西／北局數）；縱軸固定 -10,000 至 60,000，每 10,000 一格。</p>';
     METRIC_GROUPS.forEach(function(group, gi){
       html += '<details class="metric-group"><summary><span>' + group.title + '</span><small>' + group.defs.length + ' 項</small></summary><div class="mg-body">';
       html += '<table class="metric-table"><thead><tr><th>指標</th>';
@@ -3212,14 +3263,13 @@ body.game-live{overflow:hidden;height:100dvh}
         var ranks = metricRanks(stats, def);
         html += '<tr><td>' + def.label + '</td>';
         stats.forEach(function(s, i){
-          var rk = ranks[i];
-          html += '<td>' + formatMetric(s, def) + (rk ? '<span class="rk' + (rk <= 3 ? ' rk' + rk : '') + '">' + rk + '</span>' : '') + '</td>';
+          html += '<td>' + formatMetric(s, def) + '</td>';
         });
         html += '</tr>';
       });
       html += '</tbody></table></div></details>';
     });
-    html += '<p class="fine">排名為該場各玩家比較；放銃率與平均放銃點同樣由高至低排名；同數據會得到相同排名。平均連莊次數＝每次擔任莊家的平均連續局數。</p>';
+    html += '<p class="fine">全部視圖只顯示數值；切換到球員分頁可看該玩家的場內排名。0% 不排名；同數據同排名。放銃率與平均放銃點由高至低排名。平均連莊次數＝每次擔任莊家的平均連續局數。</p>';
     return html;
   }
 
@@ -3239,11 +3289,11 @@ body.game-live{overflow:hidden;height:100dvh}
         var def = metricByKey(key);
         if (!def) return;
         var rk = ranks[key];
-        html += '<div class="pm"><span>' + def.label + (rk ? ' <i class="rk' + (rk <= 3 ? ' rk' + rk : '') + '">' + rk + '</i>' : '') + '</span><b>' + formatMetric(s, def) + '</b></div>';
+        html += '<div class="pm"><span>' + def.label + (rk ? ' <i class="rk' + (rk <= 3 ? ' rk' + rk : '') + '" title="場內排名">' + rk + '</i>' : '') + '</span><b>' + formatMetric(s, def) + '</b></div>';
       });
       html += '</div></div></details>';
     });
-    html += '<p class="fine">聽牌率（流局）＝流局時聽牌次數 ÷ 流局次數；總聽牌率＝（和了次數＋流局聽牌次數）÷ 總局數。</p>';
+    html += '<p class="fine">0% 不排名；同數據同排名；排名為場內各玩家比較。聽牌率（流局）＝流局時聽牌次數 ÷ 流局次數。</p>';
     return html;
   }
 
@@ -3754,7 +3804,7 @@ body.game-live{overflow:hidden;height:100dvh}
     html += metricRankCard('最低素點', lowScoreRows, 'asc', function(v){ return fmt(v); });
     html += metricRankCard('一位次數', firstRows, 'desc', function(v){ return String(v); });
     html += metricRankCard('末位次數', lastRows, 'asc', function(v){ return String(v); });
-    html += '</div><div class="carousel-hint">各項全體排名 1–3；手機可左右滑動，電腦以方格顯示</div>';
+    html += '</div><div class="carousel-hint">各項全體排名 1–3；小字為該玩家總局數。手機可左右滑動，電腦以方格顯示</div>';
 
     html += withGames.map(function(p, pi){
       var s = res.stats[p.id];
@@ -4616,53 +4666,51 @@ body.game-live{overflow:hidden;height:100dvh}
   /* ============================================================ score table */
   function renderScoreTable(){
     var rules = rulesFor(state.game);
+    var dealer = scoreTableType !== 'child';
 
-    function cell(han, fu, dealer){
+    function cell(han, fu){
       var ronOk = C.validCombo(han, fu, false);
       var tsumoOk = C.validCombo(han, fu, true);
-      var ron = ronOk ? fmt(C.ronPoints(han, fu, dealer, 0, 0, rules)) : '—';
-      var tsumo = '';
+      var html = '<div class="score-cell' + (ronOk ? '' : ' na') + '"><b>'
+        + (ronOk ? C.ronPoints(han, fu, dealer, 0, 0, rules) : '—') + '</b>';
       if (tsumoOk){
         var p = C.tsumoPayments(han, fu, dealer, 0, rules);
-        tsumo = dealer ? fmt(p.dealer) : fmt(p.other) + ' / ' + fmt(p.dealer);
+        if (dealer) html += '<small>' + p.dealer + '</small>';
+        else html += '<small>' + p.other + '</small><small>' + p.dealer + '</small>';
       }
-      return '<div class="score-cell' + (ronOk ? '' : ' na') + '"><b>' + ron + '</b>'
-        + (tsumo ? '<small>(' + tsumo + ')</small>' : '') + '</div>';
+      return html + '</div>';
     }
 
-    function limitCell(han, dealer){
+    function limitCell(han){
       var p = C.tsumoPayments(han, 30, dealer, 0, rules);
-      var tsumo = dealer ? fmt(p.dealer) : fmt(p.other) + ' / ' + fmt(p.dealer);
-      return '<div class="score-cell"><b>' + fmt(C.ronPoints(han, 30, dealer, 0, 0, rules)) + '</b>'
+      var tsumo = dealer ? p.dealer : p.other + ' / ' + p.dealer;
+      return '<div class="score-limit-value"><span>' + C.limitName(han, 30, rules) + '</span>'
+        + '<b>' + C.ronPoints(han, 30, dealer, 0, 0, rules) + '</b>'
         + '<small>(' + tsumo + ')</small></div>';
     }
 
-    function table(dealer, title){
-      var html = '<section class="score-table-block"><h3>' + title + '</h3>'
-        + '<table class="score-native"><thead><tr><th class="score-han">番數</th>';
-      FU_LIST.forEach(function(fu){ html += '<th>' + fu + '符</th>'; });
-      html += '</tr></thead><tbody>';
-      for (var han = 1; han <= 4; han++){
-        html += '<tr><th class="score-han">' + han + ' 番</th>';
-        FU_LIST.forEach(function(fu){ html += '<td>' + cell(han, fu, dealer) + '</td>'; });
-        html += '</tr>';
-      }
-      [
-        { label: '5 番', han: 5 },
-        { label: '6–7 番', han: 6 },
-        { label: '8–10 番', han: 8 },
-        { label: '11–12 番', han: 11 },
-        { label: '13 番以上', han: 13 }
-      ].forEach(function(g){
-        html += '<tr class="score-limit-row"><th class="score-han">' + g.label
-          + '<small>' + C.limitName(g.han, 30, rules) + '</small></th>'
-          + '<td colspan="11">' + limitCell(g.han, dealer) + '</td></tr>';
-      });
-      html += '</tbody></table></section>';
-      return html;
+    var html = '<table class="score-native"><thead><tr><th class="score-han">番＼符</th>';
+    FU_LIST.forEach(function(fu){ html += '<th>' + fu + '</th>'; });
+    html += '</tr></thead><tbody>';
+    for (var han = 1; han <= 4; han++){
+      html += '<tr><th class="score-han">' + han + '</th>';
+      FU_LIST.forEach(function(fu){ html += '<td>' + cell(han, fu) + '</td>'; });
+      html += '</tr>';
     }
-
-    $('#scoreTableWrap').innerHTML = table(true, '親家（莊家）') + table(false, '子家（閑家）');
+    var limits = [
+      { label: '5', han: 5 },
+      { label: '6–7', han: 6 },
+      { label: '8–10', han: 8 },
+      { label: '11–12', han: 11 }
+    ];
+    if (rules.kazoeYakuman) limits.push({ label: '13+', han: 13 });
+    limits.forEach(function(g){
+      html += '<tr class="score-limit-row"><th class="score-han">' + g.label + '</th>'
+        + '<td colspan="11">' + limitCell(g.han) + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    $('#scoreTableWrap').innerHTML = html;
+    $$('#scoreTableTabs button').forEach(function(b){ b.classList.toggle('active', b.dataset.score === scoreTableType); });
   }
 
   /* ============================================================== install */
@@ -4835,11 +4883,14 @@ body.game-live{overflow:hidden;height:100dvh}
   function renderSeats(){
     var g = state.game;
     if (!g || !seatDraft) return;
+    var n = g.playerIds.length;
+    var dealerSeat = seatDraft.order.indexOf(seatDraft.dealerOld);
     $('#seatRows').innerHTML = seatDraft.order.map(function(oldIdx, seat){
       var opts = g.names.map(function(nm, i){
         return '<option value="' + i + '"' + (i === oldIdx ? ' selected' : '') + '>' + esc(nm) + '</option>';
       }).join('');
-      return '<div class="seat-row"><span class="seat-label">' + SEATS[seat] + '</span><select data-seat="' + seat + '">' + opts + '</select></div>';
+      var wind = SEATS[((seat - (dealerSeat < 0 ? 0 : dealerSeat)) % n + n) % n];
+      return '<div class="seat-row"><span class="seat-label">' + wind + '<small>' + SEAT_POS[seat] + '</small></span><select data-seat="' + seat + '">' + opts + '</select></div>';
     }).join('');
   }
 
@@ -5295,6 +5346,12 @@ body.game-live{overflow:hidden;height:100dvh}
       renderLog();
     });
     $('#btnCalendar').addEventListener('click', openCalendar);
+    $('#scoreTableTabs').addEventListener('click', function(e){
+      var b = e.target.closest('[data-score]');
+      if (!b) return;
+      scoreTableType = b.dataset.score;
+      renderScoreTable();
+    });
     $('#calPrev').addEventListener('click', function(){ calYear--; renderCalendar(); });
     $('#calNext').addEventListener('click', function(){ calYear++; renderCalendar(); });
     $('#calMonths').addEventListener('click', function(e){
@@ -5336,6 +5393,13 @@ body.game-live{overflow:hidden;height:100dvh}
 
   if ('serviceWorker' in navigator){
     var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    window.addEventListener('resize', function(){
+      if (selectedView !== 'settings') return;
+      var el = $('#tabbar');
+      if (el) el.style.height = '';
+      document.documentElement.style.removeProperty('--tabbar-h');
+      requestAnimationFrame(lockTabbarHeight);
+    });
     if (secure){
       window.addEventListener('load', function(){
         navigator.serviceWorker.register('./sw.js').catch(function(){});
@@ -5345,5 +5409,6 @@ body.game-live{overflow:hidden;height:100dvh}
 })();
 
 </script>
+
 </body>
 </html>
