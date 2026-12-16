@@ -1660,7 +1660,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.14</p>
+      <p class="version">立直麻雀計分機 · v4.15</p>
     </section>
   </main>
 
@@ -3958,6 +3958,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       var tsumoRate = pct(s.tsumo, s.hands);
       var ronRate = pct(s.ron, s.hands);
       var damatenRate = pct(s.stateWins.closed + s.closedDrawTenpai, s.hands);
+      var damatenWinRate = pct(s.stateWins.closed, s.hands);
       var ev = styleEvaluation(s);
       var refs = s.gameRefs.slice().sort(function(a, b){ return new Date(b.date) - new Date(a.date); });
       var days = refs.map(function(ref){
@@ -3974,7 +3975,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         + '<div class="pm"><span>總局數</span><b>' + s.hands + '</b></div>'
         + '<div class="pm"><span>總立直率</span><b>' + rateText(pct(s.stateHands.riichi, stTotal)) + '</b></div>'
         + '<div class="pm"><span>總副露率</span><b>' + rateText(pct(s.stateHands.open, stTotal)) + '</b></div>'
-        + '<div class="pm"><span>總默聽率</span><b>' + rateText(damatenRate) + '</b></div>'
+        + '<div class="pm"><span>默聽成功率</span><b>' + rateText(damatenRate) + '</b></div>'
+        + '<div class="pm"><span>默聽和牌率</span><b>' + rateText(damatenWinRate) + '</b></div>'
         + '<div class="pm"><span>總自摸率</span><b>' + rateText(tsumoRate) + '</b></div>'
         + '<div class="pm"><span>總榮和率</span><b>' + rateText(ronRate) + '</b></div>'
         + '<div class="pm"><span>平均和牌點數</span><b>' + (s.avgWinPoints == null ? '—' : fmt(Math.round(s.avgWinPoints))) + '</b></div>'
@@ -3990,7 +3992,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         + '</div></details>';
     }).join('');
 
-    html += '<p class="fine">狀態率的分母是該玩家在該狀態下的局數；總自摸／榮和率的分母是總局數。總默聽率＝未立直、未副露狀態下，和牌（自摸／榮和）或流局聽牌的局數 ÷ 總局數，並非單純未立直／未副露的比例。單局最大連莊次數＝單一場內最長連續擔任莊家的局數。錯和局不計入。' + (legacy ? ' 部分舊記錄沒有狀態資料，狀態率只計算新記錄。' : '') + '</p>';
+    html += '<p class="fine">狀態率的分母是該玩家在該狀態下的局數；總自摸／榮和率的分母是總局數。默聽成功率＝未立直、未副露狀態下，和牌（自摸／榮和）或流局聽牌的局數 ÷ 總局數；默聽和牌率＝同一狀態下和牌（自摸／榮和）的局數 ÷ 總局數。單局最大連莊次數＝單一場內最長連續擔任莊家的局數。錯和局不計入。' + (legacy ? ' 部分舊記錄沒有狀態資料，狀態率只計算新記錄。' : '') + '</p>';
     $('#statsBody').innerHTML = html;
   }
 
