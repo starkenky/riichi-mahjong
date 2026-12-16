@@ -1,5 +1,5 @@
 /* 立直麻雀 計分機 — offline cache */
-const CACHE = 'riichi-score-v19';
+const CACHE = 'riichi-score-v20';
 const ASSETS = [
   './',
   './index.html',
