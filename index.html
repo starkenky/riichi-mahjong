@@ -1544,7 +1544,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         <div class="seat-slot slot-bottom" id="slotBottom"></div>
       </div>
 
-      <p class="game-hint">點玩家分數記和了 · 立直／副露按鈕在玩家欄內（未標記＝默聽）</p>
+      <p class="game-hint">點玩家分數記和了 · 立直／副露按鈕在玩家欄內（未標記＝未立直、未副露）</p>
       <button class="gear-fab" id="gearFab" type="button" aria-label="對局選單">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.6 1.6 0 0 0 .32 1.77l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47V21a2 2 0 1 1-4 0v-.09A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.77.32l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.6 1.6 0 0 0 4.6 15a1.6 1.6 0 0 0-1.47-.97H3a2 2 0 1 1 0-4h.09A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.32-1.77l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.6 1.6 0 0 0 9 4.6h.01A1.6 1.6 0 0 0 10 3.13V3a2 2 0 1 1 4 0v.09A1.6 1.6 0 0 0 15 4.6a1.6 1.6 0 0 0 1.77-.32l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.6 1.6 0 0 0 19.4 9v.01A1.6 1.6 0 0 0 20.87 10H21a2 2 0 1 1 0 4h-.09a1.6 1.6 0 0 0-1.47.97z"/></svg>
       </button>
@@ -1660,7 +1660,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.12</p>
+      <p class="version">立直麻雀計分機 · v4.13</p>
     </section>
   </main>
 
@@ -2895,7 +2895,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         ? '<div class="state-visual riichi"><span class="riichi-stick" aria-hidden="true"></span><span>立直</span></div>'
         : st === 'open'
           ? '<div class="state-visual open"><span class="open-tiles" aria-hidden="true"><i></i><i></i><i></i></span><span>副露</span></div>'
-          : '<div class="state-visual closed">默聽</div>';
+          : '<div class="state-visual closed" aria-hidden="true"></div>';
       return '<div class="gcard vertical seat-' + i + (dealer ? ' is-dealer' : '') + flash + '" data-i="' + i + '">'
         + '<div class="gcard-top"><span class="seat-badge">' + SEATS[((i - g.dealer) % n + n) % n] + '</span>'
         + (dealer ? '<span class="dealer-badge">親</span>' : '') + '</div>'
@@ -3717,11 +3717,12 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         id: p.id, name: p.name, games: 0, hands: 0, wins: 0, tsumo: 0, ron: 0, dealins: 0, dealInPoints: 0,
         places: [], pt: 0, winPoints: 0, chombo: 0,
         ptVals: [], scoreVals: [], gameRefs: [],
-        firsts: 0, lasts: 0, renchan: 0,
+        firsts: 0, lasts: 0, renchan: 0, maxRenchan: 0,
         stateHands: {riichi:0, open:0, closed:0},
         stateWins: {riichi:0, open:0, closed:0},
         stateTsumo: {riichi:0, open:0, closed:0},
-        stateRon: {riichi:0, open:0, closed:0}
+        stateRon: {riichi:0, open:0, closed:0},
+        closedDrawHands: 0, closedDrawTenpai: 0
       };
     });
 
@@ -3779,6 +3780,10 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
               s.stateWins[st]++;
               if (won.mode === 'tsumo') s.stateTsumo[st]++; else s.stateRon[st]++;
             }
+            if (r.t === 'draw' && st === 'closed'){
+              s.closedDrawHands++;
+              if ((r.tenpai || []).indexOf(i) >= 0) s.closedDrawTenpai++;
+            }
           });
         }
       });
@@ -3804,12 +3809,14 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         });
       });
 
-      for (var k = 1; k < dealerSeq.length; k++){
-        if (dealerSeq[k] === dealerSeq[k - 1]){
-          var ds = stats[ids[dealerSeq[k]]];
-          if (ds) ds.renchan++;
-        }
-      }
+      ids.forEach(function(id, i){
+        var best = 0, cur = 0;
+        dealerSeq.forEach(function(d){
+          if (d === i){ cur++; if (cur > best) best = cur; }
+          else cur = 0;
+        });
+        if (stats[id] && best > stats[id].maxRenchan) stats[id].maxRenchan = best;
+      });
     });
 
     Object.keys(stats).forEach(function(id){
@@ -3848,7 +3855,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var style;
     if (oRate != null && oRate >= 35) style = '偏副露速攻型';
     else if (rRate != null && rRate >= 45) style = '偏立直進攻型';
-    else if (cRate != null && cRate >= 65) style = '偏門前默聽型';
+    else if (cRate != null && cRate >= 65) style = '偏門前型';
     else style = '攻守平衡型';
     var notes = [];
     if (winRate != null && winRate >= 30) notes.push('和牌能力不錯');
@@ -3926,11 +3933,11 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var firstRows = withGames.map(function(p){
       var s = res.stats[p.id];
       return { p: p, s: s, v: s.firsts };
-    });
+    }).filter(function(x){ return x.v > 0; });
     var lastRows = withGames.map(function(p){
       var s = res.stats[p.id];
       return { p: p, s: s, v: s.lasts };
-    });
+    }).filter(function(x){ return x.v > 0; });
     var html = '<div class="ranking-carousel" id="rankCarousel">';
     html += metricRankCard('最高積分', ptRows, 'desc', function(v){ return (v > 0 ? '+' : '') + v.toFixed(1) + ' pt'; });
     html += metricRankCard('最低積分', lowPtRows, 'asc', function(v){ return (v > 0 ? '+' : '') + v.toFixed(1) + ' pt'; });
@@ -3950,6 +3957,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       var maxScore = maxOf(s.scoreVals), minScore = minOf(s.scoreVals);
       var tsumoRate = pct(s.tsumo, s.hands);
       var ronRate = pct(s.ron, s.hands);
+      var damatenRate = pct(s.stateWins.closed + s.closedDrawTenpai, s.stateHands.closed);
       var ev = styleEvaluation(s);
       var refs = s.gameRefs.slice().sort(function(a, b){ return new Date(b.date) - new Date(a.date); });
       var days = refs.map(function(ref){
@@ -3966,7 +3974,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         + '<div class="pm"><span>總局數</span><b>' + s.hands + '</b></div>'
         + '<div class="pm"><span>總立直率</span><b>' + rateText(pct(s.stateHands.riichi, stTotal)) + '</b></div>'
         + '<div class="pm"><span>總副露率</span><b>' + rateText(pct(s.stateHands.open, stTotal)) + '</b></div>'
-        + '<div class="pm"><span>總默聽率</span><b>' + rateText(pct(s.stateHands.closed, stTotal)) + '</b></div>'
+        + '<div class="pm"><span>總默聽率</span><b>' + rateText(damatenRate) + '</b></div>'
         + '<div class="pm"><span>總自摸率</span><b>' + rateText(tsumoRate) + '</b></div>'
         + '<div class="pm"><span>總榮和率</span><b>' + rateText(ronRate) + '</b></div>'
         + '<div class="pm"><span>平均和牌點數</span><b>' + (s.avgWinPoints == null ? '—' : fmt(Math.round(s.avgWinPoints))) + '</b></div>'
@@ -3975,14 +3983,14 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         + '<div class="pm"><span>最低素點</span><b>' + (minScore == null ? '—' : fmt(minScore)) + '</b></div>'
         + '<div class="pm"><span>一位次數</span><b>' + s.firsts + '</b></div>'
         + '<div class="pm"><span>末位次數</span><b>' + s.lasts + '</b></div>'
-        + '<div class="pm"><span>連莊次數</span><b>' + s.renchan + '</b></div>'
+        + '<div class="pm"><span>單局最大連莊次數</span><b>' + s.maxRenchan + '</b></div>'
         + '</div>'
         + '<div class="player-days"><h4>參與過的對局</h4>' + dayFold + '</div>'
         + '<div class="style-eval"><h4>風格評估</h4><p><b>' + esc(ev.style) + '</b></p><p>' + esc(ev.advice) + '</p><small>根據目前統計自動生成，僅供參考。</small></div>'
         + '</div></details>';
     }).join('');
 
-    html += '<p class="fine">狀態率的分母是該玩家在該狀態下的局數；總自摸／榮和率的分母是總局數。錯和局不計入。舊記錄沒有立直／副露狀態。' + (legacy ? ' 部分舊記錄沒有狀態資料，狀態率只計算新記錄。' : '') + '</p>';
+    html += '<p class="fine">狀態率的分母是該玩家在該狀態下的局數；總自摸／榮和率的分母是總局數。總默聽率＝未立直、未副露狀態下，和牌（自摸／榮和）或流局聽牌的局數 ÷ 該狀態局數，並非單純未立直／未副露的比例。單局最大連莊次數＝單一場內最長連續擔任莊家的局數。錯和局不計入。' + (legacy ? ' 部分舊記錄沒有狀態資料，狀態率只計算新記錄。' : '') + '</p>';
     $('#statsBody').innerHTML = html;
   }
 
@@ -4161,7 +4169,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     g.states[i] = st === 'open' ? 'closed' : 'open';
     g.lastDeltas = null;
     renderAll();
-    toast(g.names[i] + (g.states[i] === 'open' ? ' 副露' : ' 取消副露（默聽）'));
+    toast(g.names[i] + (g.states[i] === 'open' ? ' 副露' : ' 取消副露（未立直、未副露）'));
   }
 
   /* ================================================================ sheets */
