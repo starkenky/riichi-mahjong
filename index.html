@@ -1521,10 +1521,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 
         <div class="table-center">
           <div class="center-head">本局結束</div>
-          <button class="center-btn" id="btnMulti" type="button">
-            <svg viewBox="0 0 24 24"><path d="M4 7h6M4 12h9M4 17h6"/><path d="M16 8h4v8h-4z"/></svg>
-            <span>多人榮和</span>
-          </button>
           <button class="center-btn" id="btnChombo" type="button">
             <svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5M12 17h.01"/></svg>
             <span>錯和</span>
@@ -1623,10 +1619,11 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           <li>順位馬：1 位 +50、2 位 +10、3 位 −10、4 位 −30；此馬已包含返點與起點的差額。</li>
           <li>採用切上滿貫：4 番 30 符、3 番 60 符以滿貫計算。</li>
           <li>無數え役滿：13 番以上按三倍滿；設定可開啟「數え役滿」還原一般規則。</li>
-          <li>實役役滿（四暗刻、大三元等）仍是役滿；和了畫面按「役滿」後可選 1／2／3 倍（多人榮和每人可選），不受「數え役滿」設定影響。</li>
+          <li>實役役滿（四暗刻、大三元等）仍是役滿；和了畫面按「役滿」後可選 1／2／3 倍，不受「數え役滿」設定影響。</li>
           <li>無飛び：負分不會立即結束，打完東南戰才結算；設定可改回「負分即結束」。</li>
           <li>本場：榮和每本 300、自摸每本每家 100；供託 1,000 點。</li>
-          <li>本 App 保留的差異：錯和仍用 12,000 點均分（不是 −20 總分重打）；多人榮和仍可選 2–3 位；3 人麻雀不是官方 M-League 規格。</li>
+          <li>不設多人榮和（依 M-League 頭ハネ規則，僅單人和了）；流局時莊家聽牌連莊、未聽牌過莊，兩者皆本場 +1。</li>
+          <li>本 App 保留的差異：錯和仍用 12,000 點均分（不是 −20 總分重打）；3 人麻雀不是官方 M-League 規格。</li>
           <li>點數表為普通點數表；切上滿貫選項只影響結算，不會改變點數表。</li>
         </ul>
       </details>
@@ -1660,7 +1657,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.16</p>
+      <p class="version">立直麻雀計分機 · v4.17</p>
     </section>
   </main>
 
@@ -1795,47 +1792,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   </div>
 </div>
 
-<!-- ================= multi ron ================= -->
-<div class="sheet" id="sheetMulti" aria-hidden="true">
-  <div class="sheet-grab"></div>
-  <div class="sheet-head">
-    <div><span class="eyebrow">多人榮和</span><h2>雙響／三響</h2></div>
-    <button class="icon-btn" data-close aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </div>
-  <div class="sheet-body">
-    <div class="field">
-      <div class="field-label">放銃者</div>
-      <div class="chips" id="multiDiscarderChips"></div>
-    </div>
-    <div class="field">
-      <div class="field-label">和了者（至少 2 位）</div>
-      <div class="chips" id="multiWinnerChips"></div>
-    </div>
-    <div class="multi-head"><span>玩家</span><span>番</span><span>符</span><span>役滿</span></div>
-    <div id="multiRows" class="multi-rows"></div>
-    <div class="field two">
-      <div>
-        <div class="field-label">本場</div>
-        <div class="stepper small">
-          <button data-mhonba="-1" type="button" aria-label="減本場">−</button>
-          <b id="multiHonba">0</b>
-          <button data-mhonba="1" type="button" aria-label="加本場">+</button>
-        </div>
-      </div>
-      <div>
-        <div class="field-label">供託</div>
-        <div class="static-val"><b id="multiStickVal">0</b> 本</div>
-      </div>
-    </div>
-    <div class="preview" id="multiPreview"></div>
-    <p class="fine">每位和了者各自計番／符，可選實役役滿（1／2／3 倍）；多人榮和均為榮和，20 符不適用、1 番不可用 25 符；本場由放銃者支付給每位和了者；供託歸最接近放銃者的和了者。</p>
-  </div>
-  <div class="sheet-foot">
-    <button class="btn ghost" data-close type="button">取消</button>
-    <button class="btn primary" id="btnMultiNext" type="button" disabled>下一步</button>
-  </div>
-</div>
-
 <!-- ================= chombo ================= -->
 <div class="sheet" id="sheetChombo" aria-hidden="true">
   <div class="sheet-grab"></div>
@@ -1869,7 +1825,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     <div class="preview" style="margin-top:14px">
       <div class="preview-sub" id="drawSummary">沒有聽牌者，不計算罰符。</div>
     </div>
-    <p class="fine">聽牌者共分 3,000 點；未聽牌者平均分擔。本場 +1，莊家連莊，供託保留。</p>
+    <p class="fine">聽牌者共分 3,000 點；未聽牌者平均分擔。莊家聽牌連莊、未聽牌過莊；兩者皆本場 +1，供託保留。</p>
   </div>
   <div class="sheet-foot">
     <button class="btn ghost" data-close type="button">取消</button>
@@ -2726,7 +2682,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   var winStep = 1;
   var pending = null;
   var pendingBack = null;
-  var multiDraft = null;
   var chomboDraft = null;
   var seatDraft = null;
   var detailGame = null;
@@ -4458,6 +4413,13 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         g.dealer = (g.dealer + 1) % g.playerIds.length;
         g.round++;
       }
+    } else if (p.kind === 'draw'){
+      var dealerTenpai = (p.record.tenpai || []).indexOf(g.dealer) >= 0;
+      g.honba = p.record.honba + 1;
+      if (!dealerTenpai){
+        g.dealer = (g.dealer + 1) % g.playerIds.length;
+        g.round++;
+      }
     } else {
       g.honba = p.record.honba + 1;
     }
@@ -4474,147 +4436,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     vibrate();
 
     if (endNow) setTimeout(openEndSheet, 320);
-  }
-
-  /* ============================================================= multi ron */
-  function openMulti(){
-    var g = state.game;
-    if (!g || g.paused) return;
-    multiDraft = { discarder: null, winners: [], entries: {}, honba: g.honba };
-    renderMulti();
-    openSheet('sheetMulti');
-  }
-
-  function renderMulti(){
-    var g = state.game, n = g.playerIds.length;
-    $('#multiDiscarderChips').innerHTML = g.names.map(function(nm, i){
-      return '<button class="chip discarder' + (multiDraft.discarder === i ? ' active' : '') + '" data-mdiscarder="' + i + '" type="button">' + esc(nm) + '</button>';
-    }).join('');
-
-    $('#multiWinnerChips').innerHTML = g.names.map(function(nm, i){
-      if (multiDraft.discarder != null && i === multiDraft.discarder) return '';
-      return '<button class="chip' + (multiDraft.winners.indexOf(i) >= 0 ? ' active' : '') + '" data-mwinner="' + i + '" type="button">' + esc(nm) + '</button>';
-    }).join('');
-
-    $('#multiRows').innerHTML = multiDraft.winners.slice().sort(function(a,b){return a-b;}).map(function(i){
-      var e = multiDraft.entries[i] || { han: null, fu: null, yakuman: 0 };
-      return '<div class="multi-row" data-mrow="' + i + '">'
-        + '<span class="mr-name">' + esc(g.names[i]) + '</span>'
-        + '<input type="number" min="1" max="26" inputmode="numeric" placeholder="番" data-mhan="' + i + '" value="' + (e.han == null ? '' : e.han) + '"' + (e.yakuman ? ' disabled' : '') + '>'
-        + '<select data-mfu="' + i + '"' + (e.yakuman ? ' disabled' : '') + '><option value="">符</option>' + FU_LIST.map(function(f){
-          var valid = e.han != null && C.validCombo(e.han, f, false);
-          return '<option value="' + f + '"' + (e.fu === f ? ' selected' : '') + (valid ? '' : ' disabled') + '>' + f + '符</option>';
-        }).join('') + '</select>'
-        + '<select data-myaku="' + i + '">' + [['0','—'],['1','1倍'],['2','2倍'],['3','3倍']].map(function(o){
-          return '<option value="' + o[0] + '"' + ((e.yakuman || 0) === +o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
-        }).join('') + '</select>'
-        + '</div>';
-    }).join('');
-
-    $('#multiHonba').textContent = multiDraft.honba;
-    $('#multiStickVal').textContent = g.sticks;
-    updateMultiPreview();
-  }
-
-  function multiReady(){
-    if (!multiDraft || multiDraft.discarder == null || multiDraft.winners.length < 2) return false;
-    return multiDraft.winners.every(function(i){
-      var e = multiDraft.entries[i];
-      if (e && e.yakuman) return true;
-      return e && e.han != null && (e.han >= 5 || (e.fu != null && C.validCombo(e.han, e.fu, false)));
-    });
-  }
-
-  function updateMultiFuSelect(i){
-    var e = multiDraft && multiDraft.entries[i];
-    var sel = $('#multiRows [data-mfu="' + i + '"]');
-    if (!e || !sel) return;
-    Array.prototype.slice.call(sel.options).forEach(function(opt){
-      if (!opt.value) return;
-      opt.disabled = e.yakuman || !(e.han != null && C.validCombo(e.han, +opt.value, false));
-    });
-    if (e.fu != null && !(e.han != null && C.validCombo(e.han, e.fu, false))){
-      e.fu = null;
-      sel.value = '';
-    }
-  }
-
-  function updateMultiPreview(){
-    var g = state.game;
-    var preview = '';
-    if (multiDraft.discarder == null){
-      preview = '<div class="preview-sub">請選擇放銃者。</div>';
-    } else if (multiDraft.winners.length < 2){
-      preview = '<div class="preview-sub">請選擇至少 2 位和了者。</div>';
-    } else if (!multiReady()){
-      preview = '<div class="preview-sub">請為每位和了者選擇番數與符數。</div>';
-    } else {
-      var total = 0;
-      var rules = rulesFor(g);
-      preview = multiDraft.winners.map(function(i){
-        var e = multiDraft.entries[i];
-        var yakuman = e.yakuman || 0;
-        var han = yakuman ? 13 * yakuman : e.han;
-        var fu = yakuman ? 30 : (e.han >= 5 ? 30 : e.fu);
-        var opts = { kiriage: rules.kiriage, kazoeYakuman: yakuman ? true : rules.kazoeYakuman };
-        var hand = C.ceil100((i === g.dealer ? 6 : 4) * C.basePoints(han, fu, opts)) + 300 * multiDraft.honba;
-        total += hand;
-        var lim = C.limitName(han, fu, opts);
-        return '<div class="preview-sub">' + esc(g.names[i]) + '：' + (yakuman ? ('實役役滿' + (yakuman > 1 ? ' ×' + yakuman : '')) : (e.han + '番' + (lim || (fu + '符')))) + ' → <b>' + fmt(hand) + ' 點</b></div>';
-      }).join('') + '<div class="preview-sub" style="margin-top:6px">放銃者合計支付 <b>' + fmt(total) + ' 點</b></div>';
-    }
-    $('#multiPreview').innerHTML = preview;
-    $('#btnMultiNext').disabled = !multiReady();
-  }
-
-  function buildMultiPending(){
-    if (!multiReady()){ toast('請完成放銃者、和了者、番數與符數'); return null; }
-    var g = state.game, n = g.playerIds.length;
-    var rules = rulesFor(g);
-    var winners = multiDraft.winners.map(function(i){
-      var e = multiDraft.entries[i];
-      var yakuman = e.yakuman || 0;
-      return {
-        index: i,
-        yakuman: yakuman,
-        han: yakuman ? 13 * yakuman : e.han,
-        fu: yakuman ? 30 : (e.han >= 5 ? 30 : e.fu)
-      };
-    });
-    var res = C.multiRonPayments({
-      winners: winners, discarder: multiDraft.discarder, honba: multiDraft.honba,
-      sticks: g.sticks, dealer: g.dealer, players: n,
-      kiriage: rules.kiriage, kazoeYakuman: rules.kazoeYakuman
-    });
-    var scoresAfter = g.scores.map(function(s, i){ return s + res.deltas[i]; });
-    var label = C.roundLabel(g.round, n);
-    var record = {
-      t: 'multi', label: label,
-      winners: winners.map(function(w){
-        var opts = { kiriage: rules.kiriage, kazoeYakuman: w.yakuman ? true : rules.kazoeYakuman };
-        return {
-          index: w.index, yakuman: w.yakuman, han: w.han, fu: w.fu,
-          handPoints: w.handPoints, limit: C.limitName(w.han, w.fu, opts)
-        };
-      }),
-      discarder: multiDraft.discarder, honba: multiDraft.honba, sticks: g.sticks,
-      total: res.total, closest: res.closest, dealer: g.dealer,
-      deltas: res.deltas.slice(), scoresAfter: scoresAfter.slice(), states: g.states.slice()
-    };
-    var list = winners.map(function(w){
-      var opts = { kiriage: rules.kiriage, kazoeYakuman: w.yakuman ? true : rules.kazoeYakuman };
-      return esc(g.names[w.index]) + ' ' + (w.yakuman
-        ? ('實役役滿' + (w.yakuman > 1 ? ' ×' + w.yakuman : ''))
-        : (w.han + '番' + (C.limitName(w.han, w.fu, opts) || (w.fu + '符')))) + ' → ' + fmt(w.handPoints) + ' 點';
-    }).join('<br>');
-    return {
-      kind: 'multi',
-      title: '多人榮和結算',
-      summary: '<b>' + winners.length + ' 位和了</b> · 放銃 ' + esc(g.names[multiDraft.discarder]),
-      sub: list + (g.sticks && res.closest != null ? '<br>供託歸 ' + esc(g.names[res.closest]) : ''),
-      note: '本場由放銃者支付給每位和了者；供託歸最接近放銃者的和了者。',
-      deltas: res.deltas, scoresAfter: scoresAfter, record: record, sticksAfter: 0
-    };
   }
 
   /* =============================================================== chombo */
@@ -4689,18 +4510,20 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   function renderDraw(){
     var g = state.game;
     $('#drawChips').innerHTML = g.names.map(function(nm, i){
-      return '<button class="chip' + (drawSel.indexOf(i) >= 0 ? ' active' : '') + '" data-tenpai="' + i + '" type="button">' + esc(nm) + '</button>';
+      return '<button class="chip' + (drawSel.indexOf(i) >= 0 ? ' active' : '') + '" data-tenpai="' + i + '" type="button">' + esc(nm) + (i === g.dealer ? '（莊）' : '') + '</button>';
     }).join('');
     var n = g.playerIds.length;
+    var dealerTenpai = drawSel.indexOf(g.dealer) >= 0;
+    var flowNote = '<div style="margin-top:6px;font-size:12.5px;color:var(--muted)">' + (dealerTenpai ? '莊家聽牌：連莊、本場 +1' : '莊家未聽牌：過莊、本場 +1') + '</div>';
     if (!drawSel.length){
-      $('#drawSummary').textContent = '沒有聽牌者，不計算罰符。';
+      $('#drawSummary').innerHTML = '沒有聽牌者，不計算罰符。' + flowNote;
     } else if (drawSel.length === n){
-      $('#drawSummary').textContent = '全員聽牌，不計算罰符。';
+      $('#drawSummary').innerHTML = '全員聽牌，不計算罰符。' + flowNote;
     } else {
       var deltas = C.drawPayments(n, drawSel);
       $('#drawSummary').innerHTML = deltas.map(function(d, i){
         return '<span style="display:inline-block;margin:2px 8px 2px 0"><b style="color:' + (d > 0 ? 'var(--green)' : 'var(--red)') + '">' + esc(g.names[i]) + ' ' + signed(d) + '</b></span>';
-      }).join('');
+      }).join('') + flowNote;
     }
   }
 
@@ -4714,12 +4537,13 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       deltas: deltas, scoresAfter: scoresAfter, states: g.states.slice()
     };
     var tp = drawSel.length ? drawSel.map(function(i){ return esc(g.names[i]); }).join('、') : '無';
+    var dealerTenpai = drawSel.indexOf(g.dealer) >= 0;
     return {
       kind: 'draw',
       title: '流局結算',
       summary: '<b>流局</b> · 聽牌 ' + tp,
       sub: '本場 ' + g.honba + ' · 供託 ' + g.sticks + ' 本保留',
-      note: '聽牌者共分 3,000 點；本場 +1，莊家連莊。',
+      note: '聽牌者共分 3,000 點；本場 +1，供託保留。' + (dealerTenpai ? '莊家聽牌，連莊。' : '莊家未聽牌，過莊。'),
       deltas: deltas, scoresAfter: scoresAfter, record: record, sticksAfter: g.sticks
     };
   }
@@ -5230,7 +5054,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     });
     $('#btnSeatsApply').addEventListener('click', applySeats);
 
-    $('#btnMulti').addEventListener('click', openMulti);
     $('#btnChombo').addEventListener('click', openChombo);
     $('#btnDraw').addEventListener('click', openDraw);
     $('#gearFab').addEventListener('click', function(){ openSheet('sheetGear'); });
@@ -5298,63 +5121,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       pending = null; pendingBack = null;
       closeSheets();
       if (back) back();
-    });
-
-    /* multi */
-    $('#sheetMulti').addEventListener('click', function(e){
-      var b = e.target.closest('button');
-      if (!b || !multiDraft) return;
-      if (b.dataset.mdiscarder !== undefined){
-        multiDraft.discarder = +b.dataset.mdiscarder;
-        multiDraft.winners = multiDraft.winners.filter(function(i){ return i !== multiDraft.discarder; });
-        renderMulti();
-      } else if (b.dataset.mwinner !== undefined){
-        var i = +b.dataset.mwinner;
-        if (i === multiDraft.discarder) return;
-        var at = multiDraft.winners.indexOf(i);
-        if (at >= 0) multiDraft.winners.splice(at, 1);
-        else {
-          if (multiDraft.winners.length >= 3){ toast('最多 3 位和了者'); return; }
-          multiDraft.winners.push(i);
-          multiDraft.entries[i] = {han:null, fu:null, yakuman:0};
-        }
-        renderMulti();
-      }
-    });
-    $('#multiRows').addEventListener('input', function(e){
-      var inp = e.target.closest('[data-mhan]');
-      if (!inp || !multiDraft) return;
-      var i = +inp.dataset.mhan;
-      var raw = String(inp.value || '').trim();
-      multiDraft.entries[i].han = raw === '' ? null : clamp(parseInt(raw, 10) || 1, 1, 26);
-      updateMultiFuSelect(i);
-      updateMultiPreview();
-    });
-    $('#multiRows').addEventListener('change', function(e){
-      var my = e.target.closest('[data-myaku]');
-      if (my && multiDraft){
-        var mi = +my.dataset.myaku;
-        var me = multiDraft.entries[mi];
-        me.yakuman = +my.value;
-        if (me.yakuman > 0){ me.han = null; me.fu = null; }
-        renderMulti();
-        return;
-      }
-      var sel = e.target.closest('[data-mfu]');
-      if (!sel || !multiDraft) return;
-      multiDraft.entries[+sel.dataset.mfu].fu = sel.value === '' ? null : +sel.value;
-      updateMultiPreview();
-    });
-    $('#sheetMulti').addEventListener('click', function(e){
-      var b = e.target.closest('[data-mhonba]');
-      if (!b || !multiDraft) return;
-      multiDraft.honba = clamp(multiDraft.honba + (+b.dataset.mhonba), 0, 99);
-      renderMulti();
-    });
-    $('#btnMultiNext').addEventListener('click', function(){
-      var p = buildMultiPending();
-      if (!p) return;
-      openPending(p, function(){ renderMulti(); openSheet('sheetMulti'); });
     });
 
     /* chombo */
