@@ -1443,6 +1443,61 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 }
 .seat-row .seat-label small{display:block;font-size:11.5px;font-weight:500;color:var(--faint);margin-top:1px}
 
+/* v4.18 — deletion, history, live settings, fu helper and stats groups */
+.mini-btn.danger{background:rgba(229,122,110,.1);border-color:rgba(229,122,110,.32);color:#ffb5ac}
+.game-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:9px 4px 0;position:relative;z-index:3}
+.game-actions .mini-btn{font-size:12px;padding:7px 11px}
+.log-card.selected{outline:2px solid rgba(231,202,132,.68);outline-offset:-1px}
+.log-card.selecting .game-chevron{display:none}
+.game-select-mark{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border:1px solid var(--line-strong);border-radius:6px;color:transparent;font-size:13px;font-weight:800;flex:none;background:rgba(255,255,255,.035)}
+.log-card.selected .game-select-mark{background:linear-gradient(180deg,#f0d79a,#c9a24b);border-color:transparent;color:#2a1e05}
+.panel-subtitle{font-size:14px;margin:20px 0 4px;color:var(--gold);letter-spacing:.04em}
+.player-delete-list{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.player-delete-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.035)}
+.player-delete-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.player-delete-row small{color:var(--faint);font-size:11px;white-space:nowrap}
+.player-delete-row .mini-btn{padding:6px 9px;font-size:11.5px;flex:none}
+.history-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.history-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);color:var(--ink)}
+.history-row.current{border-color:rgba(231,202,132,.45);background:rgba(231,202,132,.08)}
+.history-row .history-index{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:rgba(255,255,255,.06);color:var(--gold);font-size:12px;font-weight:700;flex:none}
+.history-row .history-main{flex:1;min-width:0}
+.history-row .history-main b{display:block;font-size:13px}
+.history-row .history-main small{display:block;margin-top:3px;color:var(--faint);font-size:11.5px;line-height:1.45}
+.history-row .history-current{font-size:11px;color:var(--gold);white-space:nowrap}
+.confirm-type-label{display:block;font-size:13px;line-height:1.6;color:var(--muted);margin:4px 0 0}
+.confirm-type-label b{color:var(--ink)}
+.confirm-type-label input{width:100%;margin-top:8px;padding:11px 12px;border:1px solid var(--line-strong);border-radius:11px;background:#0b261d;color:var(--ink);font-size:16px;outline:none}
+.confirm-type-label input:focus{border-color:rgba(231,202,132,.65)}
+.fu-mode-row{display:flex;gap:8px;margin-top:13px}
+.fu-mode-btn{flex:1;padding:10px 6px;border:1px solid var(--line);border-radius:11px;background:#fffdf7;color:var(--muted);font-size:13px;font-weight:600}
+.fu-mode-btn.active{background:rgba(183,135,30,.14);border-color:rgba(183,135,30,.55);color:var(--gold);box-shadow:0 3px 10px rgba(150,110,30,.12)}
+.fu-pick{margin-top:15px}
+.fu-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fu-chips .chip{padding:7px 9px;font-size:12px}
+.fu-meld-add{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+.fu-meld-add button{padding:8px 5px;border:1px solid var(--line);border-radius:9px;background:#fffdf7;color:var(--muted);font-size:11.5px;text-align:left}
+.fu-meld-add button:disabled{opacity:.32}
+.fu-meld-added{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;min-height:0}
+.fu-meld-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border-radius:9px;border:1px solid rgba(183,135,30,.35);background:rgba(183,135,30,.1);color:var(--gold);font-size:11.5px}
+.fu-meld-chip button{color:var(--red);font-size:15px;line-height:1;padding:0 0 0 2px}
+.fu-result-card{margin-top:17px;padding:13px 15px;border:1px solid rgba(183,135,30,.3);border-radius:14px;background:linear-gradient(160deg,#fff7e3,#fdfbf4);color:#2a1e05;display:flex;gap:14px;align-items:center}
+.fu-result-card>div:first-child{flex:none;display:flex;flex-direction:column;gap:2px}
+.fu-result-card>div:first-child>span{font-size:11.5px;color:#7b6b48}
+.fu-result-card b{font-size:29px;line-height:1}
+.fu-result-card b small{font-size:12px;margin-left:3px;font-weight:500}
+.fu-breakdown{font-size:11.5px;line-height:1.65;color:#655738;border-left:1px solid rgba(150,110,30,.23);padding-left:12px;min-width:0}
+.stat-group-title{grid-column:1/-1;margin:11px 2px 1px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--gold)}
+.stat-group-title:first-child{margin-top:2px}
+.stat-sub{display:block;margin-top:2px;font-size:10.5px;color:var(--faint);line-height:1.35;min-height:1.35em}
+.stat-player .pm b.good{color:var(--green)}
+.stat-player .pm b.bad{color:var(--red)}
+.dr-dealer{font-size:11px;color:var(--gold);border:1px solid rgba(231,202,132,.22);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.edit-state-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.edit-state-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.edit-state-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.edit-state-row select{width:auto;max-width:180px;padding:6px 24px 6px 8px;font-size:12px}
+
 </style>
 </head>
 <body>
@@ -1495,7 +1550,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 
       <div class="roster-list" id="rosterList"></div>
       <div class="empty" id="rosterEmpty" hidden>還沒有玩家。<br>按「新增玩家」建立第一個玩家。</div>
-      <p class="fine roster-tip">最多 32 位玩家。點玩家列可選擇／取消；右側圖示可改名或刪除。</p>
+      <p class="fine roster-tip">最多 32 位玩家。點玩家列可選擇／取消；右側圖示可改名；刪除玩家請按「新增玩家」。</p>
     </section>
 
     <!-- ================= game ================= -->
@@ -1541,6 +1596,10 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       </div>
 
       <p class="game-hint">點玩家分數記和了 · 立直／副露按鈕在玩家欄內（未標記＝未立直、未副露）</p>
+      <div class="game-actions">
+        <button class="mini-btn" id="btnPrevRound" type="button">↶ 回到上一局</button>
+        <button class="mini-btn" id="btnGameHistory" type="button">對局歷史</button>
+      </div>
       <button class="gear-fab" id="gearFab" type="button" aria-label="對局選單">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.6 1.6 0 0 0 .32 1.77l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47V21a2 2 0 1 1-4 0v-.09A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.77.32l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.6 1.6 0 0 0 4.6 15a1.6 1.6 0 0 0-1.47-.97H3a2 2 0 1 1 0-4h.09A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.32-1.77l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.6 1.6 0 0 0 9 4.6h.01A1.6 1.6 0 0 0 10 3.13V3a2 2 0 1 1 4 0v.09A1.6 1.6 0 0 0 15 4.6a1.6 1.6 0 0 0 1.77-.32l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.6 1.6 0 0 0 19.4 9v.01A1.6 1.6 0 0 0 20.87 10H21a2 2 0 1 1 0 4h-.09a1.6 1.6 0 0 0-1.47.97z"/></svg>
       </button>
@@ -1563,6 +1622,10 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           <option value="month">月份：新 → 舊</option>
           <option value="day">日：新 → 舊</option>
         </select>
+        <button class="mini-btn" id="btnManageRecords" type="button">選取刪除</button>
+        <button class="mini-btn" id="btnSelectAllGames" type="button" hidden>全選</button>
+        <button class="mini-btn danger" id="btnDeleteGames" type="button" hidden>刪除所選</button>
+        <button class="mini-btn ghost" id="btnCancelGameDelete" type="button" hidden>取消</button>
       </div>
       <div id="pastGames"></div>
     </section>
@@ -1657,7 +1720,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.17</p>
+      <p class="version">立直麻雀計分機 · v4.18</p>
     </section>
   </main>
 
@@ -1842,9 +1905,13 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   </div>
   <div class="sheet-body">
     <div class="menu-list">
-      <button class="menu-item" data-gear="undo" type="button">
+      <button class="menu-item" data-gear="prevRound" type="button">
         <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h9.5a6 6 0 0 1 0 12H10"/></svg>
-        撤銷上一步
+        回到上一局 <small>撤銷最近一局</small>
+      </button>
+      <button class="menu-item" data-gear="history" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+        對局歷史 <small>回到之前的積分</small>
       </button>
       <button class="menu-item" data-gear="table" type="button">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg>
@@ -1857,6 +1924,10 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <button class="menu-item" data-gear="seats" type="button">
         <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 3v18M16 3v18"/></svg>
         座位 <small>交換玩家座位</small>
+      </button>
+      <button class="menu-item" data-gear="settings" type="button">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.6 1.6 0 0 0 .32 1.77l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47V21a2 2 0 1 1-4 0v-.09A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.77.32l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.6 1.6 0 0 0 4.6 15a1.6 1.6 0 0 0-1.47-.97H3a2 2 0 1 1 0-4h.09A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.32-1.77l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.6 1.6 0 0 0 9 4.6h.01A1.6 1.6 0 0 0 10 3.13V3a2 2 0 1 1 4 0v.09A1.6 1.6 0 0 0 15 4.6a1.6 1.6 0 0 0 1.77-.32l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.6 1.6 0 0 0 19.4 9v.01A1.6 1.6 0 0 0 20.87 10H21a2 2 0 1 1 0 4h-.09a1.6 1.6 0 0 0-1.47.97z"/></svg>
+        對局設定 <small>莊家・局數・規則</small>
       </button>
       <button class="menu-item" data-gear="pause" type="button">
         <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
@@ -1921,7 +1992,11 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <input id="editName" type="text" maxlength="32" placeholder="輸入玩家名稱" autocomplete="off">
     </label>
     <p class="fine" id="editHint">最多 32 個字元。</p>
-    <button class="btn danger edit-delete" id="btnEditDelete" type="button" hidden>刪除這位玩家</button>
+    <div id="playerDeletePanel" hidden>
+      <h3 class="panel-subtitle">刪除玩家</h3>
+      <p class="fine">刪除玩家會一併刪除所有包含該玩家的對局記錄，統計及記錄頁亦會更新。此操作無法復原。</p>
+      <div id="playerDeleteList" class="player-delete-list"></div>
+    </div>
   </div>
   <div class="sheet-foot">
     <button class="btn ghost" data-close type="button">取消</button>
@@ -2021,13 +2096,69 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 <div class="sheet" id="sheetEditRound" aria-hidden="true">
   <div class="sheet-grab"></div>
   <div class="sheet-head">
-    <div><span class="eyebrow">各局記錄</span><h2>修改番數／符數</h2></div>
+    <div><span class="eyebrow">各局記錄</span><h2>修改該局內容</h2></div>
     <button class="icon-btn" data-close aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="sheet-body"><div id="editRoundBody"></div></div>
   <div class="sheet-foot">
     <button class="btn ghost" data-close type="button">取消</button>
     <button class="btn primary" id="btnEditRoundSave" type="button">儲存並重算</button>
+  </div>
+</div>
+
+<!-- ================= game history ================= -->
+<div class="sheet" id="sheetGameHistory" aria-hidden="true">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head">
+    <div><span class="eyebrow">對局中</span><h2>對局歷史</h2></div>
+    <button class="icon-btn" data-close aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <p class="fine">選擇要先返回的記錄。返回到較早的狀態後，之後未確認或已確認的局數會被移除。</p>
+    <div id="gameHistoryList" class="history-list"></div>
+  </div>
+  <div class="sheet-foot">
+    <button class="btn ghost" data-close type="button">繼續對局</button>
+  </div>
+</div>
+
+<!-- ================= game settings ================= -->
+<div class="sheet" id="sheetGameSettings" aria-hidden="true">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head">
+    <div><span class="eyebrow">對局中</span><h2>對局設定</h2></div>
+    <button class="icon-btn" data-close aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <div class="field">
+      <div class="field-label">莊家（東家）</div>
+      <div class="chips" id="gsDealerChips"></div>
+    </div>
+    <div class="field">
+      <div class="field-label">局數</div>
+      <select id="gsRound"></select>
+    </div>
+    <div class="field">
+      <div class="field-label">對局長度</div>
+      <div class="seg small" id="gsLength" style="width:170px">
+        <button data-gs-length="tonpuu" type="button">東風戰</button>
+        <button data-gs-length="hanchan" type="button">東南戰</button>
+      </div>
+    </div>
+    <div class="form-grid" style="margin-top:9px">
+      <label>返點<input id="gsRet" type="number" inputmode="numeric" step="1000"></label>
+    </div>
+    <div class="form-grid" id="gsUmaGrid" style="margin-top:9px"></div>
+    <div class="rule-toggle-list">
+      <label class="rule-toggle"><input id="gsKiriage" type="checkbox"><span><b>切上滿貫</b><small>4 番 30 符、3 番 60 符以滿貫計算。</small></span></label>
+      <label class="rule-toggle"><input id="gsKazoe" type="checkbox"><span><b>數え役滿</b><small>13 番以上按役滿結算。</small></span></label>
+      <label class="rule-toggle"><input id="gsTobi" type="checkbox"><span><b>負分即結束</b><small>有人低於 0 點時即時完場。</small></span></label>
+    </div>
+    <p class="fine">可隨時修改莊家、局數、返點、馬及規則；更改只影響之後的結算及本場對局的最終換算，不會自動重算已記錄的局。</p>
+  </div>
+  <div class="sheet-foot">
+    <button class="btn ghost" data-close type="button">取消</button>
+    <button class="btn primary" id="btnGameSettingsSave" type="button">套用設定</button>
   </div>
 </div>
 
@@ -2058,6 +2189,12 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   </div>
   <div class="sheet-body">
     <p id="confirmMessage" style="font-size:15px;line-height:1.8;color:var(--muted);margin:6px 0 14px"></p>
+    <div id="confirmTypeWrap" hidden>
+      <label class="confirm-type-label">請完整輸入「<b>確認刪除</b>」才可繼續
+        <input id="confirmTypeInput" type="text" autocomplete="off" spellcheck="false">
+      </label>
+      <p class="fine" id="confirmTypeHint" style="color:var(--red)"></p>
+    </div>
   </div>
   <div class="sheet-foot">
     <button class="btn ghost" data-close type="button">取消</button>
@@ -2074,29 +2211,36 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   </div>
   <div class="sheet-body">
     <div class="field">
-      <div class="field-label">基本</div>
-      <div class="toggle-row">
-        <button class="chip" id="fuClosed" type="button">門前</button>
-        <button class="chip" id="fuTsumo" type="button">自摸</button>
+      <div class="field-label">牌型</div>
+      <div class="seg small three" id="fuSpecialSeg">
+        <button data-fu-special="一般形" type="button">一般形</button>
+        <button data-fu-special="七對子" type="button">七對子</button>
+        <button data-fu-special="平和自摸" type="button">平和自摸</button>
       </div>
     </div>
-    <div class="fu-selects" style="margin-top:12px">
-      <label>雀頭
-        <select id="fuPair"><option>普通</option><option>役牌</option><option>連風牌</option></select>
-      </label>
-      <label>待ち
-        <select id="fuWait"><option>兩面</option><option>雙碰</option><option>邊張</option><option>嵌張</option><option>單騎</option></select>
-      </label>
+    <div id="fuGeneral">
+      <div class="fu-mode-row">
+        <button class="fu-mode-btn" id="fuClosed" type="button">門前</button>
+        <button class="fu-mode-btn" id="fuTsumo" type="button">自摸</button>
+      </div>
+      <div class="fu-pick">
+        <div class="field-label">雀頭</div>
+        <div class="chips fu-chips" id="fuPair"></div>
+      </div>
+      <div class="fu-pick">
+        <div class="field-label">待ち</div>
+        <div class="chips fu-chips" id="fuWait"></div>
+      </div>
+      <div class="fu-pick">
+        <div class="field-label">面子加分（最多 4 組）</div>
+        <div class="fu-meld-add" id="fuMeldAdd"></div>
+        <div class="fu-meld-added" id="fuMelds"></div>
+      </div>
     </div>
-    <div class="field">
-      <div class="field-label">特殊形</div>
-      <select id="fuSpecial"><option>無</option><option>七對子</option><option>平和自摸</option></select>
+    <div class="fu-result-card">
+      <div><span>符數</span><b><span id="fuTotal">30</span><small>符</small></b></div>
+      <div class="fu-breakdown" id="fuBreakdown"></div>
     </div>
-    <div class="field">
-      <div class="field-label">面子</div>
-      <div id="fuMelds"></div>
-    </div>
-    <div class="fu-total"><span>符數</span><b><span id="fuTotal">30</span><small>符</small></b></div>
   </div>
   <div class="sheet-foot">
     <button class="btn ghost" data-close type="button">取消</button>
@@ -2409,7 +2553,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 
   function newGame(playerIds, names, config){
     var n = playerIds.length;
-    return {
+    var uma = (n === 3 ? config.uma3 : config.uma4).slice();
+    var game = {
       id: 'g' + Date.now().toString(36),
       playerIds: playerIds.slice(),
       names: names.slice(),
@@ -2427,8 +2572,14 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       lastDeltasAt: 0,
       tobiEnd: config.tobiEnd === true,
       kiriage: config.kiriage !== false,
-      kazoeYakuman: config.kazoeYakuman === true
+      kazoeYakuman: config.kazoeYakuman === true,
+      start: config.start,
+      ret: config.ret,
+      uma: uma,
+      roundHistory: []
     };
+    addGameHistory(game, '開局');
+    return game;
   }
 
   function normConfig(c){
@@ -2505,7 +2656,11 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       lastDeltasAt: 0,
       tobiEnd: g.tobiEnd == null ? config.tobiEnd === true : !!g.tobiEnd,
       kiriage: g.kiriage == null ? config.kiriage !== false : g.kiriage !== false,
-      kazoeYakuman: g.kazoeYakuman == null ? config.kazoeYakuman === true : g.kazoeYakuman === true
+      kazoeYakuman: g.kazoeYakuman == null ? config.kazoeYakuman === true : g.kazoeYakuman === true,
+      start: Number(g.start) || config.start,
+      ret: Number(g.ret) || config.ret,
+      uma: (Array.isArray(g.uma) && g.uma.length === n) ? g.uma.map(Number) : umaFor(n, config).slice(),
+      roundHistory: Array.isArray(g.roundHistory) ? g.roundHistory : []
     };
   }
 
@@ -2676,6 +2831,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   }
 
   var state = loadState() || defaultState();
+  if (state.game) ensureGameHistory(state.game);
   var selectedView = state.game && !state.game.paused ? 'game' : 'roster';
   var undoStack = [];
   var winDraft = null;
@@ -2689,11 +2845,16 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   var analysisTab = 'all';
   var recordFilter = { year: null, month: null };
   var recordSort = 'newest';
+  var recordManage = false;
+  var selectedGameIds = {};
   var calYear = new Date().getFullYear();
   var editRoundIndex = null;
   var drawSel = [];
   var editingId = null;
   var confirmCb = null;
+  var confirmRequiredText = null;
+  var gameSettingsDraft = null;
+  var editRoundDraft = null;
   var tableType = 'child-ron';
   var scoreTableType = 'dealer';
   var fuState = null;
@@ -2724,6 +2885,44 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   function playerName(id){ var p = rosterById(id); return p ? p.name : ''; }
   function gameNames(){ return state.game ? state.game.names : []; }
   function gameN(){ return state.game ? state.game.playerIds.length : 0; }
+
+  function snapshotGame(g){
+    var copy = JSON.parse(JSON.stringify(g));
+    delete copy.roundHistory;
+    return copy;
+  }
+
+  function addGameHistory(g, label){
+    if (!g) return;
+    if (!Array.isArray(g.roundHistory)) g.roundHistory = [];
+    var snap = snapshotGame(g);
+    var last = g.roundHistory[g.roundHistory.length - 1];
+    if (last && JSON.stringify(last.state) === JSON.stringify(snap)) return;
+    g.roundHistory.push({
+      id: 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      at: Date.now(),
+      label: label || '',
+      state: snap
+    });
+    if (g.roundHistory.length > 120) g.roundHistory.shift();
+  }
+
+  function ensureGameHistory(g){
+    if (!g) return;
+    if (!Array.isArray(g.roundHistory) || !g.roundHistory.length){
+      g.roundHistory = [];
+      addGameHistory(g, g.rounds && g.rounds.length ? '目前狀態' : '開局');
+    }
+  }
+
+  function historyHasEarlierRound(g){
+    if (!g || !Array.isArray(g.roundHistory)) return false;
+    var cur = g.rounds.length;
+    for (var i = g.roundHistory.length - 2; i >= 0; i--){
+      if (g.roundHistory[i].state && g.roundHistory[i].state.rounds.length < cur) return true;
+    }
+    return false;
+  }
 
   function pushUndo(){
     undoStack.push(JSON.stringify(state));
@@ -2810,7 +3009,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           + '<span class="pname">' + esc(p.name) + '</span>'
           + '<span class="pstats">' + (games ? games + ' 場' : '') + '</span>'
           + '<button class="picon" data-act="edit" aria-label="改名"><svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="m14 6 4 4"/></svg></button>'
-          + '<button class="picon" data-act="delete" aria-label="刪除"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></button>'
           + '</div>';
       }).join('');
     }
@@ -2875,6 +3073,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       $('#slotLeft').innerHTML = card(3);
     }
     $('#tableLayout').classList.toggle('three', n === 3);
+    var prevRoundBtn = $('#btnPrevRound');
+    if (prevRoundBtn) prevRoundBtn.disabled = !historyHasEarlierRound(g);
   }
 
   /* --------------------------------------------------------------- log */
@@ -2965,6 +3165,18 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     $('#gamesMeta').textContent = recordFilter.year ? (list.length + ' / ' + total + ' 場') : (total + ' 場');
     $('#btnCalendar').textContent = calendarLabel();
     $('#sortRecords').value = recordSort;
+    Object.keys(selectedGameIds).forEach(function(id){
+      if (!state.games.some(function(g){ return g.id === id; })) delete selectedGameIds[id];
+    });
+    var selectedCount = Object.keys(selectedGameIds).filter(function(id){ return selectedGameIds[id]; }).length;
+    var allSelected = total > 0 && selectedCount === state.games.length;
+    $('#btnManageRecords').textContent = recordManage ? '完成選取' : '選取刪除';
+    $('#btnSelectAllGames').hidden = !recordManage;
+    $('#btnDeleteGames').hidden = !recordManage;
+    $('#btnCancelGameDelete').hidden = !recordManage;
+    $('#btnSelectAllGames').textContent = allSelected ? '取消全選' : '全選';
+    $('#btnDeleteGames').disabled = !selectedCount;
+    $('#btnDeleteGames').textContent = '刪除所選' + (selectedCount ? '（' + selectedCount + '）' : '');
 
     var past = $('#pastGames');
     if (!total){
@@ -2991,13 +3203,46 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           + '</div>';
       }).join('');
       var duration = game.durationMs ? formatDuration(game.durationMs) : '';
-      return '<div class="game-card log-card" data-gid="' + esc(game.id) + '" role="button" tabindex="0">'
+      var selected = !!selectedGameIds[game.id];
+      return '<div class="game-card log-card' + (recordManage ? ' selecting' : '') + (selected ? ' selected' : '') + '" data-gid="' + esc(game.id) + '" role="button" tabindex="0">'
         + '<div class="game-card-head">'
+        + (recordManage ? '<span class="game-select-mark">✓</span>' : '')
         + '<span class="game-date">' + date + '</span>'
         + '<span class="game-badge">' + game.rounds.length + ' 局' + (duration ? ' · ' + duration : '') + '</span>'
         + '<span class="game-chevron">›</span></div>'
         + rows + '</div>';
     }).join('');
+  }
+
+  function setRecordManage(on){
+    recordManage = !!on;
+    selectedGameIds = {};
+    renderLog();
+  }
+
+  function toggleGameSelection(id){
+    if (!recordManage) return;
+    if (selectedGameIds[id]) delete selectedGameIds[id];
+    else selectedGameIds[id] = true;
+    renderLog();
+  }
+
+  function deleteSelectedGames(){
+    var ids = Object.keys(selectedGameIds).filter(function(id){ return selectedGameIds[id]; });
+    if (!ids.length){ toast('請先選取要刪除的對局'); return; }
+    askDeleteConfirm('刪除對局',
+      '確定刪除所選的 ' + ids.length + ' 場對局？\n相關統計及記錄會一併更新，此操作無法復原。',
+      function(){
+        var remove = {};
+        ids.forEach(function(id){ remove[id] = true; });
+        state.games = state.games.filter(function(g){ return !remove[g.id]; });
+        if (detailGame && remove[detailGame.id]) detailGame = null;
+        selectedGameIds = {};
+        recordManage = false;
+        closeSheets();
+        renderAll();
+        toast('已刪除 ' + ids.length + ' 場對局');
+      }, '刪除所選');
   }
 
   function renderCalendar(){
@@ -3382,6 +3627,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 
   function detailRoundHtml(game, r, idx){
     var names = game.names;
+    var dealerIdx = r.dealer != null ? r.dealer : dealerFromLabel(r.label, names.length);
+    var dealerChip = '<span class="dr-dealer">莊：' + esc(names[dealerIdx] || '—') + '</span>';
     var deltas = (r.deltas || []).map(function(d, i){
       if (!d) return '';
       return '<b class="' + (d > 0 ? 'up' : 'down') + '" style="color:' + (d > 0 ? 'var(--green)' : 'var(--red)') + '">' + esc(names[i]) + ' ' + signed(d) + '</b>';
@@ -3392,7 +3639,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         + '<div class="dr-head"><span class="dr-tag">' + esc(r.label) + '</span><span class="dr-title">'
         + esc(names[r.winner]) + ' ' + (r.mode === 'tsumo' ? '自摸' : '榮和') + ' · ' + handText(r)
         + (r.mode === 'ron' ? ' · 放銃 ' + esc(names[r.discarder]) : '') + '</span>'
-        + (r.yakuman ? '' : '<button class="mini-btn edit-round-btn" data-edit-round="' + idx + '" type="button">改番符</button>') + '</div>'
+        + dealerChip
+        + '<button class="mini-btn edit-round-btn" data-edit-round="' + idx + '" type="button">修改本局</button></div>'
         + '<div class="dr-pay">手牌點 <b>' + fmt(r.handPoints != null ? r.handPoints : r.total) + '</b> · 收入 <b>+' + fmt(r.total) + '</b> · 本場 ' + r.honba + ' · 供託 ' + r.sticks + '</div>'
         + '<div class="dr-pay">' + deltas + '</div>'
         + '</div>';
@@ -3403,7 +3651,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       }).join('、');
       return '<div class="detail-round">'
         + '<div class="dr-head"><span class="dr-tag">' + esc(r.label) + '</span><span class="dr-title">多人榮和 · 放銃 ' + esc(names[r.discarder]) + '</span>'
-        + (r.winners && r.winners.some(function(w){ return w.yakuman; }) ? '' : '<button class="mini-btn edit-round-btn" data-edit-round="' + idx + '" type="button">改番符</button>') + '</div>'
+        + dealerChip
+        + '<button class="mini-btn edit-round-btn" data-edit-round="' + idx + '" type="button">修改本局</button></div>'
         + '<div class="dr-pay">' + ws + '</div>'
         + '<div class="dr-pay">合計收入 <b>+' + fmt(r.total) + '</b> · 本場 ' + r.honba + ' · 供託 ' + r.sticks + '</div>'
         + '<div class="dr-pay">' + deltas + '</div>'
@@ -3411,14 +3660,16 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     }
     if (r.t === 'chombo'){
       return '<div class="detail-round">'
-        + '<div class="dr-head"><span class="dr-tag">' + esc(r.label) + '</span><span class="dr-title">錯和 · ' + esc(names[r.offender]) + ' · 罰符 ' + fmt(r.penalty) + '</span></div>'
+        + '<div class="dr-head"><span class="dr-tag">' + esc(r.label) + '</span><span class="dr-title">錯和 · ' + esc(names[r.offender]) + ' · 罰符 ' + fmt(r.penalty) + '</span>' + dealerChip
+        + '<button class="mini-btn edit-round-btn" data-edit-round="' + idx + '" type="button">修改本局</button></div>'
         + (r.refunds && r.refunds.length ? '<div class="dr-pay">退還立直棒：' + r.refunds.map(function(i){ return esc(names[i]); }).join('、') + '</div>' : '')
         + '<div class="dr-pay">' + deltas + '</div>'
         + '</div>';
     }
     var tp = (r.tenpai || []).length ? r.tenpai.map(function(i){ return esc(names[i]); }).join('、') : '無';
     return '<div class="detail-round">'
-      + '<div class="dr-head"><span class="dr-tag">' + esc(r.label) + '</span><span class="dr-title">流局 · 聽牌 ' + tp + '</span></div>'
+      + '<div class="dr-head"><span class="dr-tag">' + esc(r.label) + '</span><span class="dr-title">流局 · 聽牌 ' + tp + '</span>' + dealerChip
+      + '<button class="mini-btn edit-round-btn" data-edit-round="' + idx + '" type="button">修改本局</button></div>'
       + '<div class="dr-pay">本場 ' + r.honba + ' · 供託 ' + r.sticks + '</div>'
       + '<div class="dr-pay">' + deltas + '</div>'
       + '</div>';
@@ -3492,6 +3743,10 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var start = Number(game.start) || cfg().start;
     var prev = new Array(n).fill(start);
     (game.rounds || []).forEach(function(r){
+      var states = Array.isArray(r.states) ? r.states : [];
+      for (var si = 0; si < n; si++){
+        if (states[si] === 'riichi') prev[si] -= 1000;
+      }
       var d = r.deltas || [];
       r.scoresAfter = prev.map(function(s, i){ return s + (Number(d[i]) || 0); });
       prev = r.scoresAfter.slice();
@@ -3537,121 +3792,263 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     toast('已更新對局記錄');
   }
 
-  function rebuildWinRecord(game, r, han, fu){
+  function roundDealerOf(game, r){
+    return r.dealer != null ? +r.dealer : dealerFromLabel(r.label, game.names.length);
+  }
+
+  function recalcRoundRecord(game, r){
     var n = game.names.length;
     var rules = { kiriage: game.kiriage !== false, kazoeYakuman: game.kazoeYakuman === true };
-    var dealer = r.dealer != null ? r.dealer : dealerFromLabel(r.label, n);
-    var res = C.winPayments({
-      han: han, fu: fu, winner: r.winner, mode: r.mode, discarder: r.discarder,
-      honba: r.honba || 0, sticks: r.sticks || 0, dealer: dealer, players: n,
-      kiriage: rules.kiriage, kazoeYakuman: rules.kazoeYakuman
-    });
-    r.han = han; r.fu = fu; r.limit = C.limitName(han, fu, rules);
-    r.total = res.total;
-    r.handPoints = res.total - 1000 * (r.sticks || 0);
-    r.deltas = res.deltas.slice();
-    r.dealer = dealer;
+    r.dealer = clamp(Number(roundDealerOf(game, r)) || 0, 0, n - 1);
+    r.honba = Math.max(0, parseInt(r.honba, 10) || 0);
+    r.sticks = Math.max(0, parseInt(r.sticks, 10) || 0);
+    if (r.t === 'win'){
+      var yak = Math.max(0, parseInt(r.yakuman, 10) || 0);
+      var han = yak > 0 ? 13 * yak : (parseInt(r.han, 10) || 0);
+      var fu = yak > 0 ? 30 : (parseInt(r.fu, 10) || 30);
+      var rulesForPay = { kiriage: rules.kiriage, kazoeYakuman: yak > 0 ? true : rules.kazoeYakuman };
+      var res = C.winPayments({
+        han: han, fu: fu, winner: +r.winner, mode: r.mode, discarder: r.discarder,
+        honba: r.honba, sticks: r.sticks, dealer: r.dealer, players: n,
+        kiriage: rulesForPay.kiriage, kazoeYakuman: rulesForPay.kazoeYakuman
+      });
+      r.han = han; r.fu = fu; r.yakuman = yak;
+      r.limit = C.limitName(han, fu, rulesForPay);
+      r.total = res.total;
+      r.handPoints = res.total - 1000 * r.sticks;
+      r.deltas = res.deltas.slice();
+      delete r.tenpai; delete r.offender; delete r.penalty; delete r.refunds; delete r.winners; delete r.closest;
+    } else if (r.t === 'draw'){
+      r.tenpai = (Array.isArray(r.tenpai) ? r.tenpai : []).map(Number);
+      r.deltas = C.drawPayments(n, r.tenpai);
+      delete r.winner; delete r.mode; delete r.discarder; delete r.han; delete r.fu; delete r.yakuman;
+      delete r.total; delete r.handPoints; delete r.limit; delete r.winners; delete r.closest;
+      delete r.offender; delete r.penalty; delete r.refunds;
+    } else if (r.t === 'chombo'){
+      r.offender = clamp(Number(r.offender) || 0, 0, n - 1);
+      var resChombo = C.chomboPayments(n, r.offender);
+      var deltas = resChombo.deltas.slice();
+      var refunds = [];
+      (r.states || []).forEach(function(st, i){ if (st === 'riichi'){ refunds.push(i); deltas[i] += 1000; } });
+      r.penalty = resChombo.total;
+      r.refunds = refunds;
+      r.deltas = deltas;
+      delete r.winner; delete r.mode; delete r.discarder; delete r.han; delete r.fu; delete r.yakuman;
+      delete r.total; delete r.handPoints; delete r.limit; delete r.winners; delete r.closest;
+      delete r.tenpai;
+    } else if (r.t === 'multi'){
+      var mWinners = (r.winners || []).map(function(w){
+        var wy = +w.yakuman || 0;
+        return { index: +w.index, han: wy > 0 ? 13 * wy : (+w.han || 1), fu: wy > 0 ? 30 : (+w.fu || 30), yakuman: wy };
+      });
+      var mRes = C.multiRonPayments({
+        winners: mWinners, discarder: +r.discarder, honba: r.honba, sticks: r.sticks,
+        dealer: r.dealer, players: n, kiriage: rules.kiriage, kazoeYakuman: rules.kazoeYakuman
+      });
+      r.winners = mWinners.map(function(w){
+        return { index: w.index, han: w.han, fu: w.fu, yakuman: w.yakuman, handPoints: w.handPoints, limit: C.limitName(w.han, w.fu, { kiriage: rules.kiriage, kazoeYakuman: w.yakuman ? true : rules.kazoeYakuman }) };
+      });
+      r.total = mRes.total;
+      r.closest = mRes.closest;
+      r.deltas = mRes.deltas.slice();
+      delete r.winner; delete r.mode; delete r.han; delete r.fu; delete r.yakuman; delete r.handPoints; delete r.limit;
+      delete r.tenpai; delete r.offender; delete r.penalty; delete r.refunds;
+    } else {
+      throw new Error('unknown round type');
+    }
+  }
+
+  function rebuildWinRecord(game, r, han, fu){
+    r.han = han; r.fu = fu; r.yakuman = 0;
+    recalcRoundRecord(game, r);
   }
 
   function rebuildMultiRecord(game, r, choices){
-    var n = game.names.length;
-    var rules = { kiriage: game.kiriage !== false, kazoeYakuman: game.kazoeYakuman === true };
-    var dealer = r.dealer != null ? r.dealer : dealerFromLabel(r.label, n);
-    var winners = r.winners.map(function(w, i){
+    r.winners = (r.winners || []).map(function(w, i){
       var c = choices[i] || { han: w.han, fu: w.fu };
-      return { index: w.index, han: c.han, fu: c.fu };
+      return { index: w.index, han: c.han, fu: c.fu, yakuman: w.yakuman || 0 };
     });
-    var res = C.multiRonPayments({
-      winners: winners, discarder: r.discarder, honba: r.honba || 0, sticks: r.sticks || 0,
-      dealer: dealer, players: n, kiriage: rules.kiriage, kazoeYakuman: rules.kazoeYakuman
+    recalcRoundRecord(game, r);
+  }
+
+  function roundDraftFrom(game, r){
+    var n = game.names.length;
+    var d = {
+      t: r.t,
+      label: r.label || C.roundLabel(1, n),
+      dealer: roundDealerOf(game, r),
+      honba: r.honba || 0,
+      sticks: r.sticks || 0,
+      states: Array.isArray(r.states) ? r.states.slice() : new Array(n).fill('closed')
+    };
+    if (d.t === 'win'){
+      d.winner = r.winner != null ? r.winner : 0;
+      d.mode = r.mode || 'tsumo';
+      d.discarder = r.discarder != null ? r.discarder : null;
+      d.han = r.han != null ? r.han : 1;
+      d.fu = r.fu != null ? r.fu : 30;
+      d.yakuman = r.yakuman || 0;
+    } else if (d.t === 'draw'){
+      d.tenpai = Array.isArray(r.tenpai) ? r.tenpai.slice() : [];
+    } else if (d.t === 'chombo'){
+      d.offender = r.offender != null ? r.offender : 0;
+    } else if (d.t === 'multi'){
+      d.discarder = r.discarder != null ? r.discarder : null;
+      d.winners = (r.winners || []).map(function(w){ return { index: w.index, han: w.han, fu: w.fu, yakuman: w.yakuman || 0 }; });
+    }
+    return d;
+  }
+
+  function roundSelectOptions(names, selected, allowNull){
+    var html = allowNull ? '<option value="">—</option>' : '';
+    names.forEach(function(name, i){
+      html += '<option value="' + i + '"' + (+selected === i ? ' selected' : '') + '>' + esc(name) + '</option>';
     });
-    r.winners = winners.map(function(w){
-      return { index: w.index, han: w.han, fu: w.fu, handPoints: w.handPoints, limit: C.limitName(w.han, w.fu, rules) };
-    });
-    r.total = res.total;
-    r.closest = res.closest;
-    r.deltas = res.deltas.slice();
-    r.dealer = dealer;
+    return html;
   }
 
   function renderEditRound(){
     var g = detailGame;
-    if (!g || editRoundIndex == null) return;
-    var r = g.rounds[editRoundIndex];
-    if (!r) return;
+    if (!g || editRoundIndex == null || !editRoundDraft) return;
+    var d = editRoundDraft;
     var body = $('#editRoundBody');
     var btn = $('#btnEditRoundSave');
-    if (r.t === 'win'){
-      var dealer = r.dealer != null ? r.dealer : dealerFromLabel(r.label, g.names.length);
-      body.innerHTML = '<div class="edit-round-summary"><span>' + esc(r.label) + '</span><b>' + esc(g.names[r.winner]) + ' · ' + (r.mode === 'tsumo' ? '自摸' : '榮和') + '</b></div>'
-        + '<div class="field"><div class="field-label">番數</div><input id="erHan" type="number" inputmode="numeric" min="1" max="26" value="' + (r.han != null ? r.han : '') + '"></div>'
-        + '<div class="field" id="erFuField"><div class="field-label">符數</div><select id="erFu"><option value="">—</option>' + FU_LIST.map(function(f){ return '<option value="' + f + '"' + (r.fu === f ? ' selected' : '') + '>' + f + '符</option>'; }).join('') + '</select></div>'
-        + '<p class="fine">只改番數／符數；和了者、放銃者、本場、供託不變。系統會重新計算這一局與之後所有分數、最終名次與統計。</p>';
-      btn.disabled = false;
-      var han = r.han;
-      $('#erFuField').hidden = han != null && han >= 5;
-    } else if (r.t === 'multi'){
-      body.innerHTML = '<div class="edit-round-summary"><span>' + esc(r.label) + '</span><b>多人榮和 · 放銃 ' + esc(g.names[r.discarder]) + '</b></div>'
-        + r.winners.map(function(w, i){
-          return '<div class="er-row"><span>' + esc(g.names[w.index]) + '</span>'
-            + '<input data-erhan="' + i + '" type="number" inputmode="numeric" min="1" max="26" value="' + (w.han != null ? w.han : '') + '" aria-label="番數">'
-            + '<select data-erfu="' + i + '" aria-label="符數"><option value="">—</option>' + FU_LIST.map(function(f){ return '<option value="' + f + '"' + (w.fu === f ? ' selected' : '') + '>' + f + '符</option>'; }).join('') + '</select></div>';
-        }).join('')
-        + '<p class="fine">只改番數／符數；放銃者、和了者、本場、供託不變。系統會重新計算分數。</p>';
-      btn.disabled = false;
-      $$('#editRoundBody [data-erhan]').forEach(function(inp){
-        var i = +inp.dataset.erhan;
-        var sel = $('#editRoundBody [data-erfu="' + i + '"]');
-        if (sel) sel.disabled = inp.value !== '' && +inp.value >= 5;
+    var types = '<option value="win"' + (d.t === 'win' ? ' selected' : '') + '>和了</option>'
+      + '<option value="draw"' + (d.t === 'draw' ? ' selected' : '') + '>流局</option>'
+      + '<option value="chombo"' + (d.t === 'chombo' ? ' selected' : '') + '>錯和</option>'
+      + (d.t === 'multi' ? '<option value="multi" selected>多人榮和（舊記錄）</option>' : '');
+    var html = '<div class="edit-round-summary"><span>' + esc(d.label) + '</span><b>' + esc(g.names[d.dealer] || '—') + ' 莊</b></div>'
+      + '<div class="field"><div class="field-label">局數標籤</div><input id="erLabel" type="text" maxlength="20" value="' + esc(d.label) + '"></div>'
+      + '<div class="field"><div class="field-label">類型</div><select id="erType">' + types + '</select></div>'
+      + '<div class="field"><div class="field-label">莊家</div><select id="erDealer">' + roundSelectOptions(g.names, d.dealer, false) + '</select></div>'
+      + '<div class="form-grid"><label>本場<input id="erHonba" type="number" inputmode="numeric" min="0" max="99" value="' + d.honba + '"></label>'
+      + '<label>供託<input id="erSticks" type="number" inputmode="numeric" min="0" max="99" value="' + d.sticks + '"></label></div>'
+      + '<div class="field"><div class="field-label">各家狀態</div><div class="edit-state-list">'
+      + g.names.map(function(nm, i){
+          var st = d.states[i] || 'closed';
+          return '<label class="edit-state-row"><span>' + esc(nm) + '</span><select data-er-state="' + i + '">'
+            + '<option value="closed"' + (st === 'closed' ? ' selected' : '') + '>未立直・未副露</option>'
+            + '<option value="riichi"' + (st === 'riichi' ? ' selected' : '') + '>立直</option>'
+            + '<option value="open"' + (st === 'open' ? ' selected' : '') + '>副露</option></select></label>';
+        }).join('') + '</div></div>';
+    if (d.t === 'win'){
+      html += '<div class="form-grid"><label>和牌者<select id="erWinner">' + roundSelectOptions(g.names, d.winner, false) + '</select></label>'
+        + '<label>和牌方式<select id="erMode"><option value="tsumo"' + (d.mode === 'tsumo' ? ' selected' : '') + '>自摸</option><option value="ron"' + (d.mode === 'ron' ? ' selected' : '') + '>榮和</option></select></label></div>'
+        + '<div class="field"><div class="field-label">放銃者（榮和時）</div><select id="erDiscarder">' + roundSelectOptions(g.names, d.discarder, true) + '</select></div>'
+        + '<div class="form-grid"><label>番數<input id="erHan" type="number" inputmode="numeric" min="1" max="26" value="' + d.han + '"></label>'
+        + '<label>符數<select id="erFu">' + FU_LIST.map(function(f){ return '<option value="' + f + '"' + (+d.fu === f ? ' selected' : '') + '>' + f + '符</option>'; }).join('') + '</select></label>'
+        + '<label>役滿倍數<input id="erYakuman" type="number" inputmode="numeric" min="0" max="3" value="' + (d.yakuman || 0) + '"></label></div>'
+        + '<p class="fine">役滿倍數大於 0 時，番數／符數會自動按役滿計算。</p>';
+    } else if (d.t === 'draw'){
+      html += '<div class="field"><div class="field-label">聽牌者</div><div class="chips">'
+        + g.names.map(function(nm, i){
+          return '<label class="chip' + (d.tenpai.indexOf(i) >= 0 ? ' active' : '') + '"><input type="checkbox" data-er-tenpai="' + i + '"' + (d.tenpai.indexOf(i) >= 0 ? ' checked' : '') + ' style="width:auto;margin-right:4px">' + esc(nm) + '</label>';
+        }).join('') + '</div></div>';
+    } else if (d.t === 'chombo'){
+      html += '<div class="field"><div class="field-label">犯規玩家</div><select id="erOffender">' + roundSelectOptions(g.names, d.offender, false) + '</select></div>'
+        + '<p class="fine">立直棒會退還給立直者；罰符 12,000 點由其餘玩家均分。</p>';
+    } else if (d.t === 'multi'){
+      html += '<div class="field"><div class="field-label">放銃者</div><select id="erDiscarder">' + roundSelectOptions(g.names, d.discarder, true) + '</select></div>';
+      html += (d.winners || []).map(function(w, i){
+        return '<div class="er-row"><select data-er-mwinner="' + i + '">' + roundSelectOptions(g.names, w.index, false) + '</select>'
+          + '<input data-er-mhan="' + i + '" type="number" min="1" max="26" value="' + w.han + '" aria-label="番數">'
+          + '<select data-er-mfu="' + i + '">' + FU_LIST.map(function(f){ return '<option value="' + f + '"' + (+w.fu === f ? ' selected' : '') + '>' + f + '符</option>'; }).join('') + '</select></div>';
+      }).join('');
+    }
+    html += '<p class="fine">修改後會按你輸入的莊家、本場、供託、狀態及結果重算本局，並由本局起重新計算之後所有局數的積分、最終名次與統計。逐局莊家及本場不會自動改動其他局，可在各局逐一修改。</p>';
+    body.innerHTML = html;
+    btn.disabled = false;
+  }
+
+  function readEditRoundForm(){
+    var d = editRoundDraft;
+    if (!d) return;
+    d.label = String($('#erLabel').value || '').trim().slice(0, 20) || d.label;
+    d.dealer = parseInt($('#erDealer').value, 10);
+    d.honba = parseInt($('#erHonba').value, 10);
+    d.sticks = parseInt($('#erSticks').value, 10);
+    d.states = $$('#editRoundBody [data-er-state]').map(function(sel){ return sel.value; });
+    if (d.t === 'win'){
+      d.winner = parseInt($('#erWinner').value, 10);
+      d.mode = $('#erMode').value;
+      d.discarder = $('#erDiscarder').value === '' ? null : parseInt($('#erDiscarder').value, 10);
+      d.han = parseInt($('#erHan').value, 10);
+      d.fu = parseInt($('#erFu').value, 10);
+      d.yakuman = parseInt($('#erYakuman').value, 10) || 0;
+    } else if (d.t === 'draw'){
+      d.tenpai = $$('#editRoundBody [data-er-tenpai]').filter(function(inp){ return inp.checked; }).map(function(inp){ return +inp.dataset.erTenpai; });
+    } else if (d.t === 'chombo'){
+      d.offender = parseInt($('#erOffender').value, 10);
+    } else if (d.t === 'multi'){
+      d.discarder = $('#erDiscarder').value === '' ? null : parseInt($('#erDiscarder').value, 10);
+      d.winners = (d.winners || []).map(function(w, i){
+        var mi = $('#editRoundBody [data-er-mwinner="' + i + '"]');
+        var mh = $('#editRoundBody [data-er-mhan="' + i + '"]');
+        var mf = $('#editRoundBody [data-er-mfu="' + i + '"]');
+        if (mi && mh && mf) return { index: parseInt(mi.value, 10), han: parseInt(mh.value, 10), fu: parseInt(mf.value, 10), yakuman: w.yakuman || 0 };
+        return w;
       });
-    } else {
-      body.innerHTML = '<div class="analysis-empty">錯和／流局記錄暫不支援改番符。</div>';
-      btn.disabled = true;
     }
   }
 
   function openEditRound(idx){
     if (!detailGame) return;
     var rr = detailGame.rounds[idx];
-    if (rr && (rr.yakuman || (rr.winners && rr.winners.some(function(w){ return w.yakuman; })))){
-      toast('實役役滿記錄暫不支援改番符');
-      return;
-    }
+    if (!rr) return;
     editRoundIndex = idx;
+    editRoundDraft = roundDraftFrom(detailGame, rr);
     renderEditRound();
     openSheet('sheetEditRound');
   }
 
   function saveEditRound(){
     var g = detailGame;
-    if (!g || editRoundIndex == null) return;
-    var r = g.rounds[editRoundIndex];
-    if (!r) return;
-    if (r.t === 'win'){
-      var han = parseInt($('#erHan').value, 10);
-      if (!isFinite(han) || han < 1 || han > 26){ toast('請輸入 1–26 番'); return; }
-      var fu = han >= 5 ? 30 : parseInt($('#erFu').value, 10);
-      if (!fu || FU_LIST.indexOf(fu) < 0){ toast('請選擇符數'); return; }
-      rebuildWinRecord(g, r, han, fu);
-    } else if (r.t === 'multi'){
-      var choices = r.winners.map(function(w, i){
-        var inp = $('#editRoundBody [data-erhan="' + i + '"]');
-        var han = parseInt(inp.value, 10);
-        if (!isFinite(han) || han < 1 || han > 26) return null;
-        var fu = han >= 5 ? 30 : parseInt($('#editRoundBody [data-erfu="' + i + '"]').value, 10);
-        if (!fu || FU_LIST.indexOf(fu) < 0) return null;
-        return { han: han, fu: fu };
+    if (!g || editRoundIndex == null || !editRoundDraft) return;
+    readEditRoundForm();
+    var d = editRoundDraft;
+    var n = g.names.length;
+    if (!d.label){ toast('請輸入局數標籤'); return; }
+    if (!isFinite(d.dealer) || d.dealer < 0 || d.dealer >= n){ toast('莊家設定有誤'); return; }
+    if (!isFinite(d.honba) || d.honba < 0 || !isFinite(d.sticks) || d.sticks < 0){ toast('本場及供託不可小於 0'); return; }
+    if (!Array.isArray(d.states) || d.states.length !== n){ toast('玩家狀態設定有誤'); return; }
+    var nr = { t: d.t, label: d.label, dealer: d.dealer, honba: d.honba, sticks: d.sticks, states: d.states.slice() };
+    if (d.t === 'win'){
+      if (!isFinite(d.winner) || d.winner < 0 || d.winner >= n){ toast('請選擇和牌者'); return; }
+      if (d.mode !== 'tsumo' && d.mode !== 'ron'){ toast('和牌方式有誤'); return; }
+      if (d.mode === 'ron' && (!isFinite(d.discarder) || d.discarder < 0 || d.discarder >= n || d.discarder === d.winner)){ toast('榮和需要選擇不同的放銃者'); return; }
+      var yak = d.yakuman != null ? d.yakuman : 0;
+      if (!isFinite(yak) || yak < 0 || yak > 3){ toast('役滿倍數請輸入 0–3'); return; }
+      if (yak === 0){
+        if (!isFinite(d.han) || d.han < 1 || d.han > 26){ toast('請輸入 1–26 番'); return; }
+        if (FU_LIST.indexOf(d.fu) < 0){ toast('請選擇有效符數'); return; }
+        if (!C.validCombo(d.han, d.fu, d.mode === 'tsumo')){ toast('此番數不能配這個符數'); return; }
+      }
+      nr.winner = d.winner; nr.mode = d.mode; nr.discarder = d.mode === 'ron' ? d.discarder : null;
+      nr.han = yak > 0 ? 13 * yak : d.han; nr.fu = yak > 0 ? 30 : d.fu; nr.yakuman = yak || 0;
+    } else if (d.t === 'draw'){
+      nr.tenpai = (d.tenpai || []).filter(function(i){ return i >= 0 && i < n; });
+    } else if (d.t === 'chombo'){
+      if (!isFinite(d.offender) || d.offender < 0 || d.offender >= n){ toast('請選擇犯規玩家'); return; }
+      nr.offender = d.offender;
+    } else if (d.t === 'multi'){
+      if (!isFinite(d.discarder) || d.discarder < 0 || d.discarder >= n){ toast('請選擇放銃者'); return; }
+      if (!d.winners || !d.winners.length){ toast('多人榮和的資料有誤'); return; }
+      nr.discarder = d.discarder;
+      nr.winners = d.winners.map(function(w){
+        if (!isFinite(w.index) || w.index < 0 || w.index >= n || w.index === d.discarder) return null;
+        if (!isFinite(w.han) || w.han < 1 || w.han > 26 || FU_LIST.indexOf(w.fu) < 0 || !C.validCombo(w.han, w.fu, false)) return null;
+        return { index: w.index, han: w.han, fu: w.fu, yakuman: w.yakuman || 0 };
       });
-      if (choices.some(function(c){ return !c; })){ toast('請完成每位和了者的番數／符數'); return; }
-      rebuildMultiRecord(g, r, choices);
+      if (nr.winners.some(function(w){ return !w; })){ toast('請完成每位和了者的資料'); return; }
     } else {
       return;
     }
+    recalcRoundRecord(g, nr);
+    g.rounds[editRoundIndex] = nr;
     recomputeSummary(g);
     save();
     closeSheets();
-    renderLog();
-    renderStats();
+    renderAll();
     detailGame = g;
     detailTab = 'rounds';
     renderDetail();
@@ -3910,8 +4307,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       var avgPlace = avgOf(s.places);
       var pt = Math.round(s.pt * 10) / 10;
       var maxScore = maxOf(s.scoreVals), minScore = minOf(s.scoreVals);
-      var tsumoRate = pct(s.tsumo, s.hands);
-      var ronRate = pct(s.ron, s.hands);
+      var winRate = pct(s.wins, s.hands);
+      var dealInRate = pct(s.dealins, s.hands);
       var damatenRate = pct(s.stateWins.closed + s.closedDrawTenpai, s.hands);
       var ev = styleEvaluation(s);
       var refs = s.gameRefs.slice().sort(function(a, b){ return new Date(b.date) - new Date(a.date); });
@@ -3925,27 +4322,30 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         + '<summary><b>' + esc(p.name) + '</b><span>' + s.games + ' 場 · ' + s.hands + ' 局 · 平均 ' + (avgPlace == null ? '—' : avgPlace.toFixed(2)) + ' · ' + (pt > 0 ? '+' : '') + pt.toFixed(1) + ' pt</span></summary>'
         + '<div class="stat-detail-body">'
         + '<div class="player-metrics stat-grid">'
+        + '<div class="stat-group-title">基本表現</div>'
         + '<div class="pm"><span>總對局數</span><b>' + s.games + '</b></div>'
         + '<div class="pm"><span>總局數</span><b>' + s.hands + '</b></div>'
-        + '<div class="pm"><span>總立直率</span><b>' + rateText(pct(s.stateHands.riichi, stTotal)) + '</b></div>'
-        + '<div class="pm"><span>總副露率</span><b>' + rateText(pct(s.stateHands.open, stTotal)) + '</b></div>'
-        + '<div class="pm"><span>總默聽率</span><b>' + rateText(damatenRate) + '</b></div>'
-        + '<div class="pm"><span>總自摸率</span><b>' + rateText(tsumoRate) + '</b></div>'
-        + '<div class="pm"><span>總榮和率</span><b>' + rateText(ronRate) + '</b></div>'
+        + '<div class="pm"><span>和牌率</span><b>' + rateText(winRate) + '</b><small class="stat-sub">' + s.wins + ' / ' + s.hands + ' 局</small></div>'
+        + '<div class="pm"><span>出銃率</span><b>' + rateText(dealInRate) + '</b><small class="stat-sub">' + s.dealins + ' / ' + s.hands + ' 局</small></div>'
+        + '<div class="stat-group-title">打法比例</div>'
+        + '<div class="pm"><span>總立直率</span><b>' + rateText(pct(s.stateHands.riichi, stTotal)) + '</b><small class="stat-sub">' + s.stateHands.riichi + ' / ' + stTotal + ' 局</small></div>'
+        + '<div class="pm"><span>總副露率</span><b>' + rateText(pct(s.stateHands.open, stTotal)) + '</b><small class="stat-sub">' + s.stateHands.open + ' / ' + stTotal + ' 局</small></div>'
+        + '<div class="pm"><span>總默聽率</span><b>' + rateText(damatenRate) + '</b><small class="stat-sub">' + (s.stateWins.closed + s.closedDrawTenpai) + ' / ' + s.hands + ' 局</small></div>'
+        + '<div class="pm"><span>單局最大連莊次數</span><b>' + s.maxRenchan + '</b></div>'
+        + '<div class="stat-group-title">點數與名次</div>'
         + '<div class="pm"><span>平均和牌點數</span><b>' + (s.avgWinPoints == null ? '—' : fmt(Math.round(s.avgWinPoints))) + '</b></div>'
         + '<div class="pm"><span>平均出銃點數</span><b>' + (s.avgDealInPoints == null ? '—' : fmt(Math.round(s.avgDealInPoints))) + '</b></div>'
         + '<div class="pm"><span>最高素點</span><b>' + (maxScore == null ? '—' : fmt(maxScore)) + '</b></div>'
         + '<div class="pm"><span>最低素點</span><b>' + (minScore == null ? '—' : fmt(minScore)) + '</b></div>'
         + '<div class="pm"><span>一位次數</span><b>' + s.firsts + '</b></div>'
         + '<div class="pm"><span>末位次數</span><b>' + s.lasts + '</b></div>'
-        + '<div class="pm"><span>單局最大連莊次數</span><b>' + s.maxRenchan + '</b></div>'
         + '</div>'
         + '<div class="player-days"><h4>參與過的對局</h4>' + dayFold + '</div>'
         + '<div class="style-eval"><h4>風格評估</h4><p><b>' + esc(ev.style) + '</b></p><p>' + esc(ev.advice) + '</p><small>根據目前統計自動生成，僅供參考。</small></div>'
         + '</div></details>';
     }).join('');
 
-    html += '<p class="fine">狀態率的分母是該玩家在該狀態下的局數；總自摸／榮和率的分母是總局數。總默聽率＝未立直、未副露狀態下，和牌（自摸／榮和）或流局聽牌的局數 ÷ 總局數。單局最大連莊次數＝單一場內最長連續擔任莊家的局數。錯和局不計入。' + (legacy ? ' 部分舊記錄沒有狀態資料，狀態率只計算新記錄。' : '') + '</p>';
+    html += '<p class="fine">狀態率的分母是該玩家在該狀態下的局數。和牌率＝和牌局數 ÷ 總局數；出銃率＝放銃局數 ÷ 總局數。總默聽率＝未立直、未副露狀態下，和牌（自摸／榮和）或流局聽牌的局數 ÷ 總局數。單局最大連莊次數＝單一場內最長連續擔任莊家的局數。錯和局不計入。' + (legacy ? ' 部分舊記錄沒有狀態資料，狀態率只計算新記錄。' : '') + '</p>';
     $('#statsBody').innerHTML = html;
   }
 
@@ -3999,15 +4399,30 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   }
 
   function openPlayerEdit(id){
-    if (state.game){ toast('對局進行中不能修改玩家'); return; }
+    if (state.game && !id){ toast('對局進行中不能新增玩家'); return; }
     editingId = id || null;
     var p = id ? rosterById(id) : null;
-    $('#editTitle').textContent = p ? '編輯玩家' : '新增玩家';
+    $('#editTitle').textContent = p ? '更改玩家名稱' : '新增玩家';
     $('#editName').value = p ? p.name : '';
     $('#editHint').textContent = '最多 ' + NAME_MAX + ' 個字元。';
-    $('#btnEditDelete').hidden = !p;
+    $('#playerDeletePanel').hidden = !!p;
+    if (!p) renderPlayerDeleteList();
     openSheet('sheetPlayerEdit');
     setTimeout(function(){ $('#editName').focus(); }, 180);
+  }
+
+  function renderPlayerDeleteList(){
+    var wrap = $('#playerDeleteList');
+    if (!wrap) return;
+    if (!state.roster.length){
+      wrap.innerHTML = '<div class="fine">目前沒有玩家可以刪除。</div>';
+      return;
+    }
+    wrap.innerHTML = state.roster.map(function(p){
+      var count = state.games.filter(function(g){ return g.playerIds.indexOf(p.id) >= 0; }).length;
+      return '<div class="player-delete-row"><b>' + esc(p.name) + '</b><small>' + count + ' 場記錄</small>'
+        + '<button class="mini-btn danger" data-delete-player="' + esc(p.id) + '" type="button">刪除</button></div>';
+    }).join('');
   }
 
   function savePlayer(){
@@ -4020,7 +4435,28 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 
     if (editingId){
       var p = rosterById(editingId);
-      if (p) p.name = name;
+      if (p){
+        var oldName = p.name;
+        p.name = name;
+        // Update the live roster name and all historical snapshots. Orphaned
+        // legacy records that only have the old name are updated by name too.
+        state.games.forEach(function(g){
+          g.playerIds.forEach(function(pid, i){
+            if (pid === editingId || g.names[i] === oldName) g.names[i] = name;
+          });
+        });
+        if (state.game){
+          state.game.playerIds.forEach(function(pid, i){
+            if (pid === editingId || state.game.names[i] === oldName) state.game.names[i] = name;
+          });
+          (state.game.roundHistory || []).forEach(function(entry){
+            if (!entry.state) return;
+            (entry.state.playerIds || []).forEach(function(pid, i){
+              if (pid === editingId || (entry.state.names && entry.state.names[i] === oldName)) entry.state.names[i] = name;
+            });
+          });
+        }
+      }
     } else {
       if (state.roster.length >= MAX_PLAYERS){ toast('最多 ' + MAX_PLAYERS + ' 位玩家'); return; }
       state.roster.push({ id: uid(), name: name });
@@ -4034,13 +4470,24 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var p = rosterById(id);
     if (!p) return;
     if (state.game){ toast('對局進行中不能刪除玩家'); return; }
-    askConfirm('刪除玩家', '刪除「' + p.name + '」？歷史對局記錄不會被刪除。', function(){
+    var affected = state.games.filter(function(g){
+      return g.playerIds.indexOf(id) >= 0 || g.names.indexOf(p.name) >= 0;
+    });
+    askDeleteConfirm('刪除玩家',
+      '刪除「' + p.name + '」？\n會同時刪除所有包含「' + p.name + '」的 ' + affected.length + ' 場對局記錄，統計頁及記錄頁都會更新。此操作無法復原。',
+      function(){
+      var removed = {};
+      affected.forEach(function(g){ removed[g.id] = true; });
+      state.games = state.games.filter(function(g){ return !removed[g.id]; });
       state.roster = state.roster.filter(function(x){ return x.id !== id; });
       state.selected = state.selected.filter(function(x){ return x !== id; });
+      Object.keys(selectedGameIds).forEach(function(gid){ if (removed[gid]) delete selectedGameIds[gid]; });
+      if (detailGame && removed[detailGame.id]) detailGame = null;
+      editingId = null;
       closeSheets();
       renderAll();
-      toast('已刪除玩家');
-    }, '刪除');
+      toast('已刪除玩家及 ' + affected.length + ' 場相關對局');
+    }, '刪除玩家');
   }
 
   function startGame(){
@@ -4152,12 +4599,23 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     openId = null;
   }
 
-  function askConfirm(title, message, ok, okLabel){
+  function askConfirm(title, message, ok, okLabel, opts){
     confirmCb = ok;
+    confirmRequiredText = opts && opts.requireText ? String(opts.requireText) : null;
     $('#confirmTitle').textContent = title;
     $('#confirmMessage').textContent = message;
+    $('#confirmMessage').style.whiteSpace = 'pre-line';
     $('#confirmOk').textContent = okLabel || '確定';
+    $('#confirmTypeWrap').hidden = !confirmRequiredText;
+    $('#confirmTypeInput').value = '';
+    $('#confirmTypeHint').textContent = '';
+    $('#confirmOk').disabled = !!confirmRequiredText;
     openSheet('sheetConfirm');
+    if (confirmRequiredText) setTimeout(function(){ $('#confirmTypeInput').focus(); }, 180);
+  }
+
+  function askDeleteConfirm(title, message, ok, okLabel){
+    askConfirm(title, message, ok, okLabel || '刪除', { requireText: '確認刪除' });
   }
 
   /* ============================================================== win flow */
@@ -4428,6 +4886,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     if (g.round > C.totalRounds({ players: g.playerIds.length, length: g.length || cfg().length }) ||
         (tobi && g.scores.some(function(s){ return s < 0; }))) endNow = true;
 
+    addGameHistory(g, '第 ' + g.rounds.length + ' 局完成');
     pending = null;
     pendingBack = null;
     closeSheets();
@@ -4555,11 +5014,12 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     if (!g.rounds.length){ toast('還沒有對局記錄'); return; }
     var n = g.playerIds.length;
     var c = cfg();
-    var uma = umaFor(n);
+    var uma = (Array.isArray(g.uma) && g.uma.length === n) ? g.uma : umaFor(n);
+    var ret = Number(g.ret) || c.ret;
     var order = g.names.map(function(_, i){ return i; }).sort(function(a, b){ return g.scores[b] - g.scores[a]; });
     $('#endResults').innerHTML = order.map(function(pi, pos){
       var rank = pos + 1;
-      var pt = Math.round(((g.scores[pi] - c.ret) / 1000 + uma[rank - 1]) * 10) / 10;
+      var pt = Math.round(((g.scores[pi] - ret) / 1000 + uma[rank - 1]) * 10) / 10;
       return '<div class="result-row' + (rank === 1 ? ' r1' : '') + '">'
         + '<span class="result-rank">' + rank + '</span>'
         + '<span class="result-name">' + esc(g.names[pi]) + '</span>'
@@ -4576,12 +5036,14 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     if (!g) return;
     var n = g.playerIds.length;
     var c = cfg();
-    var uma = umaFor(n);
+    var uma = (Array.isArray(g.uma) && g.uma.length === n) ? g.uma : umaFor(n);
+    var ret = Number(g.ret) || c.ret;
+    var start = Number(g.start) || c.start;
     var order = g.names.map(function(_, i){ return i; }).sort(function(a, b){ return g.scores[b] - g.scores[a]; });
     var ranks = new Array(n).fill(1);
     order.forEach(function(pi, pos){ ranks[pi] = pos + 1; });
     var pts = g.names.map(function(_, i){
-      return Math.round(((g.scores[i] - c.ret) / 1000 + uma[ranks[i] - 1]) * 10) / 10;
+      return Math.round(((g.scores[i] - ret) / 1000 + uma[ranks[i] - 1]) * 10) / 10;
     });
     state.games.unshift({
       id: g.id,
@@ -4592,9 +5054,9 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       ranks: ranks,
       pts: pts,
       uma: uma.slice(),
-      ret: c.ret,
-      start: c.start,
-      length: c.length,
+      ret: ret,
+      start: start,
+      length: g.length || c.length,
       durationMs: Math.max(0, Date.now() - (g.startedAt || Date.now())),
       startedAt: g.startedAt || null,
       tobiEnd: g.tobiEnd === true,
@@ -4638,34 +5100,208 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     toast('已撤銷');
   }
 
-  /* ================================================================= fu */
-  function buildFuMelds(){
-    $('#fuMelds').innerHTML = [0,1,2,3].map(function(i){
-      var opts = MELD_LIST.map(function(m){ return '<option>' + m + '</option>'; }).join('');
-      return '<div class="meld-row"><span>第' + (i+1) + '組</span><select data-meld="' + i + '">' + opts + '</select></div>';
-    }).join('');
+  /* ==================================================== game history / settings */
+  function recordCurrentHistory(label){
+    if (state.game) addGameHistory(state.game, label);
   }
+
+  function renderGameHistory(){
+    var g = state.game;
+    if (!g) return;
+    ensureGameHistory(g);
+    var entries = g.roundHistory || [];
+    var n = g.playerIds.length;
+    var html = '';
+    for (var idx = entries.length - 1; idx >= 0; idx--){
+      var e = entries[idx];
+      if (!e || !e.state) continue;
+      var s = e.state;
+      var count = s.rounds ? s.rounds.length : 0;
+      var title = e.label || (count ? '第 ' + count + ' 局完成' : '開局');
+      var scoreText = (s.scores || []).map(fmt).join(' / ');
+      var current = idx === entries.length - 1;
+      html += '<button class="history-row' + (current ? ' current' : '') + '" data-history-index="' + idx + '" type="button">'
+        + '<span class="history-index">' + (count ? count : '0') + '</span>'
+        + '<span class="history-main"><b>' + esc(title) + '</b><small>'
+        + C.roundLabel(s.round || 1, n) + ' · 本場 ' + (s.honba || 0) + ' · ' + scoreText
+        + '</small></span>'
+        + (current ? '<span class="history-current">目前</span>' : '')
+        + '</button>';
+    }
+    $('#gameHistoryList').innerHTML = html || '<div class="empty">還沒有可返回的記錄。</div>';
+  }
+
+  function openGameHistorySheet(){
+    if (!state.game) return;
+    ensureGameHistory(state.game);
+    renderGameHistory();
+    openSheet('sheetGameHistory');
+  }
+
+  function restoreGameHistory(index){
+    var g = state.game;
+    if (!g || !Array.isArray(g.roundHistory)) return;
+    var entry = g.roundHistory[index];
+    if (!entry || !entry.state) return;
+    var hist = JSON.parse(JSON.stringify(g.roundHistory.slice(0, index + 1)));
+    var restored = JSON.parse(JSON.stringify(entry.state));
+    restored.roundHistory = hist;
+    state.game = restored;
+    undoStack = [];
+    selectedView = 'game';
+    closeSheets();
+    renderAll();
+    toast('已回到「' + (entry.label || '之前的記錄') + '」');
+  }
+
+  function goBackOneRound(){
+    var g = state.game;
+    if (!g) return;
+    ensureGameHistory(g);
+    var cur = g.rounds.length;
+    for (var i = g.roundHistory.length - 2; i >= 0; i--){
+      var st = g.roundHistory[i].state;
+      if (st && st.rounds && st.rounds.length < cur){
+        var backDesc = st.rounds.length ? ('第 ' + st.rounds.length + ' 局完成後') : '開局';
+        askConfirm('回到上一局',
+          '會回到' + backDesc + '的狀態，刪除之後的局數及分數變動。確定？',
+          function(){ restoreGameHistory(i); }, '回到上一局');
+        return;
+      }
+    }
+    toast('沒有上一局可回到');
+  }
+
+  function openGameSettings(){
+    var g = state.game;
+    if (!g) return;
+    var n = g.playerIds.length;
+    var uma = (Array.isArray(g.uma) && g.uma.length === n) ? g.uma.slice() : umaFor(n).slice();
+    gameSettingsDraft = {
+      dealer: g.dealer,
+      round: g.round,
+      length: g.length || cfg().length,
+      uma: uma,
+      ret: Number(g.ret) || cfg().ret,
+      kiriage: g.kiriage !== false,
+      kazoeYakuman: g.kazoeYakuman === true,
+      tobiEnd: g.tobiEnd === true
+    };
+    renderGameSettings();
+    openSheet('sheetGameSettings');
+  }
+
+  function renderGameSettings(){
+    var g = state.game;
+    var d = gameSettingsDraft;
+    if (!g || !d) return;
+    var n = g.playerIds.length;
+    $('#gsDealerChips').innerHTML = g.names.map(function(nm, i){
+      return '<button class="chip' + (d.dealer === i ? ' active' : '') + '" data-gs-dealer="' + i + '" type="button">' + esc(nm) + '</button>';
+    }).join('');
+    var maxRound = Math.max(Number(d.round) || 1, C.totalRounds({ players: n, length: d.length }), n * 4);
+    var roundOpts = '';
+    for (var r = 1; r <= maxRound; r++){
+      roundOpts += '<option value="' + r + '"' + (r === Number(d.round) ? ' selected' : '') + '>' + C.roundLabel(r, n) + '</option>';
+    }
+    $('#gsRound').innerHTML = roundOpts;
+    $$('#gsLength [data-gs-length]').forEach(function(b){ b.classList.toggle('active', b.dataset.gsLength === d.length); });
+    $('#gsRet').value = d.ret;
+    $('#gsUmaGrid').className = 'form-grid' + (n === 3 ? ' three' : ' four');
+    $('#gsUmaGrid').innerHTML = d.uma.map(function(v, i){
+      return '<label>' + (i + 1) + '位<input type="number" inputmode="numeric" data-gs-uma="' + i + '" value="' + v + '"></label>';
+    }).join('');
+    $('#gsKiriage').checked = d.kiriage;
+    $('#gsKazoe').checked = d.kazoeYakuman;
+    $('#gsTobi').checked = d.tobiEnd;
+  }
+
+  function saveGameSettings(){
+    var g = state.game;
+    var d = gameSettingsDraft;
+    if (!g || !d) return;
+    var n = g.playerIds.length;
+    var ret = parseInt($('#gsRet').value, 10);
+    if (!isFinite(ret) || ret < 1000) ret = Number(g.ret) || cfg().ret;
+    var uma = d.uma.map(function(_, i){
+      var inp = $('#gsUmaGrid [data-gs-uma="' + i + '"]');
+      return inp ? (parseInt(inp.value, 10) || 0) : 0;
+    });
+    g.dealer = clamp(d.dealer, 0, n - 1);
+    g.round = clamp(parseInt($('#gsRound').value, 10) || g.round, 1, 999);
+    g.length = d.length === 'tonpuu' ? 'tonpuu' : 'hanchan';
+    g.ret = ret;
+    g.uma = uma;
+    g.kiriage = $('#gsKiriage').checked;
+    g.kazoeYakuman = $('#gsKazoe').checked;
+    g.tobiEnd = $('#gsTobi').checked;
+    addGameHistory(g, '更改對局設定');
+    gameSettingsDraft = null;
+    closeSheets();
+    renderAll();
+    toast('已套用對局設定');
+  }
+
+  /* ================================================================= fu */
+  var FU_PAIR_OPTIONS = ['普通','役牌','連風牌'];
+  var FU_WAIT_OPTIONS = ['兩面','雙碰','邊張','嵌張','單騎'];
+  var FU_MELD_ADDS = ['中張明刻','中張暗刻','中張明槓','中張暗槓','么九明刻','么九暗刻','么九明槓','么九暗槓'];
 
   function openFu(fromWin){
     fuFromWin = !!fromWin;
-    fuState = { closed: true, tsumo: false, pair: '普通', wait: '兩面', special: '無', melds: ['無','無','無','無'] };
+    fuState = { closed: true, tsumo: false, pair: '普通', wait: '兩面', special: '一般形', melds: [] };
     if (fromWin && winDraft){
+      fuState.tsumo = winDraft.mode === 'tsumo';
+      var st = state.game && state.game.states[winDraft.winner];
+      if (st === 'open') fuState.closed = false;
       if (winDraft.fu === 25) fuState.special = '七對子';
       if (winDraft.fu === 20) fuState.special = '平和自摸';
     }
+    renderFu();
+    openSheet('sheetFu');
+  }
+
+  function renderFu(){
+    if (!fuState) return;
+    $$('#fuSpecialSeg [data-fu-special]').forEach(function(b){
+      b.classList.toggle('active', b.dataset.fuSpecial === fuState.special);
+    });
+    $('#fuGeneral').hidden = fuState.special !== '一般形';
     $('#fuClosed').classList.toggle('active', fuState.closed);
     $('#fuTsumo').classList.toggle('active', fuState.tsumo);
-    $('#fuPair').value = fuState.pair;
-    $('#fuWait').value = fuState.wait;
-    $('#fuSpecial').value = fuState.special;
-    $$('#fuMelds select').forEach(function(sel, i){ sel.value = fuState.melds[i]; });
+    $('#fuPair').innerHTML = FU_PAIR_OPTIONS.map(function(v){
+      return '<button class="chip' + (v === fuState.pair ? ' active' : '') + '" data-fu-pair="' + v + '" type="button">' + v + '</button>';
+    }).join('');
+    $('#fuWait').innerHTML = FU_WAIT_OPTIONS.map(function(v){
+      return '<button class="chip' + (v === fuState.wait ? ' active' : '') + '" data-fu-wait="' + v + '" type="button">' + v + (v === '兩面' || v === '雙碰' ? '' : ' +2') + '</button>';
+    }).join('');
+    $('#fuMeldAdd').innerHTML = FU_MELD_ADDS.map(function(m){
+      return '<button data-add-meld="' + m + '" type="button" style="--fu:0"' + (fuState.melds.length >= 4 ? ' disabled' : '') + '>' + m + ' +' + (C.MELD_FU[m] || 0) + '</button>';
+    }).join('');
+    $('#fuMelds').innerHTML = fuState.melds.length ? fuState.melds.map(function(m, i){
+      return '<span class="fu-meld-chip">' + esc(m) + ' +' + (C.MELD_FU[m] || 0) + '<button data-remove-meld="' + i + '" type="button" aria-label="移除">×</button></span>';
+    }).join('') : '<span class="fine">未加面子（只有順子不另加符）</span>';
     updateFuTotal();
-    openSheet('sheetFu');
   }
 
   function updateFuTotal(){
     if (!fuState) return;
-    $('#fuTotal').textContent = C.calcFu(fuState);
+    var total = C.calcFu(fuState);
+    $('#fuTotal').textContent = total;
+    var text;
+    if (fuState.special === '七對子') text = '七對子固定 25 符';
+    else if (fuState.special === '平和自摸') text = '平和自摸固定 20 符';
+    else {
+      var parts = ['20 底符'];
+      if (fuState.closed && !fuState.tsumo) parts.push('+10 門前榮和');
+      if (fuState.tsumo) parts.push('+2 自摸');
+      if (fuState.pair === '役牌') parts.push('+2 役牌雀頭');
+      else if (fuState.pair === '連風牌') parts.push('+4 連風雀頭');
+      if (fuState.wait === '邊張' || fuState.wait === '嵌張' || fuState.wait === '單騎') parts.push('+2 ' + fuState.wait + '待ち');
+      (fuState.melds || []).forEach(function(m){ parts.push('+' + (C.MELD_FU[m] || 0) + ' ' + m); });
+      text = parts.join(' ') + ' → ' + total + ' 符';
+    }
+    $('#fuBreakdown').textContent = text;
   }
 
   function applyFu(){
@@ -4963,6 +5599,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var nd = order.indexOf(seatDraft.dealerOld);
     g.dealer = nd >= 0 ? nd : 0;
     g.lastDeltas = null;
+    addGameHistory(g, '更改座位');
     seatDraft = null;
     closeSheets();
     renderAll();
@@ -5002,16 +5639,18 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       var act = e.target.closest('[data-act]');
       if (act){
         if (act.dataset.act === 'edit') openPlayerEdit(id);
-        else if (act.dataset.act === 'delete') deletePlayer(id);
         return;
       }
       toggleSelect(id);
     });
 
     $('#btnAddPlayer').addEventListener('click', function(){ openPlayerEdit(null); });
+    $('#playerDeleteList').addEventListener('click', function(e){
+      var b = e.target.closest('[data-delete-player]');
+      if (b) deletePlayer(b.dataset.deletePlayer);
+    });
     $('#btnEditSave').addEventListener('click', savePlayer);
     $('#editName').addEventListener('keydown', function(e){ if (e.key === 'Enter') savePlayer(); });
-    $('#btnEditDelete').addEventListener('click', function(){ if (editingId) deletePlayer(editingId); });
     $('#btnStart').addEventListener('click', startGame);
     $('#btnResume').addEventListener('click', resumeGame);
     $('#btnDropPaused').addEventListener('click', discardGame);
@@ -5057,19 +5696,63 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     $('#btnChombo').addEventListener('click', openChombo);
     $('#btnDraw').addEventListener('click', openDraw);
     $('#gearFab').addEventListener('click', function(){ openSheet('sheetGear'); });
+    $('#btnPrevRound').addEventListener('click', goBackOneRound);
+    $('#btnGameHistory').addEventListener('click', openGameHistorySheet);
 
     $('#sheetGear').addEventListener('click', function(e){
       var b = e.target.closest('[data-gear]');
       if (!b) return;
       var act = b.dataset.gear;
-      if (act === 'undo'){ closeSheets(); undo(); }
+      if (act === 'prevRound'){ closeSheets(); goBackOneRound(); }
+      else if (act === 'history'){ closeSheets(); openGameHistorySheet(); }
       else if (act === 'table'){ closeSheets(); renderScoreTable(); openSheet('sheetTable'); }
       else if (act === 'fu'){ closeSheets(); setTimeout(function(){ openFu(false); }, 140); }
       else if (act === 'seats'){ closeSheets(); openSeats(); }
+      else if (act === 'settings'){ closeSheets(); openGameSettings(); }
       else if (act === 'pause'){ pauseGame(); }
       else if (act === 'end'){ closeSheets(); endFromGear(); }
       else if (act === 'discard'){ closeSheets(); discardGame(); }
     });
+
+    $('#gameHistoryList').addEventListener('click', function(e){
+      var b = e.target.closest('[data-history-index]');
+      if (!b || !state.game) return;
+      var idx = +b.dataset.historyIndex;
+      var entries = state.game.roundHistory || [];
+      if (idx === entries.length - 1) return;
+      var entry = entries[idx];
+      if (!entry) return;
+      askConfirm('回到對局歷史',
+        '回到「' + (entry.label || '之前狀態') + '」？這會移除之後的局數及分數變動。',
+        function(){ restoreGameHistory(idx); }, '回到這裡');
+    });
+
+    $('#sheetGameSettings').addEventListener('click', function(e){
+      var d = gameSettingsDraft;
+      if (!d) return;
+      var dealerBtn = e.target.closest('[data-gs-dealer]');
+      if (dealerBtn){
+        d.dealer = +dealerBtn.dataset.gsDealer;
+        $$('#gsDealerChips [data-gs-dealer]').forEach(function(b){
+          b.classList.toggle('active', +b.dataset.gsDealer === d.dealer);
+        });
+        return;
+      }
+      var lengthBtn = e.target.closest('[data-gs-length]');
+      if (lengthBtn){
+        d.ret = parseInt($('#gsRet').value, 10) || d.ret;
+        d.uma = $$('#gsUmaGrid [data-gs-uma]').map(function(inp){ return parseInt(inp.value, 10) || 0; });
+        d.kiriage = $('#gsKiriage').checked;
+        d.kazoeYakuman = $('#gsKazoe').checked;
+        d.tobiEnd = $('#gsTobi').checked;
+        d.length = lengthBtn.dataset.gsLength;
+        $$('#gsLength [data-gs-length]').forEach(function(b){
+          b.classList.toggle('active', b.dataset.gsLength === d.length);
+        });
+        renderGameSettings();
+      }
+    });
+    $('#btnGameSettingsSave').addEventListener('click', saveGameSettings);
 
     /* win sheet */
     $('#sheetWin').addEventListener('click', function(e){
@@ -5279,33 +5962,72 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     });
 
     /* fu */
-    $('#fuClosed').addEventListener('click', function(){ fuState.closed = !fuState.closed; this.classList.toggle('active', fuState.closed); updateFuTotal(); });
-    $('#fuTsumo').addEventListener('click', function(){ fuState.tsumo = !fuState.tsumo; this.classList.toggle('active', fuState.tsumo); updateFuTotal(); });
-    $('#fuPair').addEventListener('change', function(){ fuState.pair = this.value; updateFuTotal(); });
-    $('#fuWait').addEventListener('change', function(){ fuState.wait = this.value; updateFuTotal(); });
-    $('#fuSpecial').addEventListener('change', function(){ fuState.special = this.value; updateFuTotal(); });
-    $('#fuMelds').addEventListener('change', function(e){
-      var sel = e.target.closest('[data-meld]');
-      if (!sel) return;
-      fuState.melds[+sel.dataset.meld] = sel.value;
-      updateFuTotal();
+    $('#fuSpecialSeg').addEventListener('click', function(e){
+      var b = e.target.closest('[data-fu-special]');
+      if (!b || !fuState) return;
+      fuState.special = b.dataset.fuSpecial;
+      renderFu();
+    });
+    $('#fuClosed').addEventListener('click', function(){ if (!fuState) return; fuState.closed = !fuState.closed; renderFu(); });
+    $('#fuTsumo').addEventListener('click', function(){ if (!fuState) return; fuState.tsumo = !fuState.tsumo; renderFu(); });
+    $('#fuPair').addEventListener('click', function(e){
+      var b = e.target.closest('[data-fu-pair]');
+      if (!b || !fuState) return;
+      fuState.pair = b.dataset.fuPair;
+      renderFu();
+    });
+    $('#fuWait').addEventListener('click', function(e){
+      var b = e.target.closest('[data-fu-wait]');
+      if (!b || !fuState) return;
+      fuState.wait = b.dataset.fuWait;
+      renderFu();
+    });
+    $('#fuMeldAdd').addEventListener('click', function(e){
+      var b = e.target.closest('[data-add-meld]');
+      if (!b || !fuState || fuState.melds.length >= 4) return;
+      fuState.melds.push(b.dataset.addMeld);
+      renderFu();
+    });
+    $('#fuMelds').addEventListener('click', function(e){
+      var b = e.target.closest('[data-remove-meld]');
+      if (!b || !fuState) return;
+      fuState.melds.splice(+b.dataset.removeMeld, 1);
+      renderFu();
     });
     $('#btnFuApply').addEventListener('click', applyFu);
 
     $('#confirmOk').addEventListener('click', function(){
+      if (confirmRequiredText && $('#confirmTypeInput').value.trim() !== confirmRequiredText){
+        $('#confirmTypeHint').textContent = '輸入不正確，未刪除任何資料。請完整輸入「' + confirmRequiredText + '」。';
+        $('#confirmOk').disabled = true;
+        return;
+      }
       var cb = confirmCb;
       confirmCb = null;
+      confirmRequiredText = null;
       closeSheets();
       if (cb) cb();
     });
+    $('#confirmTypeInput').addEventListener('input', function(){
+      if (!confirmRequiredText) return;
+      var ok = this.value.trim() === confirmRequiredText;
+      $('#confirmOk').disabled = !ok;
+      $('#confirmTypeHint').textContent = ok ? '' : '請完整輸入「' + confirmRequiredText + '」。';
+    });
     $('#pastGames').addEventListener('click', function(e){
       var card = e.target.closest('[data-gid]');
-      if (card) openGameDetail(card.dataset.gid);
+      if (!card) return;
+      if (recordManage) toggleGameSelection(card.dataset.gid);
+      else openGameDetail(card.dataset.gid);
     });
     $('#pastGames').addEventListener('keydown', function(e){
       if (e.key !== 'Enter' && e.key !== ' ') return;
       var card = e.target.closest('[data-gid]');
-      if (card){ e.preventDefault(); openGameDetail(card.dataset.gid); }
+      if (card){
+        e.preventDefault();
+        if (recordManage) toggleGameSelection(card.dataset.gid);
+        else openGameDetail(card.dataset.gid);
+      }
     });
     $('#detailTabs').addEventListener('click', function(e){
       var b = e.target.closest('[data-dt]');
@@ -5326,24 +6048,45 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       var b = e.target.closest('[data-edit-round]');
       if (b) openEditRound(+b.dataset.editRound);
     });
-    $('#editRoundBody').addEventListener('input', function(e){
-      var inp = e.target.closest('[data-erhan]');
-      if (!inp) return;
-      var sel = $('#editRoundBody [data-erfu="' + inp.dataset.erhan + '"]');
-      if (sel) sel.disabled = inp.value !== '' && +inp.value >= 5;
-      if (inp.id === 'erHan'){
-        var field = $('#erFuField');
-        if (field) field.hidden = inp.value !== '' && +inp.value >= 5;
-      }
-    });
     $('#editRoundBody').addEventListener('change', function(e){
-      var sel = e.target.closest('[data-erfu]');
-      if (!sel) return;
-      // fu select is simply disabled for limit hands by the input handler
+      var d = editRoundDraft;
+      if (!d) return;
+      if (e.target.id === 'erType'){
+        readEditRoundForm();
+        var nt = e.target.value;
+        d.t = nt;
+        if (nt === 'win'){
+          if (d.winner == null) d.winner = 0;
+          d.mode = d.mode || 'tsumo';
+          if (d.discarder == null) d.discarder = null;
+          d.han = d.han || 1;
+          d.fu = d.fu || 30;
+          d.yakuman = d.yakuman || 0;
+        } else if (nt === 'draw'){
+          if (!Array.isArray(d.tenpai)) d.tenpai = [];
+        } else if (nt === 'chombo'){
+          if (d.offender == null) d.offender = 0;
+        }
+        renderEditRound();
+        return;
+      }
+      if (e.target.matches('[data-er-tenpai]')){
+        var chip = e.target.closest('.chip');
+        if (chip) chip.classList.toggle('active', e.target.checked);
+      }
     });
 
     $('#sortRecords').addEventListener('change', function(){
       recordSort = this.value;
+      renderLog();
+    });
+    $('#btnManageRecords').addEventListener('click', function(){ setRecordManage(!recordManage); });
+    $('#btnCancelGameDelete').addEventListener('click', function(){ setRecordManage(false); });
+    $('#btnDeleteGames').addEventListener('click', deleteSelectedGames);
+    $('#btnSelectAllGames').addEventListener('click', function(){
+      var all = state.games.length > 0 && state.games.every(function(g){ return selectedGameIds[g.id]; });
+      selectedGameIds = {};
+      if (!all) state.games.forEach(function(g){ selectedGameIds[g.id] = true; });
       renderLog();
     });
     $('#btnCalendar').addEventListener('click', openCalendar);
@@ -5377,7 +6120,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   }
 
   /* ================================================================= init */
-  buildFuMelds();
   bindEvents();
   renderAll();
   showView(selectedView, true);
