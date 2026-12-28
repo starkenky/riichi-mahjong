@@ -1071,8 +1071,8 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
   font-size:13px;color:var(--muted);
 }
 .stat-player summary::-webkit-details-marker{display:none}
-.stat-player-head{display:flex;align-items:center;gap:7px;min-width:0}
-.stat-player-head b{font-size:15px;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.stat-player-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;min-width:0}
+.stat-player-head b{font-size:15px;color:var(--ink);flex:none;min-width:0;max-width:calc(100% - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat-player-head::after{content:"▾";margin-left:auto;flex:none;color:var(--gold);font-size:15px;transition:transform .18s}
 .stat-player[open] .stat-player-head::after{transform:rotate(180deg)}
 .stat-order-no{
@@ -1341,8 +1341,8 @@ body.game-live{overflow:hidden;height:100dvh}
 .points-leaderboard .points-negative .rank-track i{background:linear-gradient(90deg,rgba(196,77,64,.35),rgba(196,77,64,.9))}
 .points-leaderboard .rank-row.has-extra{flex-wrap:wrap;row-gap:4px;padding-bottom:12px}
 .stat-extra-values{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;line-height:1.45}
-.points-leaderboard .stat-extra-values{flex:0 0 100%;padding-left:23px}
-.stat-player summary .stat-extra-values{margin-top:5px;padding-left:29px}
+.points-leaderboard .stat-extra-values{flex:none;margin-left:2px}
+.stat-sort-values{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;flex:1 1 auto;min-width:0}
 .stat-extra-item{
   display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;padding:1px 5px;border-radius:6px;
   background:rgba(183,135,30,.06);border:1px solid rgba(183,135,30,.13);
@@ -1495,7 +1495,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 }
 .seat-row .seat-label small{display:block;font-size:11.5px;font-weight:500;color:var(--faint);margin-top:1px}
 
-/* v4.20.2 — pair each rate ranking with its matching average points */
+/* v4.20.3 — show matched average points inline beside the rate value */
 .mini-btn.danger{background:rgba(229,122,110,.1);border-color:rgba(229,122,110,.32);color:#ffb5ac}
 .game-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:9px 4px 0;position:relative;z-index:3}
 .game-actions .mini-btn{font-size:12px;padding:7px 11px}
@@ -1772,7 +1772,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.20.2</p>
+      <p class="version">立直麻雀計分機 · v4.20.3</p>
     </section>
   </main>
 
@@ -4403,8 +4403,17 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       ? (s.avgWinPoints == null ? '—' : fmt(Math.round(s.avgWinPoints)))
       : (s.avgDealInPoints == null ? '—' : fmt(Math.round(s.avgDealInPoints)));
     return '<span class="stat-extra-values">'
-      + '<span class="stat-extra-item"><span class="stat-extra-label">' + label + '</span><strong class="stat-extra-value">' + value + '</strong></span>'
+      + '<span class="stat-extra-item"><span class="stat-extra-label">' + label + '</span> <strong class="stat-extra-value">' + value + '</strong></span>'
       + '</span>';
+  }
+
+  function statsProfileExtraHtml(s, key){
+    if (key !== 'winRate' && key !== 'dealInRate') return '';
+    var label = key === 'winRate' ? '平均和牌點數' : '平均放銃點數';
+    var value = key === 'winRate'
+      ? (s.avgWinPoints == null ? '—' : fmt(Math.round(s.avgWinPoints)))
+      : (s.avgDealInPoints == null ? '—' : fmt(Math.round(s.avgDealInPoints)));
+    return '<span class="stat-sort-value">' + label + ' ' + value + '</span>';
   }
 
   function statsLeaderboardHtml(rows, key, option){
@@ -4416,8 +4425,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         var extras = statsRateExtrasHtml(x.s, key);
         return '<div class="rank-row points-row' + (negative ? ' points-negative' : '') + (extras ? ' has-extra' : '') + '"><span class="rank-no">' + x.rank + '</span>'
           + '<span class="rank-name">' + esc(x.p.name) + '</span>'
-          + '<b>' + esc(x.sortText) + '</b>' + (context ? '<small>' + context + '</small>' : '')
-          + extras
+          + '<b>' + esc(x.sortText) + '</b>' + extras + (context ? '<small>' + context + '</small>' : '')
           + '<span class="rank-track"><i style="width:' + statsLeaderboardWidth(x.s, key, rows) + '%"></i></span></div>';
       }).join('')
       + '</div>';
@@ -4469,8 +4477,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       return '<details class="stat-player">'
         + '<summary>'
         + '<span class="stat-player-head"><span class="stat-order-no">' + item.rank + '</span><b>' + esc(p.name) + '</b>'
-        + '<span class="stat-sort-value">' + esc(activeSortOption.label) + ' ' + esc(item.sortText) + '</span></span>'
-        + statsRateExtrasHtml(s, statsSort)
+        + '<span class="stat-sort-values"><span class="stat-sort-value">' + esc(activeSortOption.label) + ' ' + esc(item.sortText) + '</span>'
+        + statsProfileExtraHtml(s, statsSort) + '</span></span>'
         + '</summary>'
         + '<div class="stat-detail-body">'
         + '<div class="player-metrics stat-grid">'
