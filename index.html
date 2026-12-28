@@ -929,6 +929,18 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .metric-table td .mc{margin-top:1px}
 .pm .mbar{margin:5px 0 3px}
 .pm .mc{font-size:10.5px}
+.match-scope{
+  display:inline-block;margin-left:3px;padding:1px 5px;border-radius:5px;
+  font-size:10px;font-weight:700;font-style:normal;line-height:1.35;letter-spacing:.03em;
+  color:var(--gold);background:rgba(183,135,30,.12);border:1px solid rgba(183,135,30,.28);white-space:nowrap;
+}
+.match-metric-row td{background:rgba(183,135,30,.06)}
+.match-metric-value{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap;line-height:1.45}
+.match-metric-value b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.match-metric-value small{font-size:11px;color:var(--faint)}
+.match-metric-card{grid-column:1/-1}
+.match-metric-card .match-scope{margin-left:4px}
+.match-metric-card .mc{display:block;margin-top:2px}
 .rank-row{position:relative;padding-bottom:8px}
 .rank-row .rank-track{
   position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;
@@ -1310,6 +1322,25 @@ body.game-live{overflow:hidden;height:100dvh}
   .ranking-carousel .stat-mini{flex:0 0 82%;scroll-snap-align:start}
 }
 
+/* stats points leaderboard and player profile sorting */
+.points-leaderboard{margin-bottom:10px;box-shadow:none}
+.points-leaderboard .rank-row{padding-top:7px;padding-bottom:10px}
+.points-leaderboard .rank-row b{white-space:nowrap}
+.points-leaderboard .rank-name{font-weight:600}
+.points-leaderboard .points-negative .rank-track i{background:linear-gradient(90deg,rgba(196,77,64,.35),rgba(196,77,64,.9))}
+.stats-sort{margin:2px 0 4px;padding:12px 12px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.stats-sort-title{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--gold);margin:0 1px 8px}
+.stats-sort-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stats-sort-options button{
+  padding:8px 3px;border-radius:9px;border:1px solid var(--line);background:#fffdf7;color:var(--muted);
+  font-size:12.5px;font-weight:600;line-height:1.3;white-space:nowrap;
+}
+.stats-sort-options button.active{
+  background:linear-gradient(180deg,#f3d58f,#c99a35);border-color:transparent;color:#2a1e05;
+  box-shadow:0 3px 10px rgba(150,110,30,.18);
+}
+.stats-sort-hint{font-size:11.5px;color:var(--faint);line-height:1.5;margin:7px 1px 0}
+
 /* collapsible participation days */
 .day-fold{margin-top:2px;border:1px solid var(--line);border-radius:10px;background:#fffdf7;overflow:hidden}
 .day-fold summary{
@@ -1443,7 +1474,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 }
 .seat-row .seat-label small{display:block;font-size:11.5px;font-weight:500;color:var(--faint);margin-top:1px}
 
-/* v4.18 — deletion, history, live settings, fu helper and stats groups */
+/* v4.19 — cumulative points leaderboard, top-two rate and player sorting */
 .mini-btn.danger{background:rgba(229,122,110,.1);border-color:rgba(229,122,110,.32);color:#ffb5ac}
 .game-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:9px 4px 0;position:relative;z-index:3}
 .game-actions .mini-btn{font-size:12px;padding:7px 11px}
@@ -1720,7 +1751,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.18</p>
+      <p class="version">立直麻雀計分機 · v4.19</p>
     </section>
   </main>
 
@@ -2478,6 +2509,17 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   var MELD_LIST = ['無','順子','中張明刻','中張暗刻','么九明刻','么九暗刻','中張明槓','中張暗槓','么九明槓','么九暗槓'];
   var MAX_PLAYERS = 32;
   var NAME_MAX = 32;
+  var STATS_SORT_OPTIONS = [
+    { key: 'pt', label: '累計積分', dir: 'desc' },
+    { key: 'avgPlace', label: '平均順位', dir: 'asc' },
+    { key: 'rentai', label: '連對率', dir: 'desc' },
+    { key: 'winRate', label: '和牌率', dir: 'desc' },
+    { key: 'dealInRate', label: '放銃率', dir: 'asc' },
+    { key: 'games', label: '對局數', dir: 'desc' }
+  ];
+  function isStatsSortKey(key){
+    return STATS_SORT_OPTIONS.some(function(o){ return o.key === key; });
+  }
 
   var $ = function(sel, root){ return (root || document).querySelector(sel); };
   var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -2547,7 +2589,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       roster: [],
       selected: [],
       game: null,
-      games: []
+      games: [],
+      statsSort: 'pt'
     };
   }
 
@@ -2724,7 +2767,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           return roster.some(function(p){ return p.id === id; });
         }),
         game: normGame(s.game, roster, c),
-        games: (Array.isArray(s.games) ? s.games : []).map(function(g){ return normGameSummary(g, roster, c); }).filter(Boolean)
+        games: (Array.isArray(s.games) ? s.games : []).map(function(g){ return normGameSummary(g, roster, c); }).filter(Boolean),
+        statsSort: isStatsSortKey(s.statsSort) ? s.statsSort : 'pt'
       };
       if (!out.game && !out.games.length && !out.selected.length && isDefaultRoster(out.roster)){
         out.roster = [];
@@ -2756,7 +2800,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       roster: migRoster,
       selected: [],
       game: null,
-      games: []
+      games: [],
+      statsSort: 'pt'
     };
 
     (Array.isArray(s.games) ? s.games : []).forEach(function(g){
@@ -3301,12 +3346,14 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       };
     });
     var dealers = [];
+    var matchHands = 0, matchDrawHands = 0;
 
     (game.rounds || []).forEach(function(r){
       var d = r.dealer != null ? r.dealer : dealerFromLabel(r.label, n);
       dealers.push(d);
       if (r.t === 'chombo') return;
 
+      matchHands++;
       stats.forEach(function(s){ s.hands++; });
       if (r.states){
         stats.forEach(function(s, i){
@@ -3343,6 +3390,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       }
 
       if (r.t === 'draw'){
+        matchDrawHands++;
         stats.forEach(function(s){ s.drawHands++; });
         (r.tenpai || []).forEach(function(i){ if (stats[i]) stats[i].drawTenpai++; });
       }
@@ -3386,7 +3434,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       s.avgRenchan = s.dealerStints ? s.dealerRounds / s.dealerStints : null;
     });
 
-    return { stats: stats, n: n };
+    return { stats: stats, n: n, matchHands: matchHands, matchDrawHands: matchDrawHands };
   }
 
   var METRIC_DEFS = [
@@ -3479,6 +3527,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   }
 
   function metricRanks(stats, def){
+    if (def.key === 'drawHands') return {};
     var list = stats.map(function(s, i){ return { i: i, v: s[def.key] }; }).filter(function(x){
       if (x.v == null) return false;
       if (def.type === 'pct' && Math.round(x.v * 100) === 0) return false;
@@ -3583,6 +3632,12 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       group.defs.forEach(function(key){
         var def = metricByKey(key);
         if (!def) return;
+        if (def.key === 'drawHands'){
+          html += '<tr class="match-metric-row"><td>' + def.label + ' <i class="match-scope">全場</i></td>'
+            + '<td colspan="' + stats.length + '"><div class="match-metric-value"><b>' + data.matchDrawHands + ' 次</b>'
+            + '<small>' + data.matchDrawHands + ' / ' + data.matchHands + ' 局・整場統計，不計入個別玩家</small></div></td></tr>';
+          return;
+        }
         var ranks = metricRanks(stats, def);
         html += '<tr><td>' + def.label + '</td>';
         stats.forEach(function(s, i){
@@ -3595,7 +3650,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       });
       html += '</tbody></table></div></details>';
     });
-    html += '<p class="fine">長條為指標強弱（百分比 0–100%，其他按同場最大值）。灰字：a/b＝達成/局數（聽牌率為流局局數）；平均點數＝合計/次數；平均連莊＝局/段；最高連莊＝莊家段數。0% 不排名；同數據同排名；放銃率與平均放銃點由高至低。聽牌率＝流局聽牌÷流局；最高連莊＝最長連續莊家局數。</p>';
+    html += '<p class="fine">長條為指標強弱（百分比 0–100%，其他按同場最大值）。灰字：a/b＝達成/局數；流局次數為全場流局 ÷ 全場局數（整場統計，只顯示一次，不計入個別玩家）；平均點數＝合計/次數；平均連莊＝局/段；最高連莊＝莊家段數。0% 不排名；同數據同排名；放銃率與平均放銃點由高至低。聽牌率＝該玩家流局聽牌次數 ÷ 全場流局次數；最高連莊＝最長連續莊家局數。</p>';
     return html;
   }
 
@@ -3608,12 +3663,17 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       var ranks = {};
       group.defs.forEach(function(key){
         var def = metricByKey(key);
-        if (def) ranks[key] = metricRanks(data.stats, def)[idx];
+        if (def && def.key !== 'drawHands') ranks[key] = metricRanks(data.stats, def)[idx];
       });
       html += '<details class="metric-group"><summary><span>' + group.title + '</span><small>' + group.defs.length + ' 項</small></summary><div class="mg-body"><div class="player-metrics">';
       group.defs.forEach(function(key){
         var def = metricByKey(key);
         if (!def) return;
+        if (def.key === 'drawHands'){
+          html += '<div class="pm match-metric-card"><span>流局次數 <i class="match-scope">全場</i></span><b>' + data.matchDrawHands + ' 次</b>'
+            + '<small class="mc">' + data.matchDrawHands + ' / ' + data.matchHands + ' 局・整場統計，非個別玩家，不參與排名</small></div>';
+          return;
+        }
         var rk = ranks[key];
         html += '<div class="pm"><span>' + def.label + (rk ? ' <i class="rk' + (rk <= 3 ? ' rk' + rk : '') + '" title="場內排名">' + rk + '</i>' : '') + '</span><b>' + formatMetric(s, def) + '</b>'
           + metricBarHtml(data.stats, def, s[def.key])
@@ -3621,7 +3681,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       });
       html += '</div></div></details>';
     });
-    html += '<p class="fine">長條為指標強弱（百分比 0–100%，其他按同場最大值）。灰字：a/b＝達成/局數（聽牌率為流局局數）；平均點數＝合計/次數；平均連莊＝局/段；最高連莊＝莊家段數。0% 不排名；同數據同排名；排名為場內各玩家比較。聽牌率＝流局聽牌÷流局；最高連莊＝最長連續莊家局數。</p>';
+    html += '<p class="fine">長條為指標強弱（百分比 0–100%，其他按同場最大值）。灰字：a/b＝達成/局數；流局次數為全場流局 ÷ 全場局數（整場統計，只顯示一次，不計入個別玩家，亦不參與排名）；平均點數＝合計/次數；平均連莊＝局/段；最高連莊＝莊家段數。0% 不排名；同數據同排名；排名為場內各玩家比較。聽牌率＝該玩家流局聽牌次數 ÷ 全場流局次數；最高連莊＝最長連續莊家局數。</p>';
     return html;
   }
 
@@ -4068,8 +4128,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       stats[p.id] = {
         id: p.id, name: p.name, games: 0, hands: 0, wins: 0, tsumo: 0, ron: 0, dealins: 0, dealInPoints: 0,
         places: [], pt: 0, winPoints: 0, chombo: 0,
-        ptVals: [], scoreVals: [], gameRefs: [],
-        firsts: 0, lasts: 0, renchan: 0, maxRenchan: 0,
+        scoreVals: [], gameRefs: [],
+        firsts: 0, seconds: 0, lasts: 0, renchan: 0, maxRenchan: 0,
         stateHands: {riichi:0, open:0, closed:0},
         stateWins: {riichi:0, open:0, closed:0},
         stateTsumo: {riichi:0, open:0, closed:0},
@@ -4148,9 +4208,9 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         s.places.push(rank);
         var pt = (game.scores[i] - ret) / 1000 + uma[rank - 1];
         s.pt += pt;
-        s.ptVals.push(Math.round(pt * 10) / 10);
         s.scoreVals.push(game.scores[i]);
         if (rank === 1) s.firsts++;
+        if (rank === 2) s.seconds++;
         if (rank === n) s.lasts++;
         s.gameRefs.push({
           id: game.id,
@@ -4224,7 +4284,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     return { style: style, advice: advice };
   }
 
-  function metricRankCard(title, values, dir, formatValue, unit){
+  function metricRankCard(title, values, dir, formatValue, smallFn){
     var rows = values.filter(function(x){ return x.v != null; });
     rows.sort(function(a, b){ return dir === 'asc' ? a.v - b.v : b.v - a.v; });
     rows.forEach(function(x, pos){
@@ -4240,8 +4300,54 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       + top.map(function(x){
         return '<div class="rank-row"><span class="rank-no">' + x.rank + '</span>'
           + '<span class="rank-name">' + esc(x.p.name) + '</span>'
-          + '<b>' + formatValue(x.v) + '</b><small>' + x.s.hands + ' 局</small>'
+          + '<b>' + formatValue(x.v) + '</b><small>' + (smallFn ? smallFn(x) : x.s.hands + ' 局') + '</small>'
           + '<span class="rank-track"><i style="width:' + (maxAbs ? Math.round(Math.abs(x.v) / maxAbs * 100) : 0) + '%"></i></span></div>';
+      }).join('')
+      + '</div>';
+  }
+
+  function statsSortValue(s, key){
+    switch (key){
+      case 'pt': return Math.round(s.pt * 10) / 10;
+      case 'avgPlace': return s.places.length ? avgOf(s.places) : null;
+      case 'rentai': return s.games ? (s.firsts + s.seconds) / s.games : null;
+      case 'winRate': return s.hands ? s.wins / s.hands : null;
+      case 'dealInRate': return s.hands ? s.dealins / s.hands : null;
+      case 'games': return s.games;
+    }
+    return null;
+  }
+
+  function sortPlayersByStats(withGames, res, key){
+    var def = STATS_SORT_OPTIONS.filter(function(o){ return o.key === key; })[0] || STATS_SORT_OPTIONS[0];
+    var dir = def.dir === 'asc' ? 1 : -1;
+    return withGames.slice().sort(function(a, b){
+      var av = statsSortValue(res.stats[a.id], def.key);
+      var bv = statsSortValue(res.stats[b.id], def.key);
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return (av - bv) * dir;
+    });
+  }
+
+  function pointsLeaderboardHtml(ptRows){
+    var rows = ptRows.filter(function(x){ return x.v != null; }).slice();
+    rows.sort(function(a, b){ return b.v - a.v; });
+    rows.forEach(function(x, pos){
+      var prev = rows[pos - 1];
+      x.rank = (prev && prev.v === x.v) ? prev.rank : pos + 1;
+    });
+    var maxAbs = 0;
+    rows.forEach(function(x){ maxAbs = Math.max(maxAbs, Math.abs(x.v)); });
+    return '<div class="stat-mini metric-rank-card points-leaderboard" id="pointsLeaderboard">'
+      + '<div class="rank-head"><b>累計積分排行榜</b><small>高 → 低</small></div>'
+      + rows.map(function(x){
+        var width = maxAbs ? Math.round(Math.abs(x.v) / maxAbs * 100) : 0;
+        return '<div class="rank-row points-row' + (x.v < 0 ? ' points-negative' : '') + '"><span class="rank-no">' + x.rank + '</span>'
+          + '<span class="rank-name">' + esc(x.p.name) + '</span>'
+          + '<b>' + (x.v > 0 ? '+' : '') + x.v.toFixed(1) + ' pt</b><small>' + x.s.games + ' 場</small>'
+          + '<span class="rank-track"><i style="width:' + width + '%"></i></span></div>';
       }).join('')
       + '</div>';
   }
@@ -4257,14 +4363,12 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var legacy = state.games.some(function(g){
       return (g.rounds || []).some(function(r){ return r.t !== 'chombo' && !r.states; });
     });
+    var statsSort = isStatsSortKey(state.statsSort) ? state.statsSort : 'pt';
+    state.statsSort = statsSort;
 
     var ptRows = withGames.map(function(p){
       var s = res.stats[p.id];
-      return { p: p, s: s, v: maxOf(s.ptVals) };
-    });
-    var lowPtRows = withGames.map(function(p){
-      var s = res.stats[p.id];
-      return { p: p, s: s, v: minOf(s.ptVals) };
+      return { p: p, s: s, v: Math.round(s.pt * 10) / 10 };
     });
     var winRows = withGames.map(function(p){
       var s = res.stats[p.id];
@@ -4282,26 +4386,37 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       var s = res.stats[p.id];
       return { p: p, s: s, v: minOf(s.scoreVals) };
     });
-    var firstRows = withGames.map(function(p){
+    var rentaiRows = withGames.map(function(p){
       var s = res.stats[p.id];
-      return { p: p, s: s, v: s.firsts };
-    }).filter(function(x){ return x.v > 0; });
+      return { p: p, s: s, v: pct(s.firsts + s.seconds, s.games) };
+    });
     var lastRows = withGames.map(function(p){
       var s = res.stats[p.id];
       return { p: p, s: s, v: s.lasts };
     }).filter(function(x){ return x.v > 0; });
-    var html = '<div class="ranking-carousel" id="rankCarousel">';
-    html += metricRankCard('最高積分', ptRows, 'desc', function(v){ return (v > 0 ? '+' : '') + v.toFixed(1) + ' pt'; });
-    html += metricRankCard('最低積分', lowPtRows, 'asc', function(v){ return (v > 0 ? '+' : '') + v.toFixed(1) + ' pt'; });
+    var html = pointsLeaderboardHtml(ptRows);
+    html += '<div class="ranking-carousel" id="rankCarousel">';
     html += metricRankCard('平均和牌點數', winRows, 'desc', function(v){ return fmt(Math.round(v)); });
     html += metricRankCard('平均出銃點數', dealRows, 'desc', function(v){ return fmt(Math.round(v)); });
     html += metricRankCard('最高素點', highScoreRows, 'desc', function(v){ return fmt(v); });
     html += metricRankCard('最低素點', lowScoreRows, 'asc', function(v){ return fmt(v); });
-    html += metricRankCard('一位次數', firstRows, 'desc', function(v){ return String(v); });
+    html += metricRankCard('連對率', rentaiRows, 'desc', function(v){ return v + '%'; }, function(x){
+      return (x.s.firsts + x.s.seconds) + '/' + x.s.games + ' 場';
+    });
     html += metricRankCard('末位次數', lastRows, 'asc', function(v){ return String(v); });
-    html += '</div><div class="carousel-hint">各項全體排名 1–3；長條為同項相對數值，小字為該玩家總局數。手機可左右滑動，電腦以方格顯示</div>';
+    html += '</div><div class="carousel-hint">各項全體排名 1–3；長條為同項相對數值，小字為總局數（連對率為連對場數／總場數）。手機可左右滑動，電腦以方格顯示</div>';
 
-    html += withGames.map(function(p, pi){
+    var sortButtons = STATS_SORT_OPTIONS.map(function(o){
+      var on = o.key === statsSort;
+      return '<button type="button" class="' + (on ? 'active' : '') + '" data-stats-sort="' + o.key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + o.label + '</button>';
+    }).join('');
+    html += '<div class="stats-sort" id="statsSort">'
+      + '<div class="stats-sort-title">玩家檔案排序方式</div>'
+      + '<div class="stats-sort-options" role="group" aria-label="玩家檔案排序方式">' + sortButtons + '</div>'
+      + '<p class="stats-sort-hint">平均順位、放銃率由低至高，其餘由高至低。</p>'
+      + '</div>';
+
+    html += sortPlayersByStats(withGames, res, statsSort).map(function(p){
       var s = res.stats[p.id];
       var stTotal = s.stateHands.riichi + s.stateHands.open + s.stateHands.closed;
       var avgPlace = avgOf(s.places);
@@ -4309,6 +4424,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       var maxScore = maxOf(s.scoreVals), minScore = minOf(s.scoreVals);
       var winRate = pct(s.wins, s.hands);
       var dealInRate = pct(s.dealins, s.hands);
+      var rentaiRate = pct(s.firsts + s.seconds, s.games);
       var damatenRate = pct(s.stateWins.closed + s.closedDrawTenpai, s.hands);
       var ev = styleEvaluation(s);
       var refs = s.gameRefs.slice().sort(function(a, b){ return new Date(b.date) - new Date(a.date); });
@@ -4337,7 +4453,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         + '<div class="pm"><span>平均出銃點數</span><b>' + (s.avgDealInPoints == null ? '—' : fmt(Math.round(s.avgDealInPoints))) + '</b></div>'
         + '<div class="pm"><span>最高素點</span><b>' + (maxScore == null ? '—' : fmt(maxScore)) + '</b></div>'
         + '<div class="pm"><span>最低素點</span><b>' + (minScore == null ? '—' : fmt(minScore)) + '</b></div>'
-        + '<div class="pm"><span>一位次數</span><b>' + s.firsts + '</b></div>'
+        + '<div class="pm"><span>連對率</span><b>' + rateText(rentaiRate) + '</b><small class="stat-sub">' + (s.firsts + s.seconds) + ' / ' + s.games + ' 場</small></div>'
         + '<div class="pm"><span>末位次數</span><b>' + s.lasts + '</b></div>'
         + '</div>'
         + '<div class="player-days"><h4>參與過的對局</h4>' + dayFold + '</div>'
@@ -4345,7 +4461,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         + '</div></details>';
     }).join('');
 
-    html += '<p class="fine">狀態率的分母是該玩家在該狀態下的局數。和牌率＝和牌局數 ÷ 總局數；出銃率＝放銃局數 ÷ 總局數。總默聽率＝未立直、未副露狀態下，和牌（自摸／榮和）或流局聽牌的局數 ÷ 總局數。單局最大連莊次數＝單一場內最長連續擔任莊家的局數。錯和局不計入。' + (legacy ? ' 部分舊記錄沒有狀態資料，狀態率只計算新記錄。' : '') + '</p>';
+    html += '<p class="fine">狀態率的分母是該玩家在該狀態下的局數。和牌率＝和牌局數 ÷ 總局數；出銃率＝放銃局數 ÷ 總局數。總默聽率＝未立直、未副露狀態下，和牌（自摸／榮和）或流局聽牌的局數 ÷ 總局數。單局最大連莊次數＝單一場內最長連續擔任莊家的局數。累計積分＝各場（最終分數 − 返點）÷ 1000 + 馬 的總和；連對率＝（一位或二位）的場數 ÷ 總對局數。錯和局不計入。' + (legacy ? ' 部分舊記錄沒有狀態資料，狀態率只計算新記錄。' : '') + '</p>';
     $('#statsBody').innerHTML = html;
   }
 
@@ -6112,6 +6228,15 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       renderLog();
     });
     $('#statsBody').addEventListener('click', function(e){
+      var sb = e.target.closest('[data-stats-sort]');
+      if (sb){
+        if (isStatsSortKey(sb.dataset.statsSort)){
+          state.statsSort = sb.dataset.statsSort;
+          renderStats();
+          save();
+        }
+        return;
+      }
       var b = e.target.closest('.day-btn');
       if (b) openGameDetail(b.dataset.gid);
     });
