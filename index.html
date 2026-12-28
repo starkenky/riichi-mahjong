@@ -1495,7 +1495,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 }
 .seat-row .seat-label small{display:block;font-size:11.5px;font-weight:500;color:var(--faint);margin-top:1px}
 
-/* v4.20.1 — show average points with rate rankings and use consistent 放銃 wording */
+/* v4.20.2 — pair each rate ranking with its matching average points */
 .mini-btn.danger{background:rgba(229,122,110,.1);border-color:rgba(229,122,110,.32);color:#ffb5ac}
 .game-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:9px 4px 0;position:relative;z-index:3}
 .game-actions .mini-btn{font-size:12px;padding:7px 11px}
@@ -1772,7 +1772,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.20.1</p>
+      <p class="version">立直麻雀計分機 · v4.20.2</p>
     </section>
   </main>
 
@@ -4398,11 +4398,12 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 
   function statsRateExtrasHtml(s, key){
     if (key !== 'winRate' && key !== 'dealInRate') return '';
-    var avgWin = s.avgWinPoints == null ? '—' : fmt(Math.round(s.avgWinPoints));
-    var avgDealIn = s.avgDealInPoints == null ? '—' : fmt(Math.round(s.avgDealInPoints));
+    var label = key === 'winRate' ? '平均和牌點數' : '平均放銃點數';
+    var value = key === 'winRate'
+      ? (s.avgWinPoints == null ? '—' : fmt(Math.round(s.avgWinPoints)))
+      : (s.avgDealInPoints == null ? '—' : fmt(Math.round(s.avgDealInPoints)));
     return '<span class="stat-extra-values">'
-      + '<span class="stat-extra-item"><span class="stat-extra-label">平均和牌點數</span><strong class="stat-extra-value">' + avgWin + '</strong></span>'
-      + '<span class="stat-extra-item"><span class="stat-extra-label">平均放銃點數</span><strong class="stat-extra-value">' + avgDealIn + '</strong></span>'
+      + '<span class="stat-extra-item"><span class="stat-extra-label">' + label + '</span><strong class="stat-extra-value">' + value + '</strong></span>'
       + '</span>';
   }
 
