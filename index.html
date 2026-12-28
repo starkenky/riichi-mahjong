@@ -1067,13 +1067,25 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
   overflow:hidden;
 }
 .stat-player summary{
-  display:flex;align-items:baseline;gap:9px;padding:13px 14px;cursor:pointer;list-style:none;
+  display:block;padding:12px 14px;cursor:pointer;list-style:none;
   font-size:13px;color:var(--muted);
 }
 .stat-player summary::-webkit-details-marker{display:none}
-.stat-player summary b{font-size:15px;color:var(--ink)}
-.stat-player summary::after{content:"▾";margin-left:auto;color:var(--gold);font-size:15px;transition:transform .18s}
-.stat-player[open] summary::after{transform:rotate(180deg)}
+.stat-player-head{display:flex;align-items:center;gap:7px;min-width:0}
+.stat-player-head b{font-size:15px;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.stat-player-head::after{content:"▾";margin-left:auto;flex:none;color:var(--gold);font-size:15px;transition:transform .18s}
+.stat-player[open] .stat-player-head::after{transform:rotate(180deg)}
+.stat-order-no{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:7px;
+  background:linear-gradient(180deg,#f3d58f,#c99a35);color:#2a1e05;font-size:12px;font-weight:800;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.stat-sort-value{
+  display:inline-block;flex:none;padding:2px 7px;border-radius:999px;border:1px solid rgba(183,135,30,.25);
+  background:rgba(183,135,30,.1);color:var(--gold);font-size:11.5px;font-weight:700;line-height:1.5;
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.stat-player-meta{display:block;margin-top:4px;padding-left:29px;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .stat-detail-body{padding:0 14px 14px}
 .stat-grid{margin-top:0}
 .player-days,.style-eval{margin-top:14px}
@@ -1474,7 +1486,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 }
 .seat-row .seat-label small{display:block;font-size:11.5px;font-weight:500;color:var(--faint);margin-top:1px}
 
-/* v4.19.1 — player sorting direction and explicit labels */
+/* v4.19.2 — show sort position and active sort metric on player profiles */
 .mini-btn.danger{background:rgba(229,122,110,.1);border-color:rgba(229,122,110,.32);color:#ffb5ac}
 .game-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:9px 4px 0;position:relative;z-index:3}
 .game-actions .mini-btn{font-size:12px;padding:7px 11px}
@@ -1751,7 +1763,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.19.1</p>
+      <p class="version">立直麻雀計分機 · v4.19.2</p>
     </section>
   </main>
 
@@ -4318,6 +4330,22 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     return null;
   }
 
+  function statsSortText(s, key){
+    switch (key){
+      case 'pt':
+        var pt = Math.round(s.pt * 10) / 10;
+        return (pt > 0 ? '+' : '') + pt.toFixed(1) + ' pt';
+      case 'avgPlace':
+        var avgPlace = avgOf(s.places);
+        return avgPlace == null ? '—' : avgPlace.toFixed(2);
+      case 'rentai': return rateText(pct(s.firsts + s.seconds, s.games));
+      case 'winRate': return rateText(pct(s.wins, s.hands));
+      case 'dealInRate': return rateText(pct(s.dealins, s.hands));
+      case 'games': return s.games + ' 場';
+    }
+    return '—';
+  }
+
   function sortPlayersByStats(withGames, res, key){
     var def = STATS_SORT_OPTIONS.filter(function(o){ return o.key === key; })[0] || STATS_SORT_OPTIONS[0];
     var dir = def.dir === 'asc' ? 1 : -1;
@@ -4416,7 +4444,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       + '<p class="stats-sort-hint">累計積分、連對率、和牌率、放銃率、對局數由高至低；平均順位由低至高。</p>'
       + '</div>';
 
-    html += sortPlayersByStats(withGames, res, statsSort).map(function(p){
+    var activeSortOption = STATS_SORT_OPTIONS.filter(function(o){ return o.key === statsSort; })[0] || STATS_SORT_OPTIONS[0];
+    html += sortPlayersByStats(withGames, res, statsSort).map(function(p, orderIndex){
       var s = res.stats[p.id];
       var stTotal = s.stateHands.riichi + s.stateHands.open + s.stateHands.closed;
       var avgPlace = avgOf(s.places);
@@ -4435,7 +4464,11 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       }).join('');
       var dayFold = '<details class="day-fold"><summary>參與過的對局（' + refs.length + ' 場）</summary><div class="day-list">' + days + '</div></details>';
       return '<details class="stat-player">'
-        + '<summary><b>' + esc(p.name) + '</b><span>' + s.games + ' 場 · ' + s.hands + ' 局 · 平均 ' + (avgPlace == null ? '—' : avgPlace.toFixed(2)) + ' · ' + (pt > 0 ? '+' : '') + pt.toFixed(1) + ' pt</span></summary>'
+        + '<summary>'
+        + '<span class="stat-player-head"><span class="stat-order-no">' + (orderIndex + 1) + '</span><b>' + esc(p.name) + '</b>'
+        + '<span class="stat-sort-value">' + esc(activeSortOption.label) + ' ' + esc(statsSortText(s, statsSort)) + '</span></span>'
+        + '<span class="stat-player-meta">' + s.games + ' 場 · ' + s.hands + ' 局 · 平均 ' + (avgPlace == null ? '—' : avgPlace.toFixed(2)) + ' · ' + (pt > 0 ? '+' : '') + pt.toFixed(1) + ' pt</span>'
+        + '</summary>'
         + '<div class="stat-detail-body">'
         + '<div class="player-metrics stat-grid">'
         + '<div class="stat-group-title">基本表現</div>'
