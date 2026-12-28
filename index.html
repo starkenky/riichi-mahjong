@@ -1085,7 +1085,6 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
   background:rgba(183,135,30,.1);color:var(--gold);font-size:11.5px;font-weight:700;line-height:1.5;
   white-space:nowrap;font-variant-numeric:tabular-nums;
 }
-.stat-player-meta{display:block;margin-top:4px;padding-left:29px;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .stat-detail-body{padding:0 14px 14px}
 .stat-grid{margin-top:0}
 .player-days,.style-eval{margin-top:14px}
@@ -1486,7 +1485,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 }
 .seat-row .seat-label small{display:block;font-size:11.5px;font-weight:500;color:var(--faint);margin-top:1px}
 
-/* v4.19.2 — show sort position and active sort metric on player profiles */
+/* v4.19.3 — tidy profile summaries and share ranks for tied sort values */
 .mini-btn.danger{background:rgba(229,122,110,.1);border-color:rgba(229,122,110,.32);color:#ffb5ac}
 .game-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:9px 4px 0;position:relative;z-index:3}
 .game-actions .mini-btn{font-size:12px;padding:7px 11px}
@@ -1763,7 +1762,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.19.2</p>
+      <p class="version">立直麻雀計分機 · v4.19.3</p>
     </section>
   </main>
 
@@ -4359,6 +4358,18 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     });
   }
 
+  function rankPlayersByStats(withGames, res, key){
+    var prevText = null, prevRank = 0;
+    return sortPlayersByStats(withGames, res, key).map(function(p, index){
+      var s = res.stats[p.id];
+      var text = statsSortText(s, key);
+      var rank = (index > 0 && text === prevText) ? prevRank : index + 1;
+      prevText = text;
+      prevRank = rank;
+      return { p: p, s: s, rank: rank, sortText: text };
+    });
+  }
+
   function pointsLeaderboardHtml(ptRows){
     var rows = ptRows.filter(function(x){ return x.v != null; }).slice();
     rows.sort(function(a, b){ return b.v - a.v; });
@@ -4445,11 +4456,9 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       + '</div>';
 
     var activeSortOption = STATS_SORT_OPTIONS.filter(function(o){ return o.key === statsSort; })[0] || STATS_SORT_OPTIONS[0];
-    html += sortPlayersByStats(withGames, res, statsSort).map(function(p, orderIndex){
-      var s = res.stats[p.id];
+    html += rankPlayersByStats(withGames, res, statsSort).map(function(item){
+      var p = item.p, s = item.s;
       var stTotal = s.stateHands.riichi + s.stateHands.open + s.stateHands.closed;
-      var avgPlace = avgOf(s.places);
-      var pt = Math.round(s.pt * 10) / 10;
       var maxScore = maxOf(s.scoreVals), minScore = minOf(s.scoreVals);
       var winRate = pct(s.wins, s.hands);
       var dealInRate = pct(s.dealins, s.hands);
@@ -4465,9 +4474,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       var dayFold = '<details class="day-fold"><summary>參與過的對局（' + refs.length + ' 場）</summary><div class="day-list">' + days + '</div></details>';
       return '<details class="stat-player">'
         + '<summary>'
-        + '<span class="stat-player-head"><span class="stat-order-no">' + (orderIndex + 1) + '</span><b>' + esc(p.name) + '</b>'
-        + '<span class="stat-sort-value">' + esc(activeSortOption.label) + ' ' + esc(statsSortText(s, statsSort)) + '</span></span>'
-        + '<span class="stat-player-meta">' + s.games + ' 場 · ' + s.hands + ' 局 · 平均 ' + (avgPlace == null ? '—' : avgPlace.toFixed(2)) + ' · ' + (pt > 0 ? '+' : '') + pt.toFixed(1) + ' pt</span>'
+        + '<span class="stat-player-head"><span class="stat-order-no">' + item.rank + '</span><b>' + esc(p.name) + '</b>'
+        + '<span class="stat-sort-value">' + esc(activeSortOption.label) + ' ' + esc(item.sortText) + '</span></span>'
         + '</summary>'
         + '<div class="stat-detail-body">'
         + '<div class="player-metrics stat-grid">'
