@@ -192,7 +192,6 @@
   .tool:active{transform:scale(.97);background:var(--panel-strong)}
   .tool:disabled{opacity:.35}
   .tool svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  .hint{margin:14px 4px 0;text-align:center;font-size:12.5px;color:var(--faint);letter-spacing:.04em;line-height:1.6}
 
   /* ---------- log ---------- */
   .round-list{display:flex;flex-direction:column;gap:8px}
@@ -271,7 +270,9 @@
   }
   input:focus,select:focus{border-color:rgba(231,202,132,.5);box-shadow:0 0 0 3px rgba(231,202,132,.08)}
   select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
-  .fine{font-size:12px;color:var(--faint);line-height:1.7;margin:9px 2px 0}
+  .field-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:9px 2px 0}
+  .warn-note{font-size:12.5px;color:var(--red);font-weight:600;line-height:1.6;margin:9px 2px 0}
+  .status-note{font-size:12.5px;color:var(--muted);line-height:1.6}
   .danger-panel{background:rgba(229,122,110,.06);border-color:rgba(229,122,110,.18)}
   .btn.danger{width:100%;background:rgba(229,122,110,.12);color:#ffb5ac;border:1px solid rgba(229,122,110,.3)}
   .version{text-align:center;font-size:12px;color:var(--faint);letter-spacing:.12em;margin:22px 0 8px}
@@ -438,9 +439,7 @@
   }
   .menu-item:active{background:rgba(255,255,255,.08)}
   .menu-item svg{width:19px;height:19px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-  .menu-item small{margin-left:auto;font-size:12px;color:var(--faint);font-weight:400}
-  .menu-item:disabled{opacity:.4}
-  .menu-item:disabled small{color:#b58a84}
+.menu-item:disabled{opacity:.4}
 
   /* ---------- install ---------- */
   .install-steps{display:flex;flex-direction:column;gap:9px;margin:4px 0 12px}
@@ -511,7 +510,6 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .roster-head h2{margin:0;font-family:"Noto Serif TC","Songti TC",serif;font-size:26px;letter-spacing:.08em}
 .roster-head p{margin:2px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
 .roster-hint{margin:6px 2px 10px;font-size:13.5px;color:var(--muted);line-height:1.6}
-.roster-tip{margin:12px 2px 0;text-align:left}
 
 .paused-card{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -633,7 +631,7 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 }
 .ca-buttons button:active{background:rgba(255,255,255,.09)}
 .ca-buttons svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.game-hint{margin:11px 4px 0;text-align:center;font-size:12px;color:var(--faint);line-height:1.6}
+.game-hint{margin:11px 4px 0;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.6}
 
 .gear-fab{
   position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:35;
@@ -915,7 +913,7 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 }
 .pm span{display:block;font-size:11.5px;color:var(--faint);line-height:1.4}
 .pm b{display:block;font-size:16px;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
-.pm small{font-size:11.5px;color:var(--faint)}
+.pm small{font-size:11.5px;color:var(--muted);font-weight:500}
 .analysis-empty{padding:24px 14px;text-align:center;color:var(--faint);font-size:13px;line-height:1.7}
 .mbar{
   height:3px;border-radius:2px;background:rgba(0,0,0,.07);
@@ -925,10 +923,7 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
   display:block;height:100%;border-radius:2px;
   background:linear-gradient(90deg,rgba(183,135,30,.35),rgba(183,135,30,.9));
 }
-.mc{display:block;font-size:9.5px;line-height:1.35;color:var(--faint);font-weight:400}
-.metric-table td .mc{margin-top:1px}
 .pm .mbar{margin:5px 0 3px}
-.pm .mc{font-size:10.5px}
 .match-scope{
   display:inline-block;margin-left:3px;padding:1px 5px;border-radius:5px;
   font-size:10px;font-weight:700;font-style:normal;line-height:1.35;letter-spacing:.03em;
@@ -937,10 +932,10 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .match-metric-row td{background:rgba(183,135,30,.06)}
 .match-metric-value{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap;line-height:1.45}
 .match-metric-value b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
-.match-metric-value small{font-size:11px;color:var(--faint)}
+.match-metric-value small{font-size:11px;color:var(--muted)}
 .match-metric-card{grid-column:1/-1}
 .match-metric-card .match-scope{margin-left:4px}
-.match-metric-card .mc{display:block;margin-top:2px}
+.match-metric-card .match-note{display:block;margin-top:2px}
 .rank-row{position:relative;padding-bottom:8px}
 .rank-row .rank-track{
   position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;
@@ -1061,7 +1056,6 @@ main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .sm-row span{flex:1;min-width:0}
 .sm-row b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
 .sm-row small{font-size:11.5px;color:var(--faint)}
-.carousel-hint{font-size:11.5px;color:var(--faint);text-align:center;margin:0 0 12px}
 .stat-player{
   margin-top:10px;border-radius:16px;background:var(--panel);border:1px solid var(--line);
   overflow:hidden;
@@ -1317,13 +1311,12 @@ body.game-live{overflow:hidden;height:100dvh}
 .rank-card .sm-row small{font-size:11.5px}
 .metric-rank-card .rank-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:7px}
 .metric-rank-card .rank-head b{font-size:13px;color:var(--ink)}
-.metric-rank-card .rank-head small{font-size:11.5px;color:var(--faint)}
+.metric-rank-card .rank-head small{font-size:11.5px;color:var(--gold);font-weight:700}
 .rank-row{display:flex;align-items:center;gap:5px;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:12px;color:var(--muted)}
 .rank-row:last-child{border-bottom:0}
 .rank-row .rank-no{width:18px;height:18px;border-radius:6px;font-size:12px}
 .rank-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
 .rank-row b{font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums}
-.rank-row small{font-size:11.5px;color:var(--faint)}
 @media (max-width:600px){
   .ranking-carousel{
     display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
@@ -1347,9 +1340,9 @@ body.game-live{overflow:hidden;height:100dvh}
   display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;padding:1px 5px;border-radius:6px;
   background:rgba(183,135,30,.06);border:1px solid rgba(183,135,30,.13);
 }
-.stat-extra-label{font-size:10.5px;color:var(--faint)}
-.stat-extra-value{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-.stats-sort{margin:2px 0 4px;padding:12px 12px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.stat-extra-label{font-size:10.5px;color:var(--gold);font-weight:600}
+.stat-extra-value{font-size:11px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats-sort{margin:2px 0 4px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .stats-sort-title{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--gold);margin:0 1px 8px}
 .stats-sort-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .stats-sort-options button{
@@ -1360,7 +1353,6 @@ body.game-live{overflow:hidden;height:100dvh}
   background:linear-gradient(180deg,#f3d58f,#c99a35);border-color:transparent;color:#2a1e05;
   box-shadow:0 3px 10px rgba(150,110,30,.18);
 }
-.stats-sort-hint{font-size:11.5px;color:var(--faint);line-height:1.5;margin:7px 1px 0}
 
 /* collapsible participation days */
 .day-fold{margin-top:2px;border:1px solid var(--line);border-radius:10px;background:#fffdf7;overflow:hidden}
@@ -1484,10 +1476,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   font-size:.86em;font-weight:600;color:var(--faint);
 }
 .rule-toggle span b{font-weight:700}
-.rule-toggle span small{
-  display:block;margin-top:3px;font-size:11.5px;line-height:1.45;
-  font-weight:400;color:var(--faint);
-}
 .field.is-disabled{opacity:.45}
 .multi-head,.multi-row{grid-template-columns:1fr 78px 82px 76px}
 @media (max-width:430px){
@@ -1495,7 +1483,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 }
 .seat-row .seat-label small{display:block;font-size:11.5px;font-weight:500;color:var(--faint);margin-top:1px}
 
-/* v4.20.3 — show matched average points inline beside the rate value */
+/* v4.21 — allow negative-score riichi and remove optional grey helper text */
 .mini-btn.danger{background:rgba(229,122,110,.1);border-color:rgba(229,122,110,.32);color:#ffb5ac}
 .game-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:9px 4px 0;position:relative;z-index:3}
 .game-actions .mini-btn{font-size:12px;padding:7px 11px}
@@ -1541,7 +1529,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 .fu-breakdown{font-size:11.5px;line-height:1.65;color:#655738;border-left:1px solid rgba(150,110,30,.23);padding-left:12px;min-width:0}
 .stat-group-title{grid-column:1/-1;margin:11px 2px 1px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--gold)}
 .stat-group-title:first-child{margin-top:2px}
-.stat-sub{display:block;margin-top:2px;font-size:10.5px;color:var(--faint);line-height:1.35;min-height:1.35em}
 .stat-player .pm b.good{color:var(--green)}
 .stat-player .pm b.bad{color:var(--red)}
 .dr-dealer{font-size:11px;color:var(--gold);border:1px solid rgba(231,202,132,.22);border-radius:6px;padding:2px 6px;white-space:nowrap}
@@ -1602,7 +1589,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
 
       <div class="roster-list" id="rosterList"></div>
       <div class="empty" id="rosterEmpty" hidden>還沒有玩家。<br>按「新增玩家」建立第一個玩家。</div>
-      <p class="fine roster-tip">最多 32 位玩家。點玩家列可選擇／取消；右側圖示可改名；刪除玩家請按「新增玩家」。</p>
     </section>
 
     <!-- ================= game ================= -->
@@ -1713,18 +1699,16 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           <label>返點<input id="setRet" type="number" inputmode="numeric" step="1000"></label>
         </div>
         <div class="rule-toggle-list">
-          <label class="rule-toggle"><input id="setKiriage" type="checkbox"><span><b>切上滿貫</b><small>4 番 30 符、3 番 60 符按滿貫結算；只影響分數，不影響點數表。</small></span></label>
-          <label class="rule-toggle"><input id="setKazoe" type="checkbox"><span><b>數え役滿</b><small>13 番以上按役滿結算；關閉時最高三倍滿。實役役滿可按和了畫面的「役滿」另選。</small></span></label>
-          <label class="rule-toggle"><input id="setTobi" type="checkbox"><span><b>負分即結束</b><small>有人分數低於 0 點立即完場；M-League 預設關閉。</small></span></label>
+          <label class="rule-toggle"><input id="setKiriage" type="checkbox"><span><b>切上滿貫</b></span></label>
+          <label class="rule-toggle"><input id="setKazoe" type="checkbox"><span><b>數え役滿</b></span></label>
+          <label class="rule-toggle"><input id="setTobi" type="checkbox"><span><b>負分即結束</b></span></label>
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-title">馬（順位點）</div>
         <div class="form-grid" id="umaGrid"></div>
-        <p class="fine">成績換算：（分數 − 返點）÷ 1000 + 馬</p>
         <button class="mini-btn" id="btnMLeague" type="button" style="margin-top:9px">套用 M-League 預設</button>
-        <p class="fine">M-League 預設：4 人、25,000 起、30,000 返、馬 50／10／−10／−30、東南戰、切上滿貫、無數え役滿、無飛び。錯和罰則仍沿用本 App 的 12,000 均分。</p>
       </div>
 
       <details class="panel mleague-rules">
@@ -1749,12 +1733,11 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           <label>加到手機主畫面</label>
           <button class="mini-btn" id="btnInstall" type="button">安裝 / 說明</button>
         </div>
-        <p class="fine">iOS：Safari 分享 → 加入主畫面；Android：Chrome 選單 → 安裝應用程式。</p>
       </div>
 
       <div class="panel">
         <div class="panel-title">備份與裝置同步</div>
-        <p class="fine" style="margin-top:0">用密碼加密的 JSON 備份，可用 AirDrop／WhatsApp／電郵傳到另一部裝置後匯入。匯入會取代本機所有玩家與對局記錄。</p>
+        <p class="warn-note" style="margin-top:0">匯入會取代本機所有玩家與對局記錄。</p>
         <div class="field">
           <div class="field-label">密碼（可留空，留空則不加密）</div>
           <input id="backupPass" type="password" autocomplete="new-password" placeholder="備份密碼">
@@ -1764,15 +1747,13 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           <button class="mini-btn" id="btnBackupImport" type="button">匯入備份</button>
         </div>
         <input id="backupFile" type="file" accept=".json,application/json" hidden>
-        <p class="fine">QR 碼同步暫未實作；現時用密碼備份檔跨裝置傳送。</p>
       </div>
 
-      <p class="fine" style="margin:14px 2px 0">記錄保存在此裝置的瀏覽器。請定期到「設定 → 備份與裝置同步」備份。</p>
 
       <div class="panel danger-panel">
         <button class="btn danger" id="btnReset" type="button">重設全部資料</button>
       </div>
-      <p class="version">立直麻雀計分機 · v4.20.3</p>
+      <p class="version">立直麻雀計分機 · v4.21</p>
     </section>
   </main>
 
@@ -1850,7 +1831,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="field" id="fuField">
         <div class="field-label" id="fuLabel">符數</div>
         <div class="chips scroll" id="fuChips"></div>
-        <div class="fine" id="fuHint" style="margin-top:6px"></div>
+        <div class="field-note" id="fuHint" style="margin-top:6px"></div>
       </div>
       <div class="field two">
         <div>
@@ -1899,7 +1880,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         <tbody id="resultRows"></tbody>
       </table>
     </div>
-    <p class="fine" id="resultNote"></p>
   </div>
   <div class="sheet-foot">
     <button class="btn ghost" id="btnResultBack" type="button">返回修改</button>
@@ -1920,7 +1900,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="chips" id="chomboChips"></div>
     </div>
     <div class="preview" id="chomboPreview"></div>
-    <p class="fine">罰符 12,000 點，由其餘玩家均分。立直棒會退還給宣告者；本場 +1，莊家連莊。</p>
   </div>
   <div class="sheet-foot">
     <button class="btn ghost" data-close type="button">取消</button>
@@ -1940,7 +1919,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     <div class="preview" style="margin-top:14px">
       <div class="preview-sub" id="drawSummary">沒有聽牌者，不計算罰符。</div>
     </div>
-    <p class="fine">聽牌者共分 3,000 點；未聽牌者平均分擔。莊家聽牌連莊、未聽牌過莊；兩者皆本場 +1，供託保留。</p>
   </div>
   <div class="sheet-foot">
     <button class="btn ghost" data-close type="button">取消</button>
@@ -1959,11 +1937,11 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     <div class="menu-list">
       <button class="menu-item" data-gear="prevRound" type="button">
         <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h9.5a6 6 0 0 1 0 12H10"/></svg>
-        回到上一局 <small>撤銷最近一局</small>
+        回到上一局
       </button>
       <button class="menu-item" data-gear="history" type="button">
         <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
-        對局歷史 <small>回到之前的積分</small>
+        對局歷史
       </button>
       <button class="menu-item" data-gear="table" type="button">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg>
@@ -1975,23 +1953,23 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       </button>
       <button class="menu-item" data-gear="seats" type="button">
         <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 3v18M16 3v18"/></svg>
-        座位 <small>交換玩家座位</small>
+        座位
       </button>
       <button class="menu-item" data-gear="settings" type="button">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.6 1.6 0 0 0 .32 1.77l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47V21a2 2 0 1 1-4 0v-.09A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.77.32l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.6 1.6 0 0 0 4.6 15a1.6 1.6 0 0 0-1.47-.97H3a2 2 0 1 1 0-4h.09A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.32-1.77l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.6 1.6 0 0 0 9 4.6h.01A1.6 1.6 0 0 0 10 3.13V3a2 2 0 1 1 4 0v.09A1.6 1.6 0 0 0 15 4.6a1.6 1.6 0 0 0 1.77-.32l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.6 1.6 0 0 0 19.4 9v.01A1.6 1.6 0 0 0 20.87 10H21a2 2 0 1 1 0 4h-.09a1.6 1.6 0 0 0-1.47.97z"/></svg>
-        對局設定 <small>莊家・局數・規則</small>
+        對局設定
       </button>
       <button class="menu-item" data-gear="pause" type="button">
         <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-        暫停對局 <small>回到玩家列表</small>
+        暫停對局
       </button>
       <button class="menu-item" data-gear="end" type="button">
         <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
-        結束對局 <small>結算並記錄</small>
+        結束對局
       </button>
       <button class="menu-item danger-item" data-gear="discard" type="button">
         <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg>
-        放棄對局 <small>不記錄</small>
+        放棄對局
       </button>
     </div>
   </div>
@@ -2011,19 +1989,19 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     <div class="menu-list">
       <button class="menu-item" data-menu="table" type="button">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg>
-        點數表 <small>番 × 符</small>
+        點數表
       </button>
       <button class="menu-item" data-menu="fu" type="button">
         <svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-6h4v6"/></svg>
-        符計算助手 <small>逐項加符</small>
+        符計算助手
       </button>
       <button class="menu-item" data-menu="install" type="button">
         <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
-        安裝到主畫面 <small>iOS / Android</small>
+        安裝到主畫面
       </button>
       <button class="menu-item" data-menu="reset" type="button">
         <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-        重設全部 <small>無法復原</small>
+        重設全部
       </button>
     </div>
   </div>
@@ -2043,10 +2021,10 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     <label class="edit-label">名稱
       <input id="editName" type="text" maxlength="32" placeholder="輸入玩家名稱" autocomplete="off">
     </label>
-    <p class="fine" id="editHint">最多 32 個字元。</p>
+    <p class="field-note" id="editHint">最多 32 個字元。</p>
     <div id="playerDeletePanel" hidden>
       <h3 class="panel-subtitle">刪除玩家</h3>
-      <p class="fine">刪除玩家會一併刪除所有包含該玩家的對局記錄，統計及記錄頁亦會更新。此操作無法復原。</p>
+      <p class="warn-note">刪除玩家會一併刪除所有包含該玩家的對局記錄，此操作無法復原。</p>
       <div id="playerDeleteList" class="player-delete-list"></div>
     </div>
   </div>
@@ -2082,7 +2060,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     <button class="icon-btn" data-close aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="sheet-body">
-    <p class="fine" style="margin-top:4px">更改座位會把該玩家的分數、立直／副露狀態與歷史局記錄一併移到新座位；東南西北風跟隨莊家一併移動，不能單獨改莊家。</p>
     <div class="seat-rotator">
       <button class="mini-btn" id="seatRotCCW" type="button">↺ 逆時針</button>
       <button class="mini-btn" id="seatRotCW" type="button">↻ 順時針</button>
@@ -2136,7 +2113,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <div class="field-label">玩家名稱</div>
       <div class="form-grid" id="editMatchNames"></div>
     </div>
-    <p class="fine">改日期與名稱會立即更新記錄排序、統計日期與詳情。要改某一局的番數／符數，請到「各局記錄」按該局的「改番符」。</p>
   </div>
   <div class="sheet-foot">
     <button class="btn ghost" data-close type="button">取消</button>
@@ -2166,7 +2142,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     <button class="icon-btn" data-close aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="sheet-body">
-    <p class="fine">選擇要先返回的記錄。返回到較早的狀態後，之後未確認或已確認的局數會被移除。</p>
+    <p class="warn-note">返回到較早的狀態後，之後未確認或已確認的局數會被移除。</p>
     <div id="gameHistoryList" class="history-list"></div>
   </div>
   <div class="sheet-foot">
@@ -2202,11 +2178,11 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     </div>
     <div class="form-grid" id="gsUmaGrid" style="margin-top:9px"></div>
     <div class="rule-toggle-list">
-      <label class="rule-toggle"><input id="gsKiriage" type="checkbox"><span><b>切上滿貫</b><small>4 番 30 符、3 番 60 符以滿貫計算。</small></span></label>
-      <label class="rule-toggle"><input id="gsKazoe" type="checkbox"><span><b>數え役滿</b><small>13 番以上按役滿結算。</small></span></label>
-      <label class="rule-toggle"><input id="gsTobi" type="checkbox"><span><b>負分即結束</b><small>有人低於 0 點時即時完場。</small></span></label>
+      <label class="rule-toggle"><input id="gsKiriage" type="checkbox"><span><b>切上滿貫</b></span></label>
+      <label class="rule-toggle"><input id="gsKazoe" type="checkbox"><span><b>數え役滿</b></span></label>
+      <label class="rule-toggle"><input id="gsTobi" type="checkbox"><span><b>負分即結束</b></span></label>
     </div>
-    <p class="fine">可隨時修改莊家、局數、返點、馬及規則；更改只影響之後的結算及本場對局的最終換算，不會自動重算已記錄的局。</p>
+    <p class="field-note">更改只影響之後的結算，不會重算已記錄的局。</p>
   </div>
   <div class="sheet-foot">
     <button class="btn ghost" data-close type="button">取消</button>
@@ -2223,8 +2199,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   </div>
   <div class="sheet-body">
     <div class="results" id="endResults"></div>
-    <p class="fine" id="endDuration"></p>
-    <p class="fine">成績會存入「記錄」頁，並按設定換算馬與順位點。</p>
+    <p class="field-note" id="endDuration"></p>
   </div>
   <div class="sheet-foot">
     <button class="btn ghost" data-close type="button">繼續延長</button>
@@ -2245,7 +2220,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <label class="confirm-type-label">請完整輸入「<b>確認刪除</b>」才可繼續
         <input id="confirmTypeInput" type="text" autocomplete="off" spellcheck="false">
       </label>
-      <p class="fine" id="confirmTypeHint" style="color:var(--red)"></p>
+      <p class="field-note" id="confirmTypeHint" style="color:var(--red)"></p>
     </div>
   </div>
   <div class="sheet-foot">
@@ -2313,7 +2288,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       <button data-score="child" type="button">子家（閑家）</button>
     </div>
     <div class="score-table-wrap" id="scoreTableWrap"></div>
-    <p class="fine">此表為普通點數表，切上滿貫不會改變此表（只影響結算）。每格最上為榮和；下面是自摸（子家自摸上＝閑家、下＝莊家）。20 符只限平和自摸；25 符只限七對子；1 番不可用 20／25 符。13 番以上＝役滿。</p>
   </div>
 </div>
 
@@ -2326,7 +2300,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
   </div>
   <div class="sheet-body">
     <div class="install-steps" id="installSteps"></div>
-    <p class="fine" id="installNote">完整安裝（可離線使用）需要 https 或 localhost。</p>
+    <p class="field-note" id="installNote">完整安裝（可離線使用）需要 https 或 localhost。</p>
   </div>
   <div class="sheet-foot">
     <button class="btn ghost" data-close type="button">知道了</button>
@@ -3504,33 +3478,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     return String(v);
   }
 
-  function metricCount(st, def){
-    var stateTotal = st.stateHands.riichi + st.stateHands.open + st.stateHands.closed;
-    switch (def.key){
-      case 'riichiRate': return st.stateHands.riichi + '/' + stateTotal;
-      case 'openRate': return st.stateHands.open + '/' + stateTotal;
-      case 'riichiTsumoRate': return st.stateTsumo.riichi + '/' + st.stateHands.riichi;
-      case 'riichiRonRate': return st.stateRon.riichi + '/' + st.stateHands.riichi;
-      case 'openTsumoRate': return st.stateTsumo.open + '/' + st.stateHands.open;
-      case 'openRonRate': return st.stateRon.open + '/' + st.stateHands.open;
-      case 'closedTsumoRate': return st.stateTsumo.closed + '/' + st.stateHands.closed;
-      case 'closedRonRate': return st.stateRon.closed + '/' + st.stateHands.closed;
-      case 'dealInRate': return st.dealins + '/' + st.hands;
-      case 'winRate': return st.wins + '/' + st.hands;
-      case 'tsumoCount': return st.tsumo + '/' + st.hands;
-      case 'ronCount': return st.ron + '/' + st.hands;
-      case 'drawTenpaiRate': return st.drawTenpai + '/' + st.drawHands;
-      case 'drawHands': return st.drawHands + '/' + st.hands;
-      case 'avgDealInPoints': return fmt(st.dealInPoints) + '/' + st.dealins;
-      case 'avgWinPoints': return fmt(st.tsumoPoints + st.ronPoints) + '/' + st.wins;
-      case 'avgTsumoPoints': return fmt(st.tsumoPoints) + '/' + st.tsumo;
-      case 'avgRonPoints': return fmt(st.ronPoints) + '/' + st.ron;
-      case 'avgRenchan': return st.dealerRounds + '/' + st.dealerStints;
-      case 'maxRenchan': return st.dealerStints + '次莊';
-    }
-    return '';
-  }
-
   function metricBarPct(stats, def, value){
     if (value == null) return 0;
     if (def.type === 'pct') return Math.max(0, Math.min(100, Math.round(value * 100)));
@@ -3644,9 +3591,8 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var data = computeMatchStats(game);
     var stats = data.stats;
     var html = chartSvg(game);
-    html += '<p class="fine">橫軸是局數（每局標示東／南／西／北局數）；縱軸基本顯示 10k／20k／30k，分數需要時才加入 40k、50k…，低於 10k 才加入 0k／負數。每局以圓點標記分數變化。</p>';
     METRIC_GROUPS.forEach(function(group, gi){
-      html += '<details class="metric-group"><summary><span>' + group.title + '</span><small>' + group.defs.length + ' 項</small></summary><div class="mg-body">';
+      html += '<details class="metric-group"><summary><span>' + group.title + '</span></summary><div class="mg-body">';
       html += '<table class="metric-table"><thead><tr><th>指標</th>';
       stats.forEach(function(s){ html += '<th>' + esc(s.name) + '</th>'; });
       html += '</tr></thead><tbody>';
@@ -3656,7 +3602,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         if (def.key === 'drawHands'){
           html += '<tr class="match-metric-row"><td>' + def.label + ' <i class="match-scope">全場</i></td>'
             + '<td colspan="' + stats.length + '"><div class="match-metric-value"><b>' + data.matchDrawHands + ' 次</b>'
-            + '<small>' + data.matchDrawHands + ' / ' + data.matchHands + ' 局・整場統計，不計入個別玩家</small></div></td></tr>';
+            + '<small class="match-note">' + data.matchDrawHands + ' / ' + data.matchHands + ' 局・整場統計，不計入個別玩家</small></div></td></tr>';
           return;
         }
         var ranks = metricRanks(stats, def);
@@ -3664,14 +3610,12 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         stats.forEach(function(s, i){
           var v = s[def.key];
           html += '<td><div class="mv">' + formatMetric(s, def) + '</div>'
-            + metricBarHtml(stats, def, v)
-            + '<small class="mc">' + metricCount(s, def) + '</small></td>';
+            + metricBarHtml(stats, def, v) + '</td>';
         });
         html += '</tr>';
       });
       html += '</tbody></table></div></details>';
     });
-    html += '<p class="fine">長條為指標強弱（百分比 0–100%，其他按同場最大值）。灰字：a/b＝達成/局數；流局次數為全場流局 ÷ 全場局數（整場統計，只顯示一次，不計入個別玩家）；平均點數＝合計/次數；平均連莊＝局/段；最高連莊＝莊家段數。0% 不排名；同數據同排名；放銃率與平均放銃點由高至低。聽牌率＝該玩家流局聽牌次數 ÷ 全場流局次數；最高連莊＝最長連續莊家局數。</p>';
     return html;
   }
 
@@ -3686,23 +3630,21 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         var def = metricByKey(key);
         if (def && def.key !== 'drawHands') ranks[key] = metricRanks(data.stats, def)[idx];
       });
-      html += '<details class="metric-group"><summary><span>' + group.title + '</span><small>' + group.defs.length + ' 項</small></summary><div class="mg-body"><div class="player-metrics">';
+      html += '<details class="metric-group"><summary><span>' + group.title + '</span></summary><div class="mg-body"><div class="player-metrics">';
       group.defs.forEach(function(key){
         var def = metricByKey(key);
         if (!def) return;
         if (def.key === 'drawHands'){
           html += '<div class="pm match-metric-card"><span>流局次數 <i class="match-scope">全場</i></span><b>' + data.matchDrawHands + ' 次</b>'
-            + '<small class="mc">' + data.matchDrawHands + ' / ' + data.matchHands + ' 局・整場統計，非個別玩家，不參與排名</small></div>';
+            + '<small class="match-note">' + data.matchDrawHands + ' / ' + data.matchHands + ' 局・整場統計，非個別玩家，不參與排名</small></div>';
           return;
         }
         var rk = ranks[key];
         html += '<div class="pm"><span>' + def.label + (rk ? ' <i class="rk' + (rk <= 3 ? ' rk' + rk : '') + '" title="場內排名">' + rk + '</i>' : '') + '</span><b>' + formatMetric(s, def) + '</b>'
-          + metricBarHtml(data.stats, def, s[def.key])
-          + '<small class="mc">' + metricCount(s, def) + '</small></div>';
+          + metricBarHtml(data.stats, def, s[def.key]) + '</div>';
       });
       html += '</div></div></details>';
     });
-    html += '<p class="fine">長條為指標強弱（百分比 0–100%，其他按同場最大值）。灰字：a/b＝達成/局數；流局次數為全場流局 ÷ 全場局數（整場統計，只顯示一次，不計入個別玩家，亦不參與排名）；平均點數＝合計/次數；平均連莊＝局/段；最高連莊＝莊家段數。0% 不排名；同數據同排名；排名為場內各玩家比較。聽牌率＝該玩家流局聽牌次數 ÷ 全場流局次數；最高連莊＝最長連續莊家局數。</p>';
     return html;
   }
 
@@ -3770,7 +3712,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         + '<span class="detail-pt">' + (pt > 0 ? '+' : '') + Number(pt).toFixed(1) + ' pt</span>'
         + '</div>';
     }).join('');
-    html += '<p class="fine">「積分」＝（最終分數 − 返點）÷ 1000 + 馬。分數已包含該場所有點棒收支。</p>';
     return html;
   }
 
@@ -4019,7 +3960,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         + '<div class="form-grid"><label>番數<input id="erHan" type="number" inputmode="numeric" min="1" max="26" value="' + d.han + '"></label>'
         + '<label>符數<select id="erFu">' + FU_LIST.map(function(f){ return '<option value="' + f + '"' + (+d.fu === f ? ' selected' : '') + '>' + f + '符</option>'; }).join('') + '</select></label>'
         + '<label>役滿倍數<input id="erYakuman" type="number" inputmode="numeric" min="0" max="3" value="' + (d.yakuman || 0) + '"></label></div>'
-        + '<p class="fine">役滿倍數大於 0 時，番數／符數會自動按役滿計算。</p>';
     } else if (d.t === 'draw'){
       html += '<div class="field"><div class="field-label">聽牌者</div><div class="chips">'
         + g.names.map(function(nm, i){
@@ -4027,7 +3967,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         }).join('') + '</div></div>';
     } else if (d.t === 'chombo'){
       html += '<div class="field"><div class="field-label">犯規玩家</div><select id="erOffender">' + roundSelectOptions(g.names, d.offender, false) + '</select></div>'
-        + '<p class="fine">立直棒會退還給立直者；罰符 12,000 點由其餘玩家均分。</p>';
     } else if (d.t === 'multi'){
       html += '<div class="field"><div class="field-label">放銃者</div><select id="erDiscarder">' + roundSelectOptions(g.names, d.discarder, true) + '</select></div>';
       html += (d.winners || []).map(function(w, i){
@@ -4036,7 +3975,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
           + '<select data-er-mfu="' + i + '">' + FU_LIST.map(function(f){ return '<option value="' + f + '"' + (+w.fu === f ? ' selected' : '') + '>' + f + '符</option>'; }).join('') + '</select></div>';
       }).join('');
     }
-    html += '<p class="fine">修改後會按你輸入的莊家、本場、供託、狀態及結果重算本局，並由本局起重新計算之後所有局數的積分、最終名次與統計。逐局莊家及本場不會自動改動其他局，可在各局逐一修改。</p>';
     body.innerHTML = html;
     btn.disabled = false;
   }
@@ -4385,17 +4323,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     return rate == null ? 0 : Math.max(0, Math.min(100, rate));
   }
 
-  function statsLeaderboardContext(s, key){
-    switch (key){
-      case 'pt':
-      case 'avgPlace': return s.games + ' 場';
-      case 'rentai': return (s.firsts + s.seconds) + '/' + s.games + ' 場';
-      case 'winRate': return s.wins + '/' + s.hands + ' 局';
-      case 'dealInRate': return s.dealins + '/' + s.hands + ' 局';
-    }
-    return '';
-  }
-
   function statsRateExtrasHtml(s, key){
     if (key !== 'winRate' && key !== 'dealInRate') return '';
     var label = key === 'winRate' ? '平均和牌點數' : '平均放銃點數';
@@ -4420,12 +4347,11 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     return '<div class="stat-mini metric-rank-card points-leaderboard" id="statsLeaderboard" data-sort="' + key + '">'
       + '<div class="rank-head"><b>' + esc(option.label) + '排行榜</b><small>' + (option.dir === 'asc' ? '低 → 高' : '高 → 低') + '</small></div>'
       + rows.map(function(x){
-        var context = statsLeaderboardContext(x.s, key);
         var negative = key === 'pt' && statsSortValue(x.s, 'pt') < 0;
         var extras = statsRateExtrasHtml(x.s, key);
         return '<div class="rank-row points-row' + (negative ? ' points-negative' : '') + (extras ? ' has-extra' : '') + '"><span class="rank-no">' + x.rank + '</span>'
           + '<span class="rank-name">' + esc(x.p.name) + '</span>'
-          + '<b>' + esc(x.sortText) + '</b>' + extras + (context ? '<small>' + context + '</small>' : '')
+          + '<b>' + esc(x.sortText) + '</b>' + extras
           + '<span class="rank-track"><i style="width:' + statsLeaderboardWidth(x.s, key, rows) + '%"></i></span></div>';
       }).join('')
       + '</div>';
@@ -4439,9 +4365,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       return;
     }
 
-    var legacy = state.games.some(function(g){
-      return (g.rounds || []).some(function(r){ return r.t !== 'chombo' && !r.states; });
-    });
     var statsSort = isStatsSortKey(state.statsSort) ? state.statsSort : 'pt';
     state.statsSort = statsSort;
     var activeSortOption = STATS_SORT_OPTIONS.filter(function(o){ return o.key === statsSort; })[0] || STATS_SORT_OPTIONS[0];
@@ -4454,7 +4377,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var html = '<div class="stats-sort" id="statsSort">'
       + '<div class="stats-sort-title">排序方式</div>'
       + '<div class="stats-sort-options" role="group" aria-label="排序方式">' + sortButtons + '</div>'
-      + '<p class="stats-sort-hint">累計積分、連對率、和牌率、放銃率、對局數由高至低；平均順位由低至高。</p>'
       + '</div>';
     html += statsLeaderboardHtml(rankedPlayers, statsSort, activeSortOption);
 
@@ -4485,19 +4407,19 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         + '<div class="stat-group-title">基本表現</div>'
         + '<div class="pm"><span>總對局數</span><b>' + s.games + '</b></div>'
         + '<div class="pm"><span>總局數</span><b>' + s.hands + '</b></div>'
-        + '<div class="pm"><span>和牌率</span><b>' + rateText(winRate) + '</b><small class="stat-sub">' + s.wins + ' / ' + s.hands + ' 局</small></div>'
-        + '<div class="pm"><span>放銃率</span><b>' + rateText(dealInRate) + '</b><small class="stat-sub">' + s.dealins + ' / ' + s.hands + ' 局</small></div>'
+        + '<div class="pm"><span>和牌率</span><b>' + rateText(winRate) + '</b></div>'
+        + '<div class="pm"><span>放銃率</span><b>' + rateText(dealInRate) + '</b></div>'
         + '<div class="stat-group-title">打法比例</div>'
-        + '<div class="pm"><span>總立直率</span><b>' + rateText(pct(s.stateHands.riichi, stTotal)) + '</b><small class="stat-sub">' + s.stateHands.riichi + ' / ' + stTotal + ' 局</small></div>'
-        + '<div class="pm"><span>總副露率</span><b>' + rateText(pct(s.stateHands.open, stTotal)) + '</b><small class="stat-sub">' + s.stateHands.open + ' / ' + stTotal + ' 局</small></div>'
-        + '<div class="pm"><span>總默聽率</span><b>' + rateText(damatenRate) + '</b><small class="stat-sub">' + (s.stateWins.closed + s.closedDrawTenpai) + ' / ' + s.hands + ' 局</small></div>'
+        + '<div class="pm"><span>總立直率</span><b>' + rateText(pct(s.stateHands.riichi, stTotal)) + '</b></div>'
+        + '<div class="pm"><span>總副露率</span><b>' + rateText(pct(s.stateHands.open, stTotal)) + '</b></div>'
+        + '<div class="pm"><span>總默聽率</span><b>' + rateText(damatenRate) + '</b></div>'
         + '<div class="pm"><span>單局最大連莊次數</span><b>' + s.maxRenchan + '</b></div>'
         + '<div class="stat-group-title">點數與名次</div>'
         + '<div class="pm"><span>平均和牌點數</span><b>' + (s.avgWinPoints == null ? '—' : fmt(Math.round(s.avgWinPoints))) + '</b></div>'
         + '<div class="pm"><span>平均放銃點數</span><b>' + (s.avgDealInPoints == null ? '—' : fmt(Math.round(s.avgDealInPoints))) + '</b></div>'
         + '<div class="pm"><span>最高素點</span><b>' + (maxScore == null ? '—' : fmt(maxScore)) + '</b></div>'
         + '<div class="pm"><span>最低素點</span><b>' + (minScore == null ? '—' : fmt(minScore)) + '</b></div>'
-        + '<div class="pm"><span>連對率</span><b>' + rateText(rentaiRate) + '</b><small class="stat-sub">' + (s.firsts + s.seconds) + ' / ' + s.games + ' 場</small></div>'
+        + '<div class="pm"><span>連對率</span><b>' + rateText(rentaiRate) + '</b></div>'
         + '<div class="pm"><span>末位次數</span><b>' + s.lasts + '</b></div>'
         + '</div>'
         + '<div class="player-days"><h4>參與過的對局</h4>' + dayFold + '</div>'
@@ -4505,7 +4427,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
         + '</div></details>';
     }).join('');
 
-    html += '<p class="fine">狀態率的分母是該玩家在該狀態下的局數。和牌率＝和牌局數 ÷ 總局數；放銃率＝放銃局數 ÷ 總局數。總默聽率＝未立直、未副露狀態下，和牌（自摸／榮和）或流局聽牌的局數 ÷ 總局數。單局最大連莊次數＝單一場內最長連續擔任莊家的局數。累計積分＝各場（最終分數 − 返點）÷ 1000 + 馬 的總和；連對率＝（一位或二位）的場數 ÷ 總對局數。錯和局不計入。' + (legacy ? ' 部分舊記錄沒有狀態資料，狀態率只計算新記錄。' : '') + '</p>';
     $('#statsBody').innerHTML = html;
   }
 
@@ -4575,7 +4496,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     var wrap = $('#playerDeleteList');
     if (!wrap) return;
     if (!state.roster.length){
-      wrap.innerHTML = '<div class="fine">目前沒有玩家可以刪除。</div>';
+    wrap.innerHTML = '<div class="status-note">目前沒有玩家可以刪除。</div>';
       return;
     }
     wrap.innerHTML = state.roster.map(function(p){
@@ -4711,7 +4632,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
       toast(g.names[i] + ' 取消立直，退回 1,000 點');
       return;
     }
-    if (g.scores[i] < 1000){ toast('分數不足 1,000，不能立直'); return; }
     pushUndo();
     g.scores[i] -= 1000;
     g.sticks += 1;
@@ -4999,7 +4919,6 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     }).join('');
     rows += '<tr class="total"><td>合計</td><td>' + fmt(totalPay) + '</td><td>+' + fmt(totalIncome) + '</td><td>—</td></tr>';
     $('#resultRows').innerHTML = rows;
-    $('#resultNote').textContent = p.note || '';
     $('#btnResultBack').hidden = !pendingBack;
     openSheet('sheetResult');
   }
@@ -5440,7 +5359,7 @@ main{padding-bottom:calc(var(--tabbar-h) + 30px)}
     }).join('');
     $('#fuMelds').innerHTML = fuState.melds.length ? fuState.melds.map(function(m, i){
       return '<span class="fu-meld-chip">' + esc(m) + ' +' + (C.MELD_FU[m] || 0) + '<button data-remove-meld="' + i + '" type="button" aria-label="移除">×</button></span>';
-    }).join('') : '<span class="fine">未加面子（只有順子不另加符）</span>';
+    }).join('') : '<span class="status-note">未加面子（只有順子不另加符）</span>';
     updateFuTotal();
   }
 
